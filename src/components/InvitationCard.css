@@ -213,69 +213,134 @@
 /* Responsive Scaling */
 @media (max-width: 600px) {
   .invitation-card {
-    padding: 0 8px;
-    margin-top: -16px;
+    padding: 0;
+    margin: 0;
+    max-width: 100%;
   }
   .invite-header {
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
   .invite-header-line {
-    font-size: 7.5px;
-    letter-spacing: 0.22em;
+    font-size: 7px;
+    letter-spacing: 0.18em;
+    line-height: 1.35;
   }
   .couple-names-wrap {
-    margin: 2px 0 6px 0;
+    margin: 1px 0 3px 0;
   }
   .cursive-name-svg {
-    max-width: 280px;
-    height: 38px;
+    max-width: 195px;
+    height: 30px;
   }
   .cursive-name-text {
-    font-size: 36px;
+    font-size: 32px;
   }
   .and-divider {
-    font-size: 14px;
-    margin: -6px 0;
+    font-size: 12px;
+    margin: -5px 0;
   }
   .invite-callout {
-    margin: 3px 0 6px 0;
+    margin: 2px 0 4px 0;
   }
   .invite-callout p {
-    font-size: 8px;
-    letter-spacing: 0.18em;
-    line-height: 1.45;
+    font-size: 6.8px;
+    letter-spacing: 0.13em;
+    line-height: 1.4;
+    white-space: nowrap;
   }
   .date-lockup {
-    margin: 4px 0 6px 0;
-    gap: 10px;
+    margin: 3px 0 4px 0;
+    gap: 7px;
   }
   .date-side {
-    font-size: 8.5px;
-    letter-spacing: 0.16em;
-    min-width: 55px;
+    font-size: 7px;
+    letter-spacing: 0.14em;
+    min-width: 44px;
+  }
+  .date-divider {
+    height: 20px;
   }
   .date-day {
-    font-size: 24px;
+    font-size: 19px;
+    line-height: 1;
   }
   .date-month {
-    font-size: 7.5px;
+    font-size: 6.5px;
+    letter-spacing: 0.18em;
+    margin-top: 1px;
   }
   .time-line {
-    font-size: 8.5px;
-    margin-bottom: 6px;
+    font-size: 6.8px;
+    letter-spacing: 0.14em;
+    margin-bottom: 3px;
+    white-space: nowrap;
   }
   .venue-block {
-    margin-bottom: 6px;
+    margin-bottom: 3px;
   }
   .venue-name {
-    font-size: 9.5px;
+    font-size: 8px;
     letter-spacing: 0.15em;
+    margin-bottom: 1px;
   }
   .venue-address {
-    font-size: 7px;
-    letter-spacing: 0.12em;
+    font-size: 6px;
+    letter-spacing: 0.1em;
+    line-height: 1.35;
   }
   .reception-line {
-    font-size: 17px;
+    font-size: 13.5px;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (max-width: 360px) {
+  .invite-header-line {
+    font-size: 6.2px;
+    letter-spacing: 0.14em;
+  }
+  .cursive-name-svg {
+    max-width: 175px;
+    height: 26px;
+  }
+  .cursive-name-text {
+    font-size: 28px;
+  }
+  .and-divider {
+    font-size: 11px;
+    margin: -4px 0;
+  }
+  .invite-callout p {
+    font-size: 6px;
+    letter-spacing: 0.1em;
+  }
+  .date-lockup {
+    gap: 5px;
+  }
+  .date-side {
+    font-size: 6.2px;
+    letter-spacing: 0.1em;
+    min-width: 38px;
+  }
+  .date-day {
+    font-size: 16px;
+  }
+  .date-month {
+    font-size: 5.5px;
+  }
+  .time-line {
+    font-size: 6px;
+    letter-spacing: 0.1em;
+  }
+  .venue-name {
+    font-size: 7.2px;
+    letter-spacing: 0.12em;
+  }
+  .venue-address {
+    font-size: 5.5px;
+    letter-spacing: 0.08em;
+  }
+  .reception-line {
+    font-size: 12px;
   }
 }
