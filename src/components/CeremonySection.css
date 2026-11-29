@@ -1,0 +1,124 @@
+/* Ceremony Section (Section 2) Styling */
+
+.ceremony-section {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background: radial-gradient(ellipse at 75% 45%, #152b34 0%, #0d1a21 50%, #081015 88%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 80px 0;
+  box-sizing: border-box;
+  scroll-margin-top: 0;
+}
+
+/* Seamless top and bottom transition blends */
+.ceremony-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+  background: linear-gradient(to bottom, #081015 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ceremony-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+  background: linear-gradient(to bottom, transparent 0%, #081015 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Two-column layout */
+.ceremony-section-inner {
+  position: relative;
+  width: 100%;
+  max-width: 1540px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  z-index: 4;
+  box-sizing: border-box;
+}
+
+/* Left Pane: Magical Glowing Night Flowers */
+.ceremony-left-pane {
+  position: relative;
+  width: 42%;
+  min-height: 620px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Right Pane: Event Ceremony Cards */
+.ceremony-right-pane {
+  position: relative;
+  width: 56%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+}
+
+/* Floral Border Illustrations (Top-Left and Bottom-Left) */
+.ceremony-corner-floral {
+  position: absolute;
+  width: clamp(240px, 32vw, 440px);
+  height: auto;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.45));
+  opacity: 0.95;
+  transition: opacity 0.4s ease;
+}
+
+.ceremony-corner-floral-bl {
+  bottom: 0;
+  left: 0;
+}
+
+.ceremony-corner-floral-tl {
+  top: 0;
+  left: 0;
+  transform: scaleY(-1);
+}
+
+/* Responsive Breakdown */
+@media (max-width: 1024px) {
+  .ceremony-section-inner {
+    flex-direction: column;
+    padding: 0 20px;
+  }
+  .ceremony-left-pane {
+    width: 100%;
+    min-height: 440px;
+    margin-bottom: 20px;
+  }
+  .ceremony-right-pane {
+    width: 100%;
+  }
+  .ceremony-corner-floral {
+    width: clamp(180px, 28vw, 300px);
+    opacity: 0.85;
+  }
+}
+
+@media (max-width: 768px) {
+  .ceremony-section {
+    padding: 50px 0 70px 0;
+  }
+}

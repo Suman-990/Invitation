@@ -1,0 +1,118 @@
+/* SVG Element Styles */
+.st0 { fill: #FFFFFF; }
+.st1 { fill: none; stroke: #215F7E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.st2 { fill: #64C1BB; }
+.st3 { fill: none; stroke: #21A5AF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.st4 { fill: none; stroke: #21A5AF; stroke-linecap: round; stroke-linejoin: round; }
+.st5 { fill: #FCD8C5; }
+.st6 { fill: #21A5AF; }
+.st7 { fill: none; stroke: #21A5AF; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.st8 { fill: #F7A998; }
+.st9 { fill: #F3CE7F; }
+.st10 { fill: #14A4AE; }
+.st11 { fill: #61BFBA; }
+.st12 { fill: #FDD9C6; }
+.st13 { fill: none; stroke: #FFFFFF; stroke-linecap: round; stroke-linejoin: round; }
+.st14 { display: none; fill: #FFFFFF; }
+
+/* Container & Layout */
+.floral-background-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.container {
+  position: relative;
+  width: 90%;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .container {
+    width: 60%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    width: 50%;
+  }
+}
+
+svg#flower-frame {
+  height: 90vh;
+  max-height: 900px;
+  width: 100%;
+  display: block;
+}
+
+/* Initial hidden state for animated groups */
+#Footer_group_1_,
+[id^=PinkFlowerGroup],
+[id^=BaseGroup] path,
+[id^=LeafGroup] path,
+path[id^=Stroke],
+g[id^=BudGroup] g[id^=BudGroup] g[id^=Bud],
+#Bud8_1_,
+#Bud10_1_,
+#Bud23_1_,
+#Bud26_1_,
+[id^=Dots],
+[id^=Flourish] {
+  visibility: hidden;
+}
+
+/* Slot for invitation content positioned inside floral wreath */
+.invitation-slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 75%;
+  max-width: 440px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+/* Controls / Replay Pill */
+.replay-button {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 50;
+  background: rgba(33, 165, 175, 0.2);
+  border: 1px solid rgba(100, 193, 187, 0.4);
+  color: #64C1BB;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+}
+
+.replay-button:hover {
+  background: rgba(33, 165, 175, 0.4);
+  border-color: #64C1BB;
+  color: #FFFFFF;
+  box-shadow: 0 0 16px rgba(100, 193, 187, 0.3);
+  transform: translateY(-1px);
+}

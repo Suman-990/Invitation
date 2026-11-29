@@ -1,0 +1,46 @@
+/* Blossom Branches Framing */
+
+.blossom-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  visibility: hidden; /* GSAP sets autoAlpha: 1 once ready */
+}
+
+/* Default / PC / Desktop: Branches appear from sides */
+.blossom-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.blossom-inner #flowers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+  filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.45));
+}
+
+/* Phone / Portrait Screens:
+   Branches appear from TOP and BOTTOM instead of overlapping the sides */
+@media (max-width: 768px), (orientation: portrait) {
+  .blossom-inner {
+    width: 100vh;
+    height: 100vw;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center center;
+  }
+}

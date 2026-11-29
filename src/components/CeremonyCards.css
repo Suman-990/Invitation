@@ -1,0 +1,220 @@
+/* Ceremony Function Cards Styling */
+
+.ceremony-grid-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ceremony-section-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.ceremony-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #64C1BB;
+  margin-bottom: 6px;
+  text-shadow: 0 0 12px rgba(100, 193, 187, 0.4);
+}
+
+.ceremony-main-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 400;
+  color: #FFFFFF;
+  letter-spacing: 0.06em;
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Grid of Cards */
+.ceremony-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  width: 100%;
+  max-width: 900px;
+}
+
+/* Individual Ceremony Card */
+.ceremony-card {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 48px 34px 92px 34px;
+  min-height: 450px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  border: 1px solid rgba(215, 185, 140, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.ceremony-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28), 0 0 24px rgba(225, 195, 140, 0.4);
+  border-color: rgba(210, 175, 120, 0.85);
+}
+
+/* Ornate Gold Border Image Overlay */
+.card-border-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url('/card-border-clean.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  border-radius: 20px;
+  z-index: 2;
+  opacity: 0.92;
+  transition: all 0.35s ease;
+}
+
+.ceremony-card:hover .card-border-overlay {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
+}
+
+/* Icon Container */
+.ceremony-icon-container {
+  width: 90px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 3;
+}
+
+.ceremony-icon-container svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.06));
+  transition: transform 0.4s ease;
+}
+
+.ceremony-card:hover .ceremony-icon-container svg {
+  transform: scale(1.08);
+}
+
+/* Title */
+.ceremony-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 3;
+}
+
+/* Card Theme Colors */
+.card-haldi .ceremony-title { color: #d6941d; }
+.card-mehendi .ceremony-title { color: #237e5b; }
+.card-sangeet .ceremony-title { color: #632b8c; }
+.card-wedding .ceremony-title { color: #b32242; }
+.card-reception .ceremony-title { color: #ba5c27; }
+
+/* Quote */
+.ceremony-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: #666666;
+  margin: 0 0 12px 0;
+  line-height: 1.35;
+  min-height: 36px;
+  max-width: 205px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 3;
+}
+
+/* Date & Time */
+.ceremony-datetime {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #2c3e50;
+  margin-bottom: 12px;
+  max-width: 190px;
+  line-height: 1.45;
+  position: relative;
+  z-index: 3;
+}
+
+/* Explore Link / Button */
+.ceremony-explore-btn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7b6343;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  background: rgba(253, 249, 240, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 20px;
+  cursor: pointer;
+  padding: 6px 14px;
+  margin-bottom: 0;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.25s ease;
+}
+
+.ceremony-card:hover .ceremony-explore-btn {
+  background: #FFFFFF;
+  border-color: rgba(212, 175, 55, 0.7);
+  color: #1a1a1a;
+  box-shadow: 0 4px 10px rgba(212, 175, 55, 0.2);
+}
+
+.ceremony-card:hover .ceremony-explore-btn::after {
+  width: 80%;
+}
+
+.card-mehendi .ceremony-explore-btn::after {
+  width: 70%; /* Active accent style from screenshot */
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .ceremony-cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 580px) {
+  .ceremony-cards-grid {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .ceremony-main-title {
+    font-size: 30px;
+  }
+}

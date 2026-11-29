@@ -1,0 +1,281 @@
+/* Invitation Card Inside Wreath Styling */
+
+.invitation-card {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #FFFFFF;
+  padding: 10px 16px;
+  user-select: none;
+  animation: fadeInInvitation 1.8s ease-out forwards;
+}
+
+@keyframes fadeInInvitation {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header Text */
+.invite-header {
+  margin-bottom: 8px;
+}
+
+.invite-header-line {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #a6d8dc;
+  line-height: 1.6;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Couple Names Section */
+.couple-names-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0 10px 0;
+}
+
+.cursive-name-svg {
+  width: 100%;
+  max-width: 320px;
+  height: 48px;
+  overflow: visible;
+  display: block;
+}
+
+.cursive-name-text {
+  font-family: 'Alex Brush', cursive;
+  font-size: 44px;
+  letter-spacing: 0.03em;
+  fill: #FFFFFF;
+  stroke: #FCD8C5;
+  stroke-width: 0.9px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: writeCursive 4.5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 2px 8px rgba(247, 169, 152, 0.35));
+}
+
+.and-divider {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: #F7A998;
+  margin: -4px 0;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes writeCursive {
+  0% {
+    stroke-dashoffset: 600;
+    fill-opacity: 0.1;
+  }
+  45% {
+    stroke-dashoffset: 0;
+    fill-opacity: 0.35;
+  }
+  75%, 100% {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+}
+
+/* Ceremony Request Text */
+.invite-callout {
+  margin: 4px 0 10px 0;
+}
+
+.invite-callout p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c4e9ec;
+  line-height: 1.55;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Date Lockup */
+.date-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 6px 0 8px 0;
+}
+
+.date-side {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: #e2f6f8;
+  text-transform: uppercase;
+  min-width: 65px;
+}
+
+.date-divider {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(to bottom, transparent, #64C1BB, transparent);
+}
+
+.date-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.date-day {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+  color: #FCD8C5;
+  text-shadow: 0 2px 10px rgba(252, 216, 197, 0.4);
+}
+
+.date-month {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  color: #FFFFFF;
+  margin-top: 2px;
+}
+
+/* Time Line */
+.time-line {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #aedce0;
+  margin-bottom: 10px;
+}
+
+/* Venue Information */
+.venue-block {
+  margin-bottom: 10px;
+}
+
+.venue-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin-bottom: 2px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.venue-address {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 7.5px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #9acbd0;
+  line-height: 1.5;
+}
+
+/* Footer Reception */
+.reception-line {
+  font-family: 'Alex Brush', cursive;
+  font-size: 19px;
+  color: #F7A998;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 8px rgba(247, 169, 152, 0.3);
+}
+
+/* Responsive Scaling */
+@media (max-width: 600px) {
+  .invitation-card {
+    padding: 0 8px;
+    margin-top: -16px;
+  }
+  .invite-header {
+    margin-bottom: 4px;
+  }
+  .invite-header-line {
+    font-size: 7.5px;
+    letter-spacing: 0.22em;
+  }
+  .couple-names-wrap {
+    margin: 2px 0 6px 0;
+  }
+  .cursive-name-svg {
+    max-width: 280px;
+    height: 38px;
+  }
+  .cursive-name-text {
+    font-size: 36px;
+  }
+  .and-divider {
+    font-size: 14px;
+    margin: -6px 0;
+  }
+  .invite-callout {
+    margin: 3px 0 6px 0;
+  }
+  .invite-callout p {
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    line-height: 1.45;
+  }
+  .date-lockup {
+    margin: 4px 0 6px 0;
+    gap: 10px;
+  }
+  .date-side {
+    font-size: 8.5px;
+    letter-spacing: 0.16em;
+    min-width: 55px;
+  }
+  .date-day {
+    font-size: 24px;
+  }
+  .date-month {
+    font-size: 7.5px;
+  }
+  .time-line {
+    font-size: 8.5px;
+    margin-bottom: 6px;
+  }
+  .venue-block {
+    margin-bottom: 6px;
+  }
+  .venue-name {
+    font-size: 9.5px;
+    letter-spacing: 0.15em;
+  }
+  .venue-address {
+    font-size: 7px;
+    letter-spacing: 0.12em;
+  }
+  .reception-line {
+    font-size: 17px;
+  }
+}
