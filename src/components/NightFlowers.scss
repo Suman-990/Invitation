@@ -11,6 +11,23 @@
   overflow: visible;
   perspective: 1000px;
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 100%);
+
+  @media (max-width: 1024px) {
+    min-height: 250px;
+    height: 250px;
+  }
+
+  @media (max-width: 768px) {
+    min-height: 230px;
+    height: 230px;
+  }
+
+  @media (max-width: 480px) {
+    min-height: 210px;
+    height: 210px;
+  }
 
   &.not-loaded * {
     animation-play-state: paused !important;
@@ -24,6 +41,14 @@
   position: relative;
   transform: scale(0.78);
   transform-origin: bottom center;
+
+  @media (max-width: 1024px) {
+    transform: scale(0.72);
+  }
+
+  @media (max-width: 480px) {
+    transform: scale(0.66);
+  }
 }
 
 .flower {
@@ -33,6 +58,14 @@
   z-index: 10;
 
   --fl-speed: 0.8s;
+
+  @media (max-width: 1024px) {
+    bottom: 3.5vmin;
+  }
+
+  @media (max-width: 480px) {
+    bottom: 1.5vmin;
+  }
 
   &--1 {
     animation: moving-flower-1 4s linear infinite;

@@ -297,12 +297,20 @@
 }
 
 @media (max-width: 580px) {
+  .ceremony-section-header {
+    margin-bottom: 18px;
+  }
+  .ceremony-subtitle {
+    font-size: 8.5px;
+    letter-spacing: 0.26em;
+    margin-bottom: 4px;
+  }
+  .ceremony-main-title {
+    font-size: 26px;
+  }
   .ceremony-cards-grid {
     grid-template-columns: 1fr;
     max-width: 320px;
     margin: 0 auto;
-  }
-  .ceremony-main-title {
-    font-size: 30px;
   }
 }

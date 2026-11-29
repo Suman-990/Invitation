@@ -27,7 +27,7 @@
   left: 0;
   right: 0;
   height: 220px;
-  background: linear-gradient(to bottom, transparent 0%, #081015 100%);
+  background: linear-gradient(to bottom, transparent 0%, rgba(8, 16, 21, 0.7) 40%, #081015 75%, #081015 100%);
   pointer-events: none;
   z-index: 2;
 }
