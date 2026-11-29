@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './CeremonyCards.css';
 
 // SVG Icons accurately matching the illustrations from the screenshot
@@ -177,17 +177,47 @@ const CEREMONIES = [
 ];
 
 export default function CeremonyCards() {
+  const [isVisible, setIsVisible] = useState(false);
+  const wrapperRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px',
+      }
+    );
+
+    if (wrapperRef.current) {
+      observer.observe(wrapperRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="ceremony-grid-wrapper">
+    <div
+      ref={wrapperRef}
+      className={`ceremony-grid-wrapper ${isVisible ? 'section-entered' : ''}`}
+    >
       <div className="ceremony-section-header">
         <div className="ceremony-subtitle">ITINERARY OF JOY</div>
         <h2 className="ceremony-main-title">Wedding Celebrations</h2>
       </div>
 
       <div className="ceremony-cards-grid">
-        {CEREMONIES.map((c) => {
+        {CEREMONIES.map((c, index) => {
           return (
-            <div key={c.id} className={`ceremony-card ${c.className}`}>
+            <div
+              key={c.id}
+              className={`ceremony-card ${c.className} ${isVisible ? 'card-entered' : ''}`}
+              style={{ '--card-delay': `${index * 0.12 + 0.1}s` }}
+            >
               {/* Ornate Gold Image Border Frame */}
               <div className="card-border-overlay" aria-hidden="true" />
 
