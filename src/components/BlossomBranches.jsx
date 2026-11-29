@@ -2,10 +2,12 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import './BlossomBranches.css';
 
-export default function BlossomBranches({ replayKey = 0, className = '' }) {
+export default function BlossomBranches({ replayKey = 0, className = '', isActive = true }) {
   const containerRef = useRef(null);
 
   useEffect(() => {
+    if (!isActive) return;
+
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(containerRef);
       const branches = q('[id^="BranchGroup-"]');
@@ -141,7 +143,7 @@ export default function BlossomBranches({ replayKey = 0, className = '' }) {
     }, containerRef);
 
     return () => ctx.revert();
-  }, [replayKey]);
+  }, [isActive, replayKey]);
 
   return (
     <div ref={containerRef} className={`blossom-container ${className}`}>

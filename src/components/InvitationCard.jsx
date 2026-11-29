@@ -1,7 +1,9 @@
 import React from 'react';
 import './InvitationCard.css';
 
-export default function InvitationCard() {
+export default function InvitationCard({ isVisible = true }) {
+  if (!isVisible) return null;
+
   return (
     <div className="invitation-card">
       {/* Header */}

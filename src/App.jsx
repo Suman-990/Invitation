@@ -20,16 +20,16 @@ export default function App() {
       />
 
       {/* Falling leaves / sakura petals atmospheric background */}
-      <FallingLeaves />
+      <FallingLeaves active={!isIntroOpen} />
 
       {/* SECTION 1: HERO WEDDING INVITATION */}
       <section className="hero-section" id="hero">
         {/* Outer blossom branches framing the viewport */}
-        <BlossomBranches />
+        <BlossomBranches isActive={!isIntroOpen} />
 
         {/* Central animated floral wreath with invitation card */}
-        <FloralBackground showReplay={false}>
-          <InvitationCard />
+        <FloralBackground isActive={!isIntroOpen} showReplay={false}>
+          <InvitationCard isVisible={!isIntroOpen} />
         </FloralBackground>
       </section>
 

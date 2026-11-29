@@ -28,7 +28,13 @@ if (!gsap.plugins.drawSVG) {
   });
 }
 
-export default function FloralBackground({ children, onAnimationComplete, showReplay = false, replayKey = 0 }) {
+export default function FloralBackground({
+  children,
+  onAnimationComplete,
+  showReplay = false,
+  replayKey = 0,
+  isActive = true,
+}) {
   const containerRef = useRef(null);
   const timelineRef = useRef(null);
 
@@ -146,11 +152,12 @@ export default function FloralBackground({ children, onAnimationComplete, showRe
   };
 
   useEffect(() => {
+    if (!isActive) return;
     const ctx = startAnimation();
     return () => {
       ctx?.revert();
     };
-  }, [replayKey]);
+  }, [isActive, replayKey]);
 
   return (
     <div className="floral-background-wrapper">
