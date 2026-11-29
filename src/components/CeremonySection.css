@@ -74,15 +74,15 @@
   z-index: 6;
 }
 
-/* Floral Border Illustrations (Top-Left and Bottom-Left) */
+/* Floral Border Illustrations in all 4 Corners */
 .ceremony-corner-floral {
   position: absolute;
-  width: clamp(240px, 32vw, 440px);
+  width: clamp(200px, 25vw, 360px);
   height: auto;
   pointer-events: none;
-  z-index: 5;
-  filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.45));
-  opacity: 0.95;
+  z-index: 2;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+  opacity: 0.92;
   transition: opacity 0.4s ease;
 }
 
@@ -91,10 +91,22 @@
   left: 0;
 }
 
+.ceremony-corner-floral-br {
+  bottom: 0;
+  right: 0;
+  transform: scaleX(-1);
+}
+
 .ceremony-corner-floral-tl {
   top: 0;
   left: 0;
   transform: scaleY(-1);
+}
+
+.ceremony-corner-floral-tr {
+  top: 0;
+  right: 0;
+  transform: scale(-1);
 }
 
 /* Responsive Breakdown */

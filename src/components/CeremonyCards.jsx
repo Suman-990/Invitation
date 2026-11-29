@@ -186,34 +186,32 @@ export default function CeremonyCards() {
 
       <div className="ceremony-cards-grid">
         {CEREMONIES.map((c) => {
-          const { Icon } = c;
           return (
             <div key={c.id} className={`ceremony-card ${c.className}`}>
               {/* Ornate Gold Image Border Frame */}
               <div className="card-border-overlay" aria-hidden="true" />
 
-              {/* Ceremony Illustration Icon */}
-              <div className="ceremony-icon-container">
-                <Icon />
+              {/* Title & Quote Group */}
+              <div className="ceremony-header-group">
+                <h3 className="ceremony-title">{c.title}</h3>
+                <div className="ceremony-card-flourish" aria-hidden="true">❦</div>
+                <p className="ceremony-quote">{c.quote}</p>
               </div>
 
-              {/* Title & Quote */}
-              <h3 className="ceremony-title">{c.title}</h3>
-              <p className="ceremony-quote">{c.quote}</p>
+              {/* Date, Time & Action Group */}
+              <div className="ceremony-footer-group">
+                <div className="ceremony-datetime">
+                  {c.date} • {c.time}
+                </div>
 
-              {/* Date & Time */}
-              <div className="ceremony-datetime">
-                {c.date} • {c.time}
+                <button
+                  type="button"
+                  className="ceremony-explore-btn"
+                  aria-label={`Explore ${c.title} ceremony`}
+                >
+                  EXPLORE CEREMONY →
+                </button>
               </div>
-
-              {/* Explore Button */}
-              <button
-                type="button"
-                className="ceremony-explore-btn"
-                aria-label={`Explore ${c.title} ceremony`}
-              >
-                EXPLORE CEREMONY →
-              </button>
             </div>
           );
         })}

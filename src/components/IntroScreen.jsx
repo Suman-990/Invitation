@@ -8,12 +8,44 @@ export default function IntroScreen({ isOpen, onOpen }) {
   const touchStartY = useRef(0);
   const screenRef = useRef(null);
 
-  // Reset exiting state whenever isOpen transitions back to true
+  // Lock body scroll and intercept wheel/touch events while intro is open
   useEffect(() => {
     if (isOpen) {
       setIsExiting(false);
       setTouchDelta(0);
       setIsDragging(false);
+
+      // Lock page scroll to top so background cannot scroll into Section 2
+      const prevBodyOverflow = document.body.style.overflow;
+      const prevHtmlOverflow = document.documentElement.style.overflow;
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+      window.scrollTo(0, 0);
+
+      // Intercept wheel events so scrolling triggers intro exit WITHOUT scrolling page behind
+      const handleWindowWheel = (e) => {
+        e.preventDefault();
+        if (Math.abs(e.deltaY) > 8 || Math.abs(e.deltaX) > 8) {
+          triggerOpen();
+        }
+      };
+
+      const handleWindowKeyDown = (e) => {
+        if (['ArrowDown', 'PageDown', ' ', 'Enter', 'ArrowUp'].includes(e.key)) {
+          e.preventDefault();
+          triggerOpen();
+        }
+      };
+
+      window.addEventListener('wheel', handleWindowWheel, { passive: false });
+      window.addEventListener('keydown', handleWindowKeyDown);
+
+      return () => {
+        document.body.style.overflow = prevBodyOverflow;
+        document.documentElement.style.overflow = prevHtmlOverflow;
+        window.removeEventListener('wheel', handleWindowWheel);
+        window.removeEventListener('keydown', handleWindowKeyDown);
+      };
     }
   }, [isOpen]);
 
@@ -25,7 +57,11 @@ export default function IntroScreen({ isOpen, onOpen }) {
   const triggerOpen = () => {
     if (isExiting) return;
     setIsExiting(true);
+    window.scrollTo(0, 0);
     setTimeout(() => {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+      window.scrollTo(0, 0);
       onOpen();
     }, 850);
   };
@@ -210,8 +246,8 @@ export default function IntroScreen({ isOpen, onOpen }) {
           </div>
 
           <div className="intro-swipe-btn">
-            <span className="intro-swipe-text">SWIPE UP TO OPEN</span>
-            <span className="intro-tap-hint">(or click here)</span>
+            <span className="intro-swipe-text">SCROLL OR CLICK TO OPEN</span>
+            <span className="intro-tap-hint">(swipe up, scroll down, or tap)</span>
           </div>
         </div>
       </div>

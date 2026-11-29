@@ -6,11 +6,33 @@ import './CeremonySection.css';
 export default function CeremonySection() {
   return (
     <section className="ceremony-section" id="ceremonies">
-      {/* Bottom-Left Floral Border Illustration */}
+      {/* Four Floral Corner Border Illustrations */}
       <img
         src="/floral-corner.png"
-        className="ceremony-corner-floral"
-        alt="Floral corner border"
+        className="ceremony-corner-floral ceremony-corner-floral-tl"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+      />
+      <img
+        src="/floral-corner.png"
+        className="ceremony-corner-floral ceremony-corner-floral-tr"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+      />
+      <img
+        src="/floral-corner.png"
+        className="ceremony-corner-floral ceremony-corner-floral-bl"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+      />
+      <img
+        src="/floral-corner.png"
+        className="ceremony-corner-floral ceremony-corner-floral-br"
+        alt=""
+        aria-hidden="true"
         loading="lazy"
       />
 
