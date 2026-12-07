@@ -13,6 +13,8 @@ export default function IntroScreen({ isOpen, onOpen }) {
   const stageRef = useRef(null);
   const leftDoorRef = useRef(null);
   const rightDoorRef = useRef(null);
+  const leftShadeRef = useRef(null);
+  const rightShadeRef = useRef(null);
   const portalLightRef = useRef(null);
   const raysRef = useRef(null);
   const spillLightRef = useRef(null);
@@ -60,7 +62,6 @@ export default function IntroScreen({ isOpen, onOpen }) {
       leftDoorRef.current,
       {
         rotateY: 84,
-        filter: 'brightness(0.65)',
         duration: 1.35,
         ease: 'power2.inOut',
       },
@@ -71,7 +72,16 @@ export default function IntroScreen({ isOpen, onOpen }) {
       rightDoorRef.current,
       {
         rotateY: -84,
-        filter: 'brightness(0.65)',
+        duration: 1.35,
+        ease: 'power2.inOut',
+      },
+      0
+    );
+
+    tl.to(
+      [leftShadeRef.current, rightShadeRef.current],
+      {
+        opacity: 0.36,
         duration: 1.35,
         ease: 'power2.inOut',
       },
@@ -209,7 +219,7 @@ export default function IntroScreen({ isOpen, onOpen }) {
       aria-modal="true"
       aria-label="Wedding Invitation Door Entrance"
     >
-      {/* Subtle twilight atmosphere behind the door */}
+      {/* Warm twilight atmosphere behind the door */}
       <div className="intro-ambient-backdrop" aria-hidden="true" />
 
       {/* Centered Door Stage */}
@@ -228,22 +238,29 @@ export default function IntroScreen({ isOpen, onOpen }) {
 
         {/* 3D Perspective Layer for Left & Right Wooden Door Leaves */}
         <div className="intro-door-leaves-perspective">
-          <img
-            ref={leftDoorRef}
-            src={doorLeftImg}
-            alt=""
-            className="intro-door-leaf intro-door-leaf-left"
-            aria-hidden="true"
-            draggable={false}
-          />
-          <img
-            ref={rightDoorRef}
-            src={doorRightImg}
-            alt=""
-            className="intro-door-leaf intro-door-leaf-right"
-            aria-hidden="true"
-            draggable={false}
-          />
+          <div ref={leftDoorRef} className="intro-door-leaf intro-door-leaf-left">
+            <img
+              src={doorLeftImg}
+              alt=""
+              className="intro-door-leaf-img"
+              aria-hidden="true"
+              decoding="sync"
+              draggable={false}
+            />
+            <div ref={leftShadeRef} className="intro-door-leaf-shade" aria-hidden="true" />
+          </div>
+
+          <div ref={rightDoorRef} className="intro-door-leaf intro-door-leaf-right">
+            <img
+              src={doorRightImg}
+              alt=""
+              className="intro-door-leaf-img"
+              aria-hidden="true"
+              decoding="sync"
+              draggable={false}
+            />
+            <div ref={rightShadeRef} className="intro-door-leaf-shade" aria-hidden="true" />
+          </div>
         </div>
 
         {/* Static Stone Arch & Climbing Roses Frame (in front of inward-swinging doors) */}
@@ -251,6 +268,7 @@ export default function IntroScreen({ isOpen, onOpen }) {
           src={doorFrameImg}
           alt="Rose-covered arched wooden entrance door"
           className="intro-door-frame"
+          decoding="sync"
           draggable={false}
         />
 
