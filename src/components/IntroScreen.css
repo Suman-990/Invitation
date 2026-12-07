@@ -1,366 +1,252 @@
-/* Fullscreen Intro Screen Overlay */
+/* Fullscreen Intro Door Entrance Overlay */
 
 .intro-screen-overlay {
   position: fixed;
   inset: 0;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   z-index: 9999;
-  background: radial-gradient(ellipse at 50% 46%, #12313b 0%, #0d2128 48%, #050d12 100%);
+  background: radial-gradient(ellipse at 50% 48%, #163743 0%, #0d2128 52%, #050d12 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   user-select: none;
-  cursor: grab;
   touch-action: none;
   overscroll-behavior: none;
-  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.8);
-  transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.65s ease;
 }
 
-.intro-screen-overlay.dragging {
-  cursor: grabbing;
-  transition: none;
-}
-
-.intro-screen-overlay.exiting {
-  transform: translateY(-100%) !important;
-  opacity: 0;
+.intro-screen-overlay.is-opening {
   pointer-events: none;
 }
 
-/* Stardust Atmosphere */
-.intro-sparkles {
+/* Soft twilight rim light behind the rose arch */
+.intro-ambient-backdrop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(82vw, 760px);
+  height: min(88dvh, 880px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(252, 216, 197, 0.14) 0%,
+    rgba(243, 206, 127, 0.06) 44%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Soft ground shadow beneath the stone steps */
+.intro-floor-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 0.5%;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 7%;
+  background: radial-gradient(ellipse at center, rgba(3, 8, 12, 0.72) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Centered Door Stage (aspect locked to 1278x1772 door-frame.webp) */
+.intro-door-stage {
+  position: relative;
+  height: min(86dvh, 118vw);
+  aspect-ratio: 1278 / 1772;
+  max-width: 92vw;
+  z-index: 3;
+  /* Zoom origin centered right inside the wooden doorway opening */
+  transform-origin: 50% 55.8%;
+  will-change: transform;
+}
+
+/* Outward warm spill glow around doorway when doors open */
+.intro-spill-light {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%) scale(0.82);
+  width: 72%;
+  height: 76%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 244, 214, 0.65) 0%,
+    rgba(248, 215, 148, 0.25) 48%,
+    transparent 74%
+  );
+  filter: blur(22px);
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Interior Doorway Light Portal (clipped strictly inside the stone arch opening) */
+.intro-doorway-portal-clip {
+  position: absolute;
+  left: 29.8%;
+  top: 23.8%;
+  width: 40.4%;
+  height: 64.2%;
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.intro-doorway-portal-glow {
+  position: absolute;
+  inset: -8%;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    #ffffff 0%,
+    #fff8e6 28%,
+    #fce1a6 58%,
+    #e5ad5b 88%,
+    rgba(229, 173, 91, 0.6) 100%
+  );
+  opacity: 0;
+  transform: scale(0.75);
+  will-change: transform, opacity;
+}
+
+.intro-doorway-light-rays {
+  position: absolute;
+  inset: -25%;
+  background: conic-gradient(
+    from 0deg at 50% 45%,
+    rgba(255, 250, 232, 0) 0deg,
+    rgba(255, 248, 224, 0.55) 18deg,
+    rgba(255, 250, 232, 0) 36deg,
+    rgba(255, 245, 210, 0.45) 68deg,
+    rgba(255, 250, 232, 0) 92deg,
+    rgba(255, 248, 224, 0.5) 138deg,
+    rgba(255, 250, 232, 0) 168deg,
+    rgba(255, 245, 210, 0.48) 210deg,
+    rgba(255, 250, 232, 0) 245deg,
+    rgba(255, 248, 224, 0.52) 295deg,
+    rgba(255, 250, 232, 0) 330deg,
+    rgba(255, 248, 224, 0.4) 352deg,
+    rgba(255, 250, 232, 0) 360deg
+  );
+  mix-blend-mode: screen;
+  filter: blur(8px);
+  opacity: 0;
+  transform: scale(0.8);
+  will-change: transform, opacity;
+}
+
+/* 3D Perspective Container for the Swinging Wooden Door Leaves */
+.intro-door-leaves-perspective {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.sparkle {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  background: #fbf5df;
-  border-radius: 50%;
-  box-shadow: 0 0 8px #f9e29b;
-  opacity: 0;
-  animation: sparkleTwinkle 4s ease-in-out infinite;
-}
-
-.sparkle.s1 { top: 18%; left: 22%; animation-delay: 0.3s; }
-.sparkle.s2 { top: 28%; right: 20%; animation-delay: 1.5s; width: 4px; height: 4px; }
-.sparkle.s3 { top: 72%; left: 16%; animation-delay: 2.1s; }
-.sparkle.s4 { top: 82%; right: 24%; animation-delay: 0.8s; width: 4px; height: 4px; }
-.sparkle.s5 { top: 45%; left: 10%; animation-delay: 2.7s; }
-.sparkle.s6 { top: 50%; right: 12%; animation-delay: 3.2s; }
-
-@keyframes sparkleTwinkle {
-  0%, 100% { opacity: 0; transform: scale(0.6); }
-  50% { opacity: 0.85; transform: scale(1.3); }
-}
-
-/* Four Golden Ornate Corners from floral_golden_border.jpeg */
-.intro-corner {
-  position: absolute;
-  width: clamp(105px, 15vw, 180px);
-  height: clamp(105px, 15vw, 180px);
-  object-fit: contain;
-  pointer-events: none;
-  z-index: 10;
-  opacity: 0.9;
-  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.35));
-  transition: opacity 0.4s ease;
-}
-
-/* Golden Corner Orientations (Source image is natively Bottom-Left) */
-.intro-corner-bl {
-  bottom: 0;
-  left: 0;
-}
-
-.intro-corner-br {
-  bottom: 0;
-  right: 0;
-  transform: scaleX(-1);
-}
-
-.intro-corner-tl {
-  top: 0;
-  left: 0;
-  transform: scaleY(-1);
-}
-
-.intro-corner-tr {
-  top: 0;
-  right: 0;
-  transform: scale(-1);
-}
-
-/* Center Content Card */
-.intro-center-card {
-  position: relative;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 20px 24px;
-  max-width: 640px;
-  width: 90%;
-  animation: introFadeIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-}
-
-@keyframes introFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Pre-title */
-.intro-family-pretitle {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(9px, 1.2vw, 11px);
-  font-weight: 500;
-  letter-spacing: 0.38em;
-  text-transform: uppercase;
-  color: #cfaf64;
-  margin-bottom: 14px;
-  text-shadow: 0 0 10px rgba(207, 175, 100, 0.3);
-}
-
-/* Circular Floral Wreath & Couple Portrait Wrapper */
-.intro-wreath-wrapper {
-  position: relative;
-  width: clamp(220px, 32vw, 280px);
-  height: clamp(220px, 32vw, 280px);
-  margin: 0 auto 16px auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Ambient Golden Aura */
-.intro-wreath-halo {
-  position: absolute;
-  width: 82%;
-  height: 82%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(235, 195, 115, 0.35) 0%, rgba(212, 175, 55, 0.1) 60%, transparent 75%);
-  filter: blur(14px);
-  z-index: 1;
-  animation: haloPulse 3.5s ease-in-out infinite alternate;
-}
-
-@keyframes haloPulse {
-  0% { transform: scale(0.92); opacity: 0.6; }
-  100% { transform: scale(1.08); opacity: 0.95; }
-}
-
-/* Bride & Groom Couple Portrait */
-.intro-couple-portrait {
-  position: absolute;
-  width: 68%;
-  height: 68%;
-  border-radius: 50%;
-  object-fit: cover;
+  perspective: 1150px;
+  perspective-origin: 50% 54%;
+  transform-style: preserve-3d;
   z-index: 2;
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.75), 0 10px 28px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
 }
 
-/* Circular Floral Frame Overlay */
-.intro-wreath-frame {
+.intro-door-leaf {
   position: absolute;
-  inset: 0;
+  top: 23.4199%;
+  height: 64.842%;
+  display: block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, filter;
+}
+
+.intro-door-leaf-left {
+  left: 29.0297%;
+  width: 21.0485%;
+  /* Pivot right along the left iron hinges */
+  transform-origin: 4% 50%;
+}
+
+.intro-door-leaf-right {
+  left: 50%;
+  width: 20.6573%;
+  /* Pivot right along the right iron hinges */
+  transform-origin: 96% 50%;
+}
+
+/* Static Stone Arch & Rose Frame (occludes inward-swinging doors cleanly) */
+.intro-door-frame {
+  position: relative;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  pointer-events: none;
   z-index: 3;
-  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.4));
-  animation: wreathFloat 5s ease-in-out infinite alternate;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 34px rgba(3, 8, 12, 0.65));
 }
 
-@keyframes wreathFloat {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.025); }
-}
-
-/* Couple Names */
-.intro-couple-names {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(34px, 5.5vw, 52px);
-  font-weight: 400;
-  color: #FFFFFF;
-  letter-spacing: 0.04em;
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.4);
-}
-
-.intro-amp {
-  font-family: 'Pinyon Script', cursive;
-  font-size: 1.25em;
-  color: #eed69b;
-  margin: 0 4px;
-}
-
-/* Invitation Text */
-.intro-invitation-text {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: clamp(14px, 1.8vw, 17.5px);
-  color: #b8dada;
-  max-width: 480px;
-  line-height: 1.45;
-  margin: 0 auto 16px auto;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
-}
-
-/* Date & Venue */
-.intro-date-venue {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(9px, 1.3vw, 11px);
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #eed69b;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 24px;
-}
-
-.intro-separator {
-  opacity: 0.5;
-  color: #cfaf64;
-}
-
-/* Swipe / Tap To Open Container */
-.intro-swipe-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+/* Interactive Click/Tap Hitbox over the Wooden Doorway */
+.intro-door-hitbox {
+  position: absolute;
+  left: 29.5%;
+  top: 24%;
+  width: 41%;
+  height: 64%;
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
   cursor: pointer;
+  z-index: 4;
   outline: none;
-  transition: transform 0.25s ease;
 }
 
-.intro-swipe-container:hover {
-  transform: translateY(-3px);
+.intro-door-hitbox:focus-visible {
+  box-shadow: 0 0 0 2px rgba(243, 206, 127, 0.85), 0 0 24px rgba(243, 206, 127, 0.45);
 }
 
-/* Animated Chevron Arrows */
-.intro-chevron-arrows {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 24px;
-  margin-bottom: 4px;
+/* Subtle golden shimmer along center seam on hover */
+.intro-seam-shimmer {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  bottom: 4%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 240, 198, 0.85) 35%,
+    rgba(255, 248, 224, 0.95) 55%,
+    rgba(255, 240, 198, 0.85) 75%,
+    transparent 100%
+  );
+  filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
 }
 
-.arrow-line {
-  font-size: 18px;
-  font-weight: 300;
-  color: #eed69b;
-  display: inline-block;
-  transform: rotate(90deg); /* Points chevron UP */
-  line-height: 0.7;
-  animation: bounceChevron 1.6s ease-in-out infinite;
+.intro-door-hitbox:hover .intro-seam-shimmer,
+.intro-door-hitbox:focus-visible .intro-seam-shimmer {
+  opacity: 0.7;
 }
 
-.arrow-line.a1 {
-  animation-delay: 0s;
-}
-
-.arrow-line.a2 {
-  animation-delay: 0.25s;
-  opacity: 0.6;
-}
-
-@keyframes bounceChevron {
-  0%, 100% {
-    transform: translateY(0) rotate(90deg);
-    opacity: 0.35;
-  }
-  50% {
-    transform: translateY(-5px) rotate(90deg);
-    opacity: 1;
-  }
-}
-
-/* Swipe Button Pill */
-.intro-swipe-btn {
-  background: rgba(18, 48, 58, 0.7);
-  border: 1px solid rgba(212, 175, 55, 0.6);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  padding: 10px 28px;
-  border-radius: 30px;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3), 0 0 14px rgba(212, 175, 55, 0.25);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  transition: all 0.3s ease;
-}
-
-.intro-swipe-container:hover .intro-swipe-btn {
-  background: rgba(22, 60, 72, 0.85);
-  border-color: rgba(235, 195, 115, 0.9);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4), 0 0 20px rgba(212, 175, 55, 0.45);
-}
-
-.intro-swipe-text {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: #FFFFFF;
-}
-
-.intro-tap-hint {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 11px;
-  color: #eed69b;
-  opacity: 0.8;
-}
-
-/* Mobile Responsiveness */
-@media (max-width: 600px) {
-  .intro-corner {
-    width: clamp(80px, 20vw, 110px);
-    height: clamp(80px, 20vw, 110px);
-  }
-  .intro-wreath-wrapper {
-    width: 210px;
-    height: 210px;
-    margin-bottom: 12px;
-  }
-  .intro-center-card {
-    padding: 14px;
-  }
-  .intro-date-venue {
-    flex-direction: column;
-    gap: 4px;
-    margin-bottom: 18px;
-  }
-  .intro-separator {
-    display: none;
-  }
-  .intro-swipe-btn {
-    padding: 8px 22px;
-  }
+/* Fullscreen Luminous Enter Bloom */
+.intro-enter-bloom {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 54%,
+    #ffffff 0%,
+    #fff7e2 36%,
+    rgba(248, 220, 166, 0.85) 72%,
+    rgba(218, 178, 114, 0.7) 100%
+  );
+  opacity: 0;
+  z-index: 10;
+  pointer-events: none;
+  will-change: opacity;
 }

@@ -54,7 +54,7 @@
 /* Individual Ceremony Card - Initial State for Scroll Entry */
 .ceremony-card {
   position: relative;
-  background: #FFFFFF;
+  background: transparent;
   border-radius: 20px;
   padding: 60px 30px 65px 30px;
   min-height: 330px;
@@ -64,18 +64,16 @@
   justify-content: center;
   gap: 16px;
   text-align: center;
-  border: 1px solid rgba(215, 185, 140, 0.45);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.08);
-  overflow: hidden;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
   cursor: pointer;
   opacity: 0;
   transform: translateY(46px) scale(0.93);
   filter: blur(4px);
   transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-              filter 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.35s ease,
-              border-color 0.35s ease;
+              filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--card-delay, 0s);
 }
 
@@ -89,8 +87,6 @@
 /* Hover Interaction */
 .ceremony-card.card-entered:hover {
   transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28), 0 0 24px rgba(225, 195, 140, 0.45);
-  border-color: rgba(210, 175, 120, 0.95);
   transition-delay: 0s;
 }
 
@@ -105,7 +101,7 @@
   background: linear-gradient(
     105deg,
     transparent 30%,
-    rgba(235, 195, 115, 0.32) 50%,
+    rgba(245, 215, 125, 0.22) 50%,
     transparent 70%
   );
   pointer-events: none;
@@ -144,7 +140,8 @@
   pointer-events: none;
   border-radius: 20px;
   z-index: 2;
-  opacity: 0.92;
+  opacity: 0.95;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
   transition: all 0.35s ease;
 }
 
@@ -158,16 +155,16 @@
     filter: drop-shadow(0 0 0 rgba(212, 175, 55, 0));
   }
   50% {
-    filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.6));
+    filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.65));
   }
   100% {
-    filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.15));
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
   }
 }
 
 .ceremony-card:hover .card-border-overlay {
   opacity: 1;
-  filter: drop-shadow(0 0 7px rgba(212, 175, 55, 0.6));
+  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 18px rgba(245, 215, 120, 0.65));
 }
 
 /* Group Containers */
@@ -194,7 +191,7 @@
 /* Title */
 .ceremony-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 22px;
+  font-size: 23px;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -204,34 +201,51 @@
 }
 
 .ceremony-card-flourish {
-  font-size: 12px;
-  color: #cfaf64;
+  font-size: 13px;
+  color: #F3CE7F;
   margin: 2px 0 4px 0;
-  opacity: 0.75;
+  opacity: 0.85;
   user-select: none;
+  text-shadow: 0 0 8px rgba(243, 206, 127, 0.5);
 }
 
-/* Card Theme Colors */
-.card-haldi .ceremony-title { color: #d6941d; }
-.card-mehendi .ceremony-title { color: #237e5b; }
-.card-sangeet .ceremony-title { color: #632b8c; }
-.card-wedding .ceremony-title { color: #b32242; }
-.card-reception .ceremony-title { color: #ba5c27; }
+/* Card Theme Colors for Dark Greenish Background */
+.card-haldi .ceremony-title {
+  color: #FEE585;
+  text-shadow: 0 0 16px rgba(254, 229, 133, 0.5), 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+.card-mehendi .ceremony-title {
+  color: #76ECC7;
+  text-shadow: 0 0 16px rgba(118, 236, 199, 0.5), 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+.card-sangeet .ceremony-title {
+  color: #DCA8FF;
+  text-shadow: 0 0 16px rgba(220, 168, 255, 0.5), 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+.card-wedding .ceremony-title {
+  color: #FFA4B2;
+  text-shadow: 0 0 16px rgba(255, 164, 178, 0.5), 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+.card-reception .ceremony-title {
+  color: #FFC08A;
+  text-shadow: 0 0 16px rgba(255, 192, 138, 0.5), 0 2px 6px rgba(0, 0, 0, 0.85);
+}
 
 /* Quote */
 .ceremony-quote {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: 13.5px;
-  color: #555555;
+  font-size: 14.5px;
+  color: #e2f4f7;
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.45;
   max-width: 215px;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   z-index: 3;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
 }
 
 /* Date & Time */
@@ -239,14 +253,15 @@
   font-family: 'Montserrat', sans-serif;
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #2c3e50;
+  color: #fcebbb;
   margin: 0;
-  max-width: 190px;
+  max-width: 200px;
   line-height: 1.45;
   position: relative;
   z-index: 3;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
 }
 
 /* Explore Link / Button */
@@ -256,28 +271,29 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #7b6343;
+  color: #F8E7BE;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   text-decoration: none;
-  background: rgba(253, 249, 240, 0.85);
-  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: rgba(13, 26, 33, 0.65);
+  border: 1px solid rgba(225, 195, 120, 0.5);
   border-radius: 20px;
   cursor: pointer;
-  padding: 6px 14px;
+  padding: 7px 16px;
   margin: 0;
   position: relative;
   z-index: 3;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4), inset 0 0 8px rgba(212, 175, 55, 0.12);
+  backdrop-filter: blur(8px);
   transition: all 0.25s ease;
 }
 
 .ceremony-card:hover .ceremony-explore-btn {
-  background: #FFFFFF;
-  border-color: rgba(212, 175, 55, 0.7);
-  color: #1a1a1a;
-  box-shadow: 0 4px 10px rgba(212, 175, 55, 0.2);
+  background: rgba(212, 175, 55, 0.28);
+  border-color: rgba(245, 215, 135, 0.9);
+  color: #FFFFFF;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5), 0 0 16px rgba(212, 175, 55, 0.4);
 }
 
 .ceremony-card:hover .ceremony-explore-btn::after {
