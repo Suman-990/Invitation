@@ -6,7 +6,7 @@
   width: 100vw;
   height: 100dvh;
   z-index: 9999;
-  background: radial-gradient(ellipse at 50% 48%, #1d4452 0%, #112b34 52%, #08151c 100%);
+  background: var(--invitation-pattern), radial-gradient(ellipse at 50% 48%, #1d4452 0%, #112b34 52%, #08151c 100%);
   display: flex;
   align-items: center;
   justify-content: center;
