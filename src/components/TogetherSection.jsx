@@ -43,12 +43,31 @@ export default function TogetherSection({ isActive }) {
     };
   }, [isActive]);
 
+  function replayAnimation() {
+    const section = sectionRef.current;
+    if (section.dataset.reveal !== 'visible') return;
+
+    section.dataset.reveal = 'pending';
+    // Commit the reset so the browser restarts every animation in the sequence.
+    section.getBoundingClientRect();
+    section.dataset.reveal = 'visible';
+  }
+
   return (
     <section className="together-section" ref={sectionRef} aria-labelledby="together-title">
       <h2 id="together-title">Together and Forever</h2>
 
       <div className="together-artwork" role="img" aria-label="A bride and groom surrounded by flowering branches and waves">
-        <img className="together-artwork-frame" src="/circular-wreath.png" alt="" width="1200" height="1200" />
+        {['stems', 'upper-left', 'upper-right', 'lower-right'].map((part) => (
+          <img
+            className={`together-artwork-frame together-frame-${part}`}
+            src="/circular-wreath.png"
+            alt=""
+            width="1200"
+            height="1200"
+            key={part}
+          />
+        ))}
         {['couple', 'left-branch', 'right-branch', 'waves'].map((layer) => (
           <div className={`together-artwork-layer together-artwork-${layer}`} key={layer}>
             <img src={illustration} alt="" width="736" height="736" />
@@ -59,6 +78,12 @@ export default function TogetherSection({ isActive }) {
       <div className="together-date">
         <time dateTime="2029-07-24">24 July 2029</time>
       </div>
+      <button
+        className="together-replay"
+        type="button"
+        aria-label="Replay the Together and Forever animation"
+        onClick={replayAnimation}
+      />
     </section>
   );
 }

@@ -1,4 +1,11 @@
+@property --together-wreath-sweep {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 360deg;
+}
+
 .together-section {
+  position: relative;
   display: grid;
   justify-items: center;
   align-content: center;
@@ -22,6 +29,7 @@
   position: relative;
   width: min(100%, 34rem, max(15rem, 63svh));
   aspect-ratio: 1;
+  container-type: inline-size;
   margin-block: clamp(0.5rem, 2svh, 1.5rem);
 }
 
@@ -41,6 +49,41 @@
   width: 100%;
   height: auto;
   pointer-events: none;
+}
+
+.together-frame-stems {
+  mask-image:
+    conic-gradient(from 135deg,
+      #000 calc(var(--together-wreath-sweep) / 2),
+      transparent 0 calc(360deg - var(--together-wreath-sweep) / 2),
+      #000 0),
+    radial-gradient(circle at 26.5% 16.5%, transparent 7cqw, #000 7cqw),
+    radial-gradient(circle at 76.5% 25.8%, transparent 9cqw, #000 9cqw),
+    radial-gradient(circle at 74% 76%, transparent 11cqw, #000 11cqw);
+  mask-composite: intersect;
+}
+
+.together-frame-upper-left {
+  --bloom-center: 26.5% 16.5%;
+  --bloom-radius: 7cqw;
+  --bloom-delay: 1440ms;
+}
+
+.together-frame-upper-right {
+  --bloom-center: 76.5% 25.8%;
+  --bloom-radius: 9cqw;
+  --bloom-delay: 840ms;
+}
+
+.together-frame-lower-right {
+  --bloom-center: 74% 76%;
+  --bloom-radius: 11cqw;
+  --bloom-delay: 0ms;
+}
+
+.together-artwork-frame:where(:not(.together-frame-stems)) {
+  clip-path: circle(var(--bloom-radius) at var(--bloom-center));
+  transform-origin: var(--bloom-center);
 }
 
 .together-artwork-layer {
@@ -90,39 +133,77 @@
   background: #a98448;
 }
 
+.together-replay {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .together-section[data-reveal='pending'] > * {
+  .together-section[data-reveal] .together-replay {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .together-section[data-reveal='pending'] .together-replay {
+    pointer-events: none;
+  }
+
+  .together-replay:focus-visible {
+    outline: 2px solid #a98448;
+    outline-offset: -4px;
+  }
+
+  .together-section[data-reveal='pending'] > :not(.together-replay) {
     opacity: 0;
   }
 
-  .together-section[data-reveal='visible'] .together-artwork::before,
-  .together-section[data-reveal='visible'] .together-artwork-frame,
-  .together-section[data-reveal='visible'] h2,
-  .together-section[data-reveal='visible'] .together-artwork-couple,
-  .together-section[data-reveal='visible'] .together-date {
-    animation: together-rise 900ms ease-out both;
+  .together-section[data-reveal='visible'] .together-artwork::before {
+    animation: together-rise 600ms ease-out both;
   }
 
-  .together-section[data-reveal='visible'] .together-artwork-left-branch,
-  .together-section[data-reveal='visible'] .together-artwork-right-branch {
-    animation: together-branch-reveal 1050ms 300ms ease-out both;
+  .together-section[data-reveal='visible'] h2 {
+    animation: together-write-title 1500ms 4300ms linear both;
+  }
+
+  .together-section[data-reveal='visible'] .together-frame-stems {
+    animation: together-wreath-grow 1450ms 200ms linear both;
+  }
+
+  .together-section[data-reveal='visible'] .together-artwork-frame:where(:not(.together-frame-stems)) {
+    animation: together-wreath-bloom 500ms var(--bloom-delay) ease-out both;
+  }
+
+  /* Finish the wreath before revealing the illustration inside it. */
+  .together-section[data-reveal='visible'] .together-artwork-couple {
+    animation: together-rise 550ms 1950ms ease-out both;
+  }
+
+  .together-artwork-left-branch {
+    --branch-delay: 3150ms;
+  }
+
+  .together-artwork-right-branch {
+    --branch-delay: 3250ms;
+  }
+
+  .together-section[data-reveal='visible'] :is(.together-artwork-left-branch, .together-artwork-right-branch) {
+    animation: together-branch-reveal 550ms var(--branch-delay) ease-out both;
   }
 
   .together-section[data-reveal='visible'] :is(.together-artwork-left-branch, .together-artwork-right-branch) img {
-    animation: together-branch-grow 1050ms 300ms ease-out both;
-  }
-
-  .together-section[data-reveal='visible'] .together-artwork-right-branch,
-  .together-section[data-reveal='visible'] .together-artwork-right-branch img {
-    animation-delay: 430ms;
+    animation: together-branch-grow 550ms var(--branch-delay) ease-out both;
   }
 
   .together-section[data-reveal='visible'] .together-artwork-waves {
-    animation: together-wave-reveal 1150ms 620ms ease-in-out both;
+    animation: together-wave-reveal 650ms 2500ms ease-in-out both;
   }
 
   .together-section[data-reveal='visible'] .together-date {
-    animation-delay: 1000ms;
+    animation: together-rise 500ms 3800ms ease-out both;
   }
 }
 
@@ -144,4 +225,19 @@
 @keyframes together-wave-reveal {
   from { opacity: 0; clip-path: inset(0 100% 0 0); }
   to { opacity: 1; clip-path: inset(0); }
+}
+
+@keyframes together-wreath-grow {
+  from { --together-wreath-sweep: 0deg; }
+  to { --together-wreath-sweep: 360deg; }
+}
+
+@keyframes together-wreath-bloom {
+  from { opacity: 0; transform: scale(0.65); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes together-write-title {
+  from { clip-path: inset(-0.25em 100% -0.25em -0.25em); }
+  to { clip-path: inset(-0.25em -0.25em -0.25em -0.25em); }
 }
