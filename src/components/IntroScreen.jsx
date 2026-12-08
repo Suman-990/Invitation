@@ -3,6 +3,9 @@ import gsap from 'gsap';
 import doorFrameImg from '../assets/intro/door-frame.webp';
 import doorLeftImg from '../assets/intro/door-left.webp';
 import doorRightImg from '../assets/intro/door-right.webp';
+import wallLantern from '../assets/intro/wall-lantern.webp';
+import gardenUrn from '../assets/intro/garden-urn.webp';
+import groundLantern from '../assets/intro/ground-lantern.webp';
 import './IntroScreen.css';
 
 export default function IntroScreen({ isOpen, onOpen }) {
@@ -222,67 +225,93 @@ export default function IntroScreen({ isOpen, onOpen }) {
       {/* Warm twilight atmosphere behind the door */}
       <div className="intro-ambient-backdrop" aria-hidden="true" />
 
-      {/* Centered Door Stage */}
-      <div ref={stageRef} className="intro-door-stage">
-        {/* Grounding floor shadow directly under the stone steps */}
-        <div className="intro-floor-shadow" aria-hidden="true" />
-
-        {/* Warm light spilling outward onto the frame & steps */}
-        <div ref={spillLightRef} className="intro-spill-light" aria-hidden="true" />
-
-        {/* Inside-the-doorway radiant light portal (behind wooden leaves & stone frame) */}
-        <div className="intro-doorway-portal-clip" aria-hidden="true">
-          <div ref={portalLightRef} className="intro-doorway-portal-glow" />
-          <div ref={raysRef} className="intro-doorway-light-rays" />
-        </div>
-
-        {/* 3D Perspective Layer for Left & Right Wooden Door Leaves */}
-        <div className="intro-door-leaves-perspective">
-          <div ref={leftDoorRef} className="intro-door-leaf intro-door-leaf-left">
-            <img
-              src={doorLeftImg}
-              alt=""
-              className="intro-door-leaf-img"
-              aria-hidden="true"
-              decoding="sync"
-              draggable={false}
-            />
-            <div ref={leftShadeRef} className="intro-door-leaf-shade" aria-hidden="true" />
-          </div>
-
-          <div ref={rightDoorRef} className="intro-door-leaf intro-door-leaf-right">
-            <img
-              src={doorRightImg}
-              alt=""
-              className="intro-door-leaf-img"
-              aria-hidden="true"
-              decoding="sync"
-              draggable={false}
-            />
-            <div ref={rightShadeRef} className="intro-door-leaf-shade" aria-hidden="true" />
-          </div>
-        </div>
-
-        {/* Static Stone Arch & Climbing Roses Frame (in front of inward-swinging doors) */}
-        <img
-          src={doorFrameImg}
-          alt="Rose-covered arched wooden entrance door"
-          className="intro-door-frame"
-          decoding="sync"
-          draggable={false}
-        />
-
-        {/* Interactive Click/Tap Hitbox over the Wooden Doorway */}
-        <button
-          type="button"
-          className="intro-door-hitbox"
-          onClick={triggerOpen}
-          disabled={isOpening}
-          aria-label="Open the door to view the wedding invitation"
-        >
-          <span className="intro-seam-shimmer" aria-hidden="true" />
-        </button>
+      <div className="intro-garden-path" aria-hidden="true" />
+      <div className="intro-garden-border" aria-hidden="true">
+        {['top-left', 'top-right', 'bottom-left', 'bottom-right'].map(corner => (
+          <span key={corner} className={`intro-garden-corner intro-garden-${corner}`} />
+        ))}
       </div>
+
+      <header className="intro-garden-heading">
+        <span className="intro-garden-rings" aria-hidden="true" />
+        <p>The Wedding of</p>
+        <h1>Jenifer &amp; Stephen</h1>
+      </header>
+
+      <div className="intro-garden-entrance">
+        {['left', 'right'].map(side => (
+          <div className={`intro-garden-scenery intro-garden-scenery-${side}`} key={side} aria-hidden="true">
+            <span className="intro-garden-butterfly" />
+            <img className="intro-garden-wall-lantern" src={wallLantern} alt="" />
+            <img className="intro-garden-urn" src={gardenUrn} alt="" />
+            <img className="intro-garden-ground-lantern" src={groundLantern} alt="" />
+          </div>
+        ))}
+        <div ref={stageRef} className="intro-door-stage">
+          {/* Grounding floor shadow directly under the stone steps */}
+          <div className="intro-floor-shadow" aria-hidden="true" />
+
+          {/* Warm light spilling outward onto the frame & steps */}
+          <div ref={spillLightRef} className="intro-spill-light" aria-hidden="true" />
+
+          {/* Inside-the-doorway radiant light portal (behind wooden leaves & stone frame) */}
+          <div className="intro-doorway-portal-clip" aria-hidden="true">
+            <div ref={portalLightRef} className="intro-doorway-portal-glow" />
+            <div ref={raysRef} className="intro-doorway-light-rays" />
+          </div>
+
+          {/* 3D Perspective Layer for Left & Right Wooden Door Leaves */}
+          <div className="intro-door-leaves-perspective">
+            <div ref={leftDoorRef} className="intro-door-leaf intro-door-leaf-left">
+              <img
+                src={doorLeftImg}
+                alt=""
+                className="intro-door-leaf-img"
+                aria-hidden="true"
+                decoding="sync"
+                draggable={false}
+              />
+              <div ref={leftShadeRef} className="intro-door-leaf-shade" aria-hidden="true" />
+            </div>
+
+            <div ref={rightDoorRef} className="intro-door-leaf intro-door-leaf-right">
+              <img
+                src={doorRightImg}
+                alt=""
+                className="intro-door-leaf-img"
+                aria-hidden="true"
+                decoding="sync"
+                draggable={false}
+              />
+              <div ref={rightShadeRef} className="intro-door-leaf-shade" aria-hidden="true" />
+            </div>
+          </div>
+
+          {/* Static Stone Arch & Climbing Roses Frame (in front of inward-swinging doors) */}
+          <img
+            src={doorFrameImg}
+            alt="Rose-covered arched wooden entrance door"
+            className="intro-door-frame"
+            decoding="sync"
+            draggable={false}
+          />
+
+          {/* Interactive Click/Tap Hitbox over the Wooden Doorway */}
+          <button
+            type="button"
+            className="intro-door-hitbox"
+            onClick={triggerOpen}
+            disabled={isOpening}
+            aria-label="Open the door to view the wedding invitation"
+          >
+            <span className="intro-seam-shimmer" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <button type="button" className="intro-garden-enter" onClick={triggerOpen} disabled={isOpening}>
+        Tap the Door to Enter
+      </button>
 
       {/* Luminous transition bloom as camera enters the doorway */}
       <div ref={enterBloomRef} className="intro-enter-bloom" aria-hidden="true" />

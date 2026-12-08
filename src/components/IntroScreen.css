@@ -6,10 +6,13 @@
   width: 100vw;
   height: 100dvh;
   z-index: 9999;
-  background: var(--invitation-pattern), radial-gradient(ellipse at 50% 48%, #1d4452 0%, #112b34 52%, #08151c 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(0.3rem, 1.15dvh, 0.8rem);
+  background: var(--invitation-pattern),
+    radial-gradient(ellipse at 50% 45%, #104150 0%, #082833 47%, #041319 85%);
   overflow: hidden;
   user-select: none;
   touch-action: none;
@@ -41,7 +44,7 @@
 /* Centered Door Stage (aspect locked to 1278x1772 door-frame.webp) */
 .intro-door-stage {
   position: relative;
-  height: min(86dvh, 118vw);
+  height: var(--entrance-height);
   aspect-ratio: 1278 / 1772;
   max-width: 92vw;
   z-index: 3;
@@ -265,4 +268,215 @@
   z-index: 10;
   pointer-events: none;
   will-change: opacity;
+}
+
+.intro-garden-border {
+  position: absolute;
+  inset: clamp(0.5rem, 1.6vmin, 1.15rem);
+  border: 1px solid #bb9254;
+  box-shadow: inset 0 0 0 3px #071a22, inset 0 0 0 4px #ac80476b;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.intro-garden-corner {
+  position: absolute;
+  width: clamp(2.5rem, 8vmin, 6rem);
+  aspect-ratio: 1;
+  background: url('../assets/intro/garden-corner.webp') center / contain no-repeat;
+}
+
+.intro-garden-top-left { top: 0; left: 0; }
+.intro-garden-top-right { top: 0; right: 0; transform: scaleX(-1); }
+.intro-garden-bottom-left { bottom: 0; left: 0; transform: scaleY(-1); }
+.intro-garden-bottom-right { bottom: 0; right: 0; transform: scale(-1); }
+
+.intro-garden-heading {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  color: #f5d999;
+  text-align: center;
+  text-shadow: 0 2px 8px #02131b;
+}
+
+.intro-garden-heading p {
+  margin-top: clamp(0.35rem, 1dvh, 0.75rem);
+  padding-bottom: 0.45em;
+  border-bottom: 1px solid #c39a598c;
+  font: 600 clamp(0.68rem, 1.6dvh, 1rem)/1.2 'Cormorant Garamond', serif;
+  letter-spacing: 0.27em;
+  text-transform: uppercase;
+}
+
+.intro-garden-heading h1 {
+  margin-top: 0.12em;
+  font: 400 clamp(2rem, min(10vw, 6.2dvh), 4.5rem)/1.05 'Alex Brush', cursive;
+}
+
+.intro-garden-rings {
+  display: block;
+  width: clamp(7rem, 21dvh, 13rem);
+  aspect-ratio: 344 / 87;
+  background: url('../assets/intro/garden-rings.webp') center / contain no-repeat;
+}
+
+.intro-garden-entrance {
+  position: relative;
+  --entrance-height: min(63dvh, 99vw);
+}
+
+.intro-garden-scenery {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.intro-garden-scenery-right {
+  transform: scaleX(-1);
+}
+
+.intro-garden-scenery img {
+  position: absolute;
+  height: auto;
+}
+
+.intro-garden-butterfly {
+  position: absolute;
+  top: 16%;
+  left: -5.5%;
+  width: 5.5%;
+  aspect-ratio: 39 / 42;
+  background: url('../assets/intro/garden-butterfly.webp') center / contain no-repeat;
+  filter: drop-shadow(0 0 0.4rem #ffce70b3);
+}
+
+.intro-garden-wall-lantern {
+  width: 15%;
+  left: -6%;
+  top: 29%;
+  filter: drop-shadow(0 0 0.8rem #f8a63b85);
+}
+
+.intro-garden-scenery-left .intro-garden-wall-lantern {
+  left: -11%;
+}
+
+.intro-garden-urn {
+  width: 28%;
+  left: -10%;
+  bottom: -0.7%;
+  filter: drop-shadow(0 0.35rem 0.3rem #071117a8);
+}
+
+.intro-garden-ground-lantern {
+  width: 14%;
+  left: -13%;
+  bottom: -5.5%;
+  filter: drop-shadow(0 0 0.8rem #efac588c);
+}
+
+.intro-garden-path {
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(7rem, 23dvh, 17rem);
+  background:
+    radial-gradient(ellipse at 50% 28%, #fac7772e, transparent 57%),
+    radial-gradient(ellipse at 50% 15%, transparent 15%, #041319ab 100%),
+    url('../assets/intro/garden-path.webp') center bottom / auto 100% repeat-x;
+  mask-image: linear-gradient(transparent, #000 37%);
+  pointer-events: none;
+}
+
+.intro-garden-enter {
+  z-index: 5;
+  width: clamp(11rem, 31dvh, 18.5rem);
+  aspect-ratio: 321 / 106;
+  padding: 0 1rem;
+  color: #fff0c9;
+  border: 0;
+  background: url('../assets/intro/garden-enter-plaque.webp') center / contain no-repeat;
+  text-shadow: 0 2px 4px #1c100b;
+  font: 600 clamp(0.95rem, 2.45dvh, 1.45rem)/1.2 'Cormorant Garamond', serif;
+  cursor: pointer;
+}
+
+.intro-garden-enter:hover,
+.intro-garden-enter:focus-visible {
+  filter: brightness(1.16);
+}
+
+.intro-screen-overlay.is-opening .intro-garden-scenery,
+.intro-screen-overlay.is-opening .intro-garden-heading,
+.intro-screen-overlay.is-opening .intro-garden-enter {
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+@media (max-width: 36rem) and (orientation: portrait) {
+  .intro-garden-entrance {
+    --entrance-height: min(62dvh, 107vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen-overlay.is-opening :is(.intro-garden-scenery, .intro-garden-heading, .intro-garden-enter) {
+    transition: none;
+  }
+}
+
+@media (max-height: 32rem) {
+  .intro-garden-entrance {
+    --entrance-height: min(52dvh, 92vw);
+  }
+
+  .intro-garden-heading h1 {
+    font-size: clamp(1.5rem, 6dvh, 2rem);
+  }
+
+  .intro-garden-heading p {
+    padding-bottom: 0.25em;
+  }
+
+  .intro-garden-rings {
+    width: clamp(5rem, 22dvh, 7rem);
+  }
+
+  .intro-garden-enter {
+    width: clamp(8rem, 31dvh, 11rem);
+  }
+}
+
+@media (min-width: 60rem) {
+  .intro-garden-path {
+    width: min(100%, 62rem);
+    margin-inline: auto;
+    height: clamp(7rem, 23dvh, 15rem);
+    background:
+      radial-gradient(ellipse at 50% 35%, #efb96b30, transparent 58%),
+      linear-gradient(to bottom, #07192025, #0719208c),
+      url('../assets/intro/garden-path.webp') center bottom / 100% auto no-repeat;
+    mask-image:
+      linear-gradient(transparent, #000 45%),
+      radial-gradient(ellipse 50% 92% at 50% 75%, #000 55%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  .intro-garden-entrance::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    bottom: -5%;
+    left: -20%;
+    width: 140%;
+    height: 12%;
+    background: radial-gradient(ellipse, #030c10bd, transparent 70%);
+    pointer-events: none;
+  }
+
+  .intro-garden-ground-lantern {
+    filter: drop-shadow(0 0.35rem 0.15rem #050b0edb) drop-shadow(0 0 0.75rem #efac5859);
+  }
 }
