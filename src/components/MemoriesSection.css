@@ -1,0 +1,364 @@
+.memories-section {
+  --memory-step: 100svh;
+  position: relative;
+  overflow: clip;
+  color: #f5e5c7;
+}
+
+.memories-section h2 {
+  margin: 0;
+  padding-inline: 1rem;
+  text-align: center;
+  font: normal clamp(2.35rem, min(6vw, 10svh), 5rem)/1.18 'Alex Brush', cursive;
+}
+
+.memories-section::after {
+  display: block;
+  height: calc(var(--memory-step) * var(--memory-spacer-count));
+  content: '';
+}
+
+.memories-scroll-track {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.memories-scroll-stop {
+  height: var(--memory-step);
+}
+
+.memories-stage {
+  position: sticky;
+  top: min(0px, calc(100svh - var(--memory-step)));
+  isolation: isolate;
+  background:
+    linear-gradient(to bottom, #081015, transparent 9rem, transparent calc(100% - 8rem), #081015),
+    var(--invitation-pattern),
+    radial-gradient(ellipse at 50% 48%, #20343a, #111d24 56%, #081015);
+  display: grid;
+  justify-items: center;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  gap: clamp(0.75rem, 2svh, 1.25rem);
+  width: 100%;
+  min-height: max(32rem, 100svh);
+  padding: clamp(2.25rem, 6svh, 4rem) 1rem clamp(1.75rem, 5svh, 3.5rem);
+}
+
+.memories-decoration {
+  display: contents;
+}
+
+.memories-stage img {
+  display: block;
+}
+
+.memories-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 4rem);
+  width: min(100%, 67rem);
+}
+
+.memories-story-heading {
+  justify-self: end;
+  text-align: right;
+}
+
+.memories-story-heading time {
+  display: block;
+  margin-bottom: 0.55rem;
+  color: #ddbf87;
+  font: 600 clamp(0.85rem, 1.5vw, 1.05rem)/1.3 'Cormorant Garamond', serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.memories-story-heading h3 {
+  margin: 0;
+  font: 400 clamp(2.1rem, 4vw, 4.25rem)/1.06 'Alex Brush', cursive;
+}
+
+.memories-story-copy {
+  max-width: 25ch;
+  margin: 0;
+  color: #f2e4cf;
+  font: 400 clamp(1.1rem, 1.9vw, 1.55rem)/1.45 'Cormorant Garamond', serif;
+}
+
+.memories-frame {
+  position: relative;
+  width: clamp(9rem, min(58vw, 36svh), 20rem);
+}
+
+.memories-frame::before {
+  position: absolute;
+  inset: 4.6% 2.8% 4% 7.6%;
+  border-radius: 50% / 32%;
+  background: radial-gradient(ellipse, #2a3a40, #111c23 75%);
+  content: '';
+}
+
+.memories-frame-art,
+.memories-platform-art {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+.memories-photo {
+  position: absolute;
+  top: 4.6%;
+  left: 7.6%;
+  width: 89.6%;
+  height: 91.4%;
+  object-fit: cover;
+  border-radius: 50% / 32%;
+}
+
+.memories-frame-bloom {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+}
+
+.memories-frame-flowers {
+  transform-origin: 17% 31%;
+  --frame-bloom-delay: 420ms;
+}
+
+.memories-frame-leaves {
+  transform-origin: 83% 87%;
+  --frame-bloom-delay: 650ms;
+}
+
+.memories-lanterns {
+  position: absolute;
+  top: -0.4rem;
+  width: clamp(3.5rem, min(15vw, 20svh), 9rem);
+  pointer-events: none;
+}
+
+.memories-lanterns img {
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 0 0.9rem #f8c46b38);
+}
+
+.memories-lanterns-left {
+  left: clamp(0.25rem, 8vw - 1.75rem, 9rem);
+}
+
+.memories-lanterns-right {
+  right: clamp(0.25rem, 8vw - 1.75rem, 9rem);
+  transform: scaleX(-1);
+}
+
+.memories-flowers {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  width: min(34%, 46svh, 26rem);
+  height: auto;
+  transform-origin: bottom center;
+  pointer-events: none;
+}
+
+.memories-flowers-left {
+  left: 0;
+  scale: -1 1;
+}
+
+.memories-flowers-right {
+  right: 0;
+}
+
+.memories-platform {
+  display: grid;
+  justify-items: center;
+  width: clamp(9rem, min(42vw, 31svh), 17rem);
+}
+
+.memories-pose-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(4rem, 16svh, 9rem);
+  margin-bottom: -2%;
+}
+
+.memories-pose {
+  position: absolute;
+  inset: auto 0 0;
+  width: auto;
+  max-width: 84%;
+  height: 100%;
+  margin-inline: auto;
+  object-fit: contain;
+  object-position: bottom;
+  transform-origin: center bottom;
+  filter: brightness(0) saturate(100%) invert(76%) sepia(23%) saturate(607%) hue-rotate(353deg) brightness(94%) drop-shadow(0 0 0.6rem #e4ae674d);
+}
+
+.memories-stage .memories-pose-out {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .invitation-app-root > .memories-section {
+    scroll-snap-align: none;
+  }
+
+  .memories-scroll-stop {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .memories-platform {
+    --wheel-direction: 1;
+  }
+
+  .memories-platform[data-direction='backward'] {
+    --wheel-direction: -1;
+  }
+
+  .memories-stage[data-in-view='true'] .memories-lanterns img {
+    animation: memories-sway 5s ease-in-out infinite alternate;
+  }
+
+  .memories-stage[data-in-view='true'] .memories-lanterns-right img {
+    animation-delay: -2s;
+  }
+
+  .memories-stage[data-in-view='true'] .memories-frame-art {
+    animation: memories-frame-fill 650ms ease-out both;
+  }
+
+  .memories-stage[data-in-view='true'] .memories-frame-bloom {
+    animation: memories-frame-bloom 1050ms var(--frame-bloom-delay)
+      cubic-bezier(0.2, 0.72, 0.28, 1) both;
+  }
+
+  .memories-stage[data-in-view='true'] .memories-frame::before,
+  .memories-stage[data-in-view='true'] .memories-photo {
+    animation: memories-frame-fill 750ms 400ms ease-out both;
+  }
+
+  .memories-stage[data-in-view='true'] .memories-story :is(.memories-story-heading, .memories-story-copy) {
+    animation: memories-arrive 650ms 180ms ease-out both;
+  }
+
+  .memories-stage[data-in-view='true'] .memories-pose-in {
+    animation: memories-wheel-in 600ms 150ms ease-out both;
+  }
+
+  .memories-stage[data-in-view='true'] .memories-pose-out {
+    display: block;
+    animation: memories-wheel-out 600ms ease-in both;
+  }
+
+  .memories-stage[data-in-view='true'] .memories-flowers {
+    animation:
+      memories-bloom 1150ms 250ms ease-out both,
+      memories-flower-sway 4600ms 1400ms ease-in-out infinite alternate;
+  }
+
+  .memories-stage[data-in-view='true'] .memories-flowers-right {
+    animation-direction: normal, alternate-reverse;
+  }
+}
+
+@keyframes memories-wheel-out {
+  from { opacity: 1; transform: none; }
+  to {
+    opacity: 0;
+    transform: translate(calc(-75% * var(--wheel-direction)), 55%)
+      rotate(calc(-65deg * var(--wheel-direction)));
+  }
+}
+
+@keyframes memories-wheel-in {
+  from {
+    opacity: 0;
+    transform: translate(calc(75% * var(--wheel-direction)), 55%)
+      rotate(calc(65deg * var(--wheel-direction)));
+  }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes memories-sway {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(2deg); }
+}
+
+@keyframes memories-frame-bloom {
+  0% { opacity: 0; transform: scale(0.48) rotate(-8deg); }
+  55% { opacity: 1; transform: scale(0.92) rotate(2deg); }
+  82% { opacity: 1; transform: scale(1.025); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes memories-frame-fill {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes memories-arrive {
+  from { opacity: 0; transform: translateY(1.25rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes memories-flower-sway {
+  from { rotate: -1deg; }
+  to { rotate: 1deg; }
+}
+
+@keyframes memories-bloom {
+  from { opacity: 0; clip-path: circle(0% at bottom right); }
+  to { opacity: 1; clip-path: circle(145% at bottom right); }
+}
+
+@media (max-height: 34rem) {
+  .memories-stage {
+    min-height: max(21rem, 100svh);
+    gap: 0.5rem;
+    padding-block: 1rem;
+  }
+
+  .memories-section h2 {
+    font-size: clamp(1.85rem, min(6vw, 9svh), 3rem);
+  }
+
+  .memories-frame {
+    width: min(46vw, 37svh);
+  }
+
+  .memories-platform {
+    width: min(38vw, 31svh);
+  }
+}
+
+@media (max-width: 37rem) {
+  .memories-story {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0.8rem;
+  }
+
+  .memories-story-heading {
+    justify-self: center;
+    text-align: center;
+  }
+
+  .memories-story-copy {
+    max-width: 32ch;
+    text-align: center;
+  }
+
+  .memories-frame {
+    width: clamp(9rem, min(50vw, 26svh), 13rem);
+  }
+}

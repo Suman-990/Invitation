@@ -5,6 +5,7 @@ import FloralBackground from './components/FloralBackground';
 import InvitationCard from './components/InvitationCard';
 import FallingLeaves from './components/FallingLeaves';
 import TogetherSection from './components/TogetherSection';
+import MemoriesSection from './components/MemoriesSection';
 import CeremonySection from './components/CeremonySection';
 import ThankYouSection from './components/ThankYouSection';
 import './App.css';
@@ -35,6 +36,7 @@ export default function App() {
       </section>
 
       <TogetherSection isActive={!isIntroOpen} />
+      <MemoriesSection isActive={!isIntroOpen} />
 
       {/* CEREMONIES & FUNCTIONS */}
       <CeremonySection />

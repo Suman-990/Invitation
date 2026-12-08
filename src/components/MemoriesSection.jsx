@@ -1,0 +1,186 @@
+import React, { useEffect, useRef, useState } from 'react';
+import lanterns from '../assets/memories/lanterns.webp';
+import frame from '../assets/memories/photo-frame.webp';
+import frameFlowers from '../assets/memories/photo-frame-flowers.webp';
+import frameLeaves from '../assets/memories/photo-frame-leaves.webp';
+import platform from '../assets/memories/platform.webp';
+import firstMeetingPose from '../assets/memories/first-dance.webp';
+import friendshipPose from '../assets/memories/friendship-pose.webp';
+import firstDatePose from '../assets/memories/first-date-pose.webp';
+import proposalPose from '../assets/memories/proposal-pose.webp';
+import engagementPose from '../assets/memories/engagement-pose.webp';
+import wildflowers from '../assets/memories/wildflowers.webp';
+import firstMeetingPhoto from '../assets/memories/memory1.jpeg';
+import friendshipPhoto from '../assets/memories/memory2.jpeg';
+import firstDatePhoto from '../assets/memories/memory3.jpeg';
+import proposalPhoto from '../assets/memories/memory4.jpeg';
+import engagementPhoto from '../assets/memories/memory5.jpeg';
+import './MemoriesSection.css';
+
+const memories = [
+  {
+    dateTime: '2021-03-12',
+    date: '12 March 2021',
+    title: 'The First Meeting',
+    story: "A rain-soaked evening, a crowded bookshop, and one shared umbrella. Neither of us remembers what we said, only that we didn't want to leave.",
+    photo: firstMeetingPhoto,
+    photoAlt: 'A couple sharing an umbrella in the rain',
+    pose: firstMeetingPose,
+    poseAlt: 'Illustration of the bride and groom under a shared umbrella',
+  },
+  {
+    dateTime: '2021-07-28',
+    date: '28 July 2021',
+    title: 'An Unlikely Friendship',
+    story: "Long walks that turned into longer conversations. Somewhere between the coffee and the laughter, we became each other's favourite person.",
+    photo: friendshipPhoto,
+    photoAlt: 'Two people talking over coffee by a café window',
+    pose: friendshipPose,
+    poseAlt: 'Illustration of the couple in the friendship scene',
+  },
+  {
+    dateTime: '2022-02-14',
+    date: '14 February 2022',
+    title: 'The First Date',
+    story: 'A little table by the sea, far too much dessert, and the quiet certainty that this was the beginning of something lasting.',
+    photo: firstDatePhoto,
+    photoAlt: 'A couple having dinner by the sea at sunset',
+    pose: firstDatePose,
+    poseAlt: 'Illustration of the couple on their first date',
+  },
+  {
+    dateTime: '2024-01-05',
+    date: '05 January 2024',
+    title: 'The Proposal',
+    story: 'At sunrise, on the same beach where we first spoke about forever. One question, one word, and a lifetime answered.',
+    photo: proposalPhoto,
+    photoAlt: 'A proposal on the beach',
+    pose: proposalPose,
+    poseAlt: 'Illustration of the proposal inside a heart',
+  },
+  {
+    dateTime: '2024-04-22',
+    date: '22 April 2024',
+    title: 'Our Engagement',
+    story: 'Surrounded by the families who raised us, we exchanged rings and promises under a canopy of marigolds and fairy lights.',
+    photo: engagementPhoto,
+    photoAlt: 'An engagement ring held up among warm lights',
+    pose: engagementPose,
+    poseAlt: 'Illustration of the couple framed by a floral heart',
+  },
+];
+
+export default function MemoriesSection({ isActive }) {
+  const sectionRef = useRef(null);
+  const stageRef = useRef(null);
+  const [isInView, setIsInView] = useState(false);
+  const [scene, setScene] = useState({ index: 0, previous: null });
+  const memory = memories[scene.index];
+  const previous = memories[scene.previous];
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const stage = stageRef.current;
+
+    function updateScene() {
+      const { top } = section.getBoundingClientRect();
+      const next = Math.min(memories.length - 1, Math.max(0, Math.round(-top / stage.offsetHeight)));
+      setScene(current => current.index === next ? current : { index: next, previous: current.index });
+    }
+
+    function measureStage() {
+      section.style.setProperty('--memory-step', `${stage.offsetHeight}px`);
+      updateScene();
+    }
+
+    const resizeObserver = new ResizeObserver(measureStage);
+    resizeObserver.observe(stage);
+    window.addEventListener('scroll', updateScene, { passive: true });
+    measureStage();
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener('scroll', updateScene);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isActive) return;
+    if (!('IntersectionObserver' in window)) {
+      setIsInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsInView(entry.isIntersecting);
+      if (!entry.isIntersecting) {
+        setScene(current => current.previous === null ? current : { ...current, previous: null });
+      }
+    });
+
+    observer.observe(stageRef.current);
+    return () => observer.disconnect();
+  }, [isActive]);
+
+  function finishPoseTransition(event) {
+    if (event.animationName === 'memories-wheel-in') {
+      setScene(current => current === scene ? { ...current, previous: null } : current);
+    }
+  }
+
+  return (
+    <section className="memories-section" ref={sectionRef} aria-labelledby="memories-title" style={{ '--memory-spacer-count': memories.length - 1 }}>
+      <div className="memories-stage" ref={stageRef} data-in-view={isActive && isInView}>
+        <h2 id="memories-title">The Story of Us</h2>
+        <div key={`lanterns-${scene.index}`} className="memories-decoration" aria-hidden="true">
+          <div className="memories-lanterns memories-lanterns-left">
+            <img src={lanterns} alt="" width="424" height="725" />
+          </div>
+          <div className="memories-lanterns memories-lanterns-right">
+            <img src={lanterns} alt="" width="424" height="725" />
+          </div>
+        </div>
+
+        <div className="memories-story" key={memory.dateTime}>
+          <div className="memories-story-heading">
+            <time dateTime={memory.dateTime}>{memory.date}</time>
+            <h3>{memory.title}</h3>
+          </div>
+
+          <div className="memories-frame">
+            <img className="memories-photo" src={memory.photo} alt={memory.photoAlt} />
+            <img className="memories-frame-art" src={frame} alt="" width="1168" height="1830" />
+            <img className="memories-frame-bloom memories-frame-flowers" src={frameFlowers} alt="" width="1168" height="1830" />
+            <img className="memories-frame-bloom memories-frame-leaves" src={frameLeaves} alt="" width="1168" height="1830" />
+          </div>
+
+          <p className="memories-story-copy">{memory.story}</p>
+        </div>
+
+        <div className="memories-decoration" aria-hidden="true">
+          <img className="memories-flowers memories-flowers-left" src={wildflowers} alt="" width="736" height="479" />
+          <img className="memories-flowers memories-flowers-right" src={wildflowers} alt="" width="736" height="479" />
+        </div>
+
+        <div className="memories-platform" data-direction={previous && scene.index < scene.previous ? 'backward' : 'forward'}>
+          <div className="memories-pose-stage">
+            {previous && (
+              <img className="memories-pose memories-pose-out" src={previous.pose} alt="" key={previous.dateTime} />
+            )}
+            <img
+              className={`memories-pose ${previous ? 'memories-pose-in' : ''}`}
+              src={memory.pose}
+              alt={memory.poseAlt}
+              onAnimationEnd={finishPoseTransition}
+              key={memory.dateTime}
+            />
+          </div>
+          <img className="memories-platform-art" src={platform} alt="" width="726" height="77" />
+        </div>
+      </div>
+
+      <div className="memories-scroll-track" aria-hidden="true">
+        {memories.map(memory => <div className="memories-scroll-stop" key={memory.dateTime} />)}
+      </div>
+    </section>
+  );
+}

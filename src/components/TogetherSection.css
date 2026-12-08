@@ -5,12 +5,13 @@
 }
 
 .together-section {
+  --flower-bed-height: clamp(3rem, 10vw, min(9rem, 18svh));
   position: relative;
   display: grid;
   justify-items: center;
   align-content: center;
   min-height: 100svh;
-  padding: clamp(1.5rem, 5svh, 3.5rem) 1rem;
+  padding: clamp(1.5rem, 5svh, 3.5rem) 1rem calc(var(--flower-bed-height) + 1rem);
   text-align: center;
   color: #f5e5c7;
   background:
@@ -27,7 +28,7 @@
 
 .together-artwork {
   position: relative;
-  width: min(100%, 34rem, max(15rem, 63svh));
+  width: min(100%, 34rem, max(13rem, 56svh));
   aspect-ratio: 1;
   container-type: inline-size;
   margin-block: clamp(0.5rem, 2svh, 1.5rem);
@@ -133,6 +134,29 @@
   background: #a98448;
 }
 
+.together-flower-bed {
+  position: absolute;
+  z-index: 1;
+  bottom: -0.5rem;
+  left: 0;
+  width: 100%;
+  height: var(--flower-bed-height);
+  display: flex;
+  justify-content: center;
+  overflow: clip;
+  mask-image: linear-gradient(to bottom, #000 75%, transparent);
+  pointer-events: none;
+}
+
+.together-flower-tile {
+  flex: 0 0 auto;
+  height: 100%;
+  aspect-ratio: 2875 / 486;
+  margin-inline: -1px;
+  background: url('../assets/together-flower-bed.webp') center bottom / contain no-repeat;
+  transform-origin: bottom center;
+}
+
 .together-replay {
   display: none;
 }
@@ -157,8 +181,13 @@
     outline-offset: -4px;
   }
 
-  .together-section[data-reveal='pending'] > :not(.together-replay) {
+  .together-section[data-reveal='pending'] > :not(.together-replay, .together-flower-bed) {
     opacity: 0;
+  }
+
+  .together-section[data-reveal='visible'] .together-flower-tile {
+    animation: together-bed-sway 5100ms calc(var(--flower-tile-index) * -420ms)
+      ease-in-out infinite;
   }
 
   .together-section[data-reveal='visible'] .together-artwork::before {
@@ -240,4 +269,10 @@
 @keyframes together-write-title {
   from { clip-path: inset(-0.25em 100% -0.25em -0.25em); }
   to { clip-path: inset(-0.25em -0.25em -0.25em -0.25em); }
+}
+
+@keyframes together-bed-sway {
+  0%, 100% { transform: skewX(-0.8deg); }
+  36% { transform: skewX(1.4deg); }
+  68% { transform: skewX(-0.2deg); }
 }

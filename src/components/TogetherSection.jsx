@@ -78,6 +78,15 @@ export default function TogetherSection({ isActive }) {
       <div className="together-date">
         <time dateTime="2029-07-24">24 July 2029</time>
       </div>
+      <div className="together-flower-bed" aria-hidden="true">
+        {Array.from({ length: 16 }, (_, index) => (
+          <span
+            className="together-flower-tile"
+            key={index}
+            style={{ '--flower-tile-index': index }}
+          />
+        ))}
+      </div>
       <button
         className="together-replay"
         type="button"
