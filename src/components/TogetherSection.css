@@ -1,0 +1,147 @@
+.together-section {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 100svh;
+  padding: clamp(1.5rem, 5svh, 3.5rem) 1rem;
+  text-align: center;
+  color: #f5e5c7;
+  background:
+    linear-gradient(to bottom, #081015, transparent min(18svh, 9rem),
+      transparent calc(100% - min(18svh, 9rem)), #081015),
+    var(--invitation-pattern),
+    radial-gradient(ellipse at center, #1b2d35 0%, #111a21 55%, #081015 100%);
+}
+
+.together-section h2 {
+  margin: 0;
+  font: normal clamp(2.5rem, min(8vw, 10svh), 6rem)/1.12 'Alex Brush', cursive;
+}
+
+.together-artwork {
+  position: relative;
+  width: min(100%, 34rem, max(15rem, 63svh));
+  aspect-ratio: 1;
+  margin-block: clamp(0.5rem, 2svh, 1.5rem);
+}
+
+.together-artwork::before {
+  content: '';
+  position: absolute;
+  inset: 10% 13% 12% 7%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 45% 38%, #fff8ea, #e8d8bc);
+}
+
+.together-artwork-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.together-artwork-layer {
+  position: absolute;
+  inset: 15% 22% 19% 12%;
+}
+
+.together-artwork-layer img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The adjoining clips let the branches and waves reveal independently. */
+.together-artwork-couple img {
+  clip-path: polygon(26% 0, 72% 0, 72% 55%, 100% 55%, 100% 76%, 0 76%, 0 73%, 26% 73%);
+}
+
+.together-artwork-left-branch img {
+  clip-path: polygon(0 0, 26% 0, 26% 73%, 0 73%);
+  transform-origin: 26% 73%;
+}
+
+.together-artwork-right-branch img {
+  clip-path: inset(0 0 45% 72%);
+  transform-origin: 90% 55%;
+}
+
+.together-artwork-waves img {
+  clip-path: inset(76% 0 0);
+}
+
+.together-date {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 4vw, 1.75rem);
+  font: 600 clamp(0.95rem, 3vw, 1.15rem)/1.4 'Cormorant Garamond', serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.together-date::before,
+.together-date::after {
+  content: '';
+  width: clamp(1rem, 8vw, 4rem);
+  height: 1px;
+  background: #a98448;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .together-section[data-reveal='pending'] > * {
+    opacity: 0;
+  }
+
+  .together-section[data-reveal='visible'] .together-artwork::before,
+  .together-section[data-reveal='visible'] .together-artwork-frame,
+  .together-section[data-reveal='visible'] h2,
+  .together-section[data-reveal='visible'] .together-artwork-couple,
+  .together-section[data-reveal='visible'] .together-date {
+    animation: together-rise 900ms ease-out both;
+  }
+
+  .together-section[data-reveal='visible'] .together-artwork-left-branch,
+  .together-section[data-reveal='visible'] .together-artwork-right-branch {
+    animation: together-branch-reveal 1050ms 300ms ease-out both;
+  }
+
+  .together-section[data-reveal='visible'] :is(.together-artwork-left-branch, .together-artwork-right-branch) img {
+    animation: together-branch-grow 1050ms 300ms ease-out both;
+  }
+
+  .together-section[data-reveal='visible'] .together-artwork-right-branch,
+  .together-section[data-reveal='visible'] .together-artwork-right-branch img {
+    animation-delay: 430ms;
+  }
+
+  .together-section[data-reveal='visible'] .together-artwork-waves {
+    animation: together-wave-reveal 1150ms 620ms ease-in-out both;
+  }
+
+  .together-section[data-reveal='visible'] .together-date {
+    animation-delay: 1000ms;
+  }
+}
+
+@keyframes together-rise {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes together-branch-reveal {
+  from { opacity: 0; clip-path: inset(75% 0 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+
+@keyframes together-branch-grow {
+  from { transform: scale(0.8) rotate(-3deg); }
+  to { transform: scale(1) rotate(0); }
+}
+
+@keyframes together-wave-reveal {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}

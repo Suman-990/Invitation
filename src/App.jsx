@@ -4,6 +4,7 @@ import BlossomBranches from './components/BlossomBranches';
 import FloralBackground from './components/FloralBackground';
 import InvitationCard from './components/InvitationCard';
 import FallingLeaves from './components/FallingLeaves';
+import TogetherSection from './components/TogetherSection';
 import CeremonySection from './components/CeremonySection';
 import ThankYouSection from './components/ThankYouSection';
 import './App.css';
@@ -33,10 +34,12 @@ export default function App() {
         </FloralBackground>
       </section>
 
-      {/* SECTION 2: CEREMONIES & FUNCTIONS */}
+      <TogetherSection isActive={!isIntroOpen} />
+
+      {/* CEREMONIES & FUNCTIONS */}
       <CeremonySection />
 
-      {/* SECTION 3: THANK YOU & BLESSINGS */}
+      {/* THANK YOU & BLESSINGS */}
       <ThankYouSection />
     </main>
   );
