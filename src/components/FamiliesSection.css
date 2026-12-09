@@ -1,0 +1,238 @@
+.families-section {
+  --families-gold: #ddbf87;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.35rem, 1.5svh, 0.9rem);
+  min-height: 0;
+  padding: clamp(4.5rem, 9vw, 6.5rem) 1rem clamp(3.25rem, 7vw, 5rem);
+  color: #f5e5c7;
+  text-align: center;
+  background:
+    url('../assets/families/bottom-left.webp') left -0.65rem bottom -0.45rem / clamp(5rem, 21vw, 14.25rem) auto no-repeat,
+    url('../assets/families/bottom-right.webp') right -0.65rem bottom -0.45rem / clamp(5rem, 21vw, 14.25rem) auto no-repeat,
+    linear-gradient(to bottom, #081015, transparent min(9rem, 20svh), transparent 88%, #081015),
+    var(--invitation-pattern),
+    radial-gradient(ellipse at 50% 48%, #20343a, #111d24 56%, #081015);
+  height: 100svh;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding-block: clamp(0.65rem, 3svh, 2rem);
+}
+
+.families-corner {
+  position: absolute;
+  z-index: -1;
+  top: -0.3rem;
+  width: clamp(4.5rem, min(21vw, 31svh), 13rem);
+  aspect-ratio: var(--corner-ratio);
+  pointer-events: none;
+  filter: saturate(0.72) brightness(0.9);
+}
+
+.families-corner--left {
+  left: -0.85rem;
+  --corner-ratio: 434 / 470;
+  --corner-flowers: url('../assets/families/left-flowers.webp');
+  --corner-lanterns: url('../assets/families/left-lanterns.webp');
+  --lantern-pivot: 33% 36%;
+}
+
+.families-corner--right {
+  right: -0.85rem;
+  --corner-ratio: 437 / 453;
+  --corner-flowers: url('../assets/families/right-flowers.webp');
+  --corner-lanterns: url('../assets/families/right-lanterns.webp');
+  --lantern-pivot: 66% 37%;
+}
+
+.families-corner::before,
+.families-corner::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.families-corner::before {
+  background: var(--corner-lanterns) center / contain no-repeat;
+  transform-origin: var(--lantern-pivot);
+}
+
+.families-corner::after {
+  background: var(--corner-flowers) center / contain no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .families-corner::before {
+    animation: families-lantern-sway 4.5s ease-in-out infinite alternate;
+  }
+
+  .families-corner--right::before {
+    animation-delay: -2s;
+    animation-duration: 5.4s;
+  }
+}
+
+@keyframes families-lantern-sway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+
+.families-heading h2,
+.families-card h3 {
+  color: var(--families-gold);
+  font-family: 'Alex Brush', cursive;
+  font-weight: 400;
+}
+
+.families-heading h2 {
+  max-width: 18ch;
+  margin-inline: auto;
+  font-size: clamp(1.65rem, min(7vw, 7svh), 4rem);
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.families-heading p,
+.families-card p {
+  font: 500 clamp(1.125rem, 2.5vw, 1.35rem)/1.35 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(0.78rem, min(3.6vw, 2.75svh), 1.2rem);
+}
+
+.families-heading p {
+  margin-top: 0.35rem;
+  font-size: clamp(0.9rem, 2.7svh, 1.3rem);
+}
+
+.families-list {
+  display: grid;
+  gap: clamp(0.35rem, 1.7svh, 1rem);
+  width: min(100%, 44rem, 115svh);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.families-card {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: 0.5rem;
+  align-items: center;
+  justify-items: stretch;
+  min-height: 0;
+}
+
+.families-card--bride {
+  --family-arch: url('../assets/families/bride-arch.webp');
+  --family-panel: url('../assets/families/bride-panel.webp');
+  --family-icon: url('../assets/families/beautiful bride silhouette art.png');
+}
+
+.families-card--groom {
+  --family-medallion-top: 22%;
+  --family-arch: url('../assets/families/groom-arch.webp');
+  --family-panel: url('../assets/families/groom-panel.webp');
+  --family-icon: url('../assets/families/EMAD ALHARTHI®️ on TikTok.png');
+}
+
+.families-portrait {
+  position: relative;
+  width: min(100%, calc(1.39 * (100svh - 11rem) / 2));
+  aspect-ratio: 1.39;
+  justify-self: end;
+}
+
+.families-portrait img {
+  position: absolute;
+  inset: 8% auto auto 16%;
+  width: 73%;
+  height: 80%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.85) brightness(0.96);
+  border-radius: 45% 49% 0 0 / 60% 61% 0 0;
+}
+
+.families-card--groom .families-portrait img {
+  object-position: center top;
+}
+
+.families-portrait::after {
+  position: absolute;
+  inset: 0;
+  background: var(--family-arch) center / 100% 100% no-repeat;
+  content: '';
+  pointer-events: none;
+}
+
+.families-card-copy {
+  --family-medallion-size: clamp(1.65rem, 6.5svh, 3.35rem);
+  position: relative;
+  display: grid;
+  container-type: size;
+  grid-template-rows: 46% minmax(0, 37%) 17%;
+  align-items: center;
+  min-height: 0;
+  padding-inline: 9%;
+  background: var(--family-panel) center / 100% 100% no-repeat;
+  width: 100%;
+  height: min(100%, 15rem);
+}
+
+.families-card-copy::before,
+.families-card-copy::after {
+  position: absolute;
+  top: var(--family-medallion-top, 17%);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  content: '';
+}
+
+.families-card-copy::before {
+  width: var(--family-medallion-size);
+  aspect-ratio: 1;
+  border: 1px solid var(--families-gold);
+  border-radius: 50%;
+  background: #112128;
+}
+
+.families-card-copy::after {
+  width: calc(var(--family-medallion-size) * 0.76);
+  aspect-ratio: 1;
+  background: var(--families-gold);
+  mask: var(--family-icon) center / contain no-repeat;
+}
+
+.families-card-text {
+  grid-row: 2;
+  display: grid;
+  justify-items: center;
+  gap: min(2cqh, 0.35rem);
+}
+
+.families-card h3 {
+  font-size: min(9.4cqw, 13.5cqh, 2.55rem);
+  line-height: 1;
+}
+
+.families-card p {
+  max-width: 38ch;
+  font-size: min(5.7cqw, 6.6cqh, 1.2rem);
+  line-height: 1.2;
+}
+
+.families-crest {
+  display: block;
+  width: auto;
+  height: clamp(1.25rem, 5svh, 2.65rem);
+}
+@media (max-height: 30rem) and (orientation: landscape) {
+  .families-list {
+    width: min(100%, 65rem);
+    grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+  }
+
+  .families-portrait {
+    width: min(100%, 44svh);
+  }
+}
