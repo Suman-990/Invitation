@@ -1,0 +1,64 @@
+.wedding-swing {
+  position: relative;
+  width: min(92%, 46svh, 29rem);
+  aspect-ratio: 1;
+  perspective: 29rem;
+  perspective-origin: 49% 31%;
+}
+
+.wedding-swing img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.wedding-swing img.wedding-swing-pillar {
+  inset: auto auto 0;
+  width: auto;
+  height: 91%;
+}
+
+.wedding-swing img.wedding-swing-pillar--left {
+  left: 15%;
+  transform: translateX(-50%);
+}
+
+.wedding-swing img.wedding-swing-pillar--right {
+  left: 85%;
+  transform: translateX(-50%) scaleX(-1);
+}
+
+.wedding-swing-seat {
+  transform-origin: 49% 31%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wedding-swing-seat {
+    animation: wedding-swing-sway 4.8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes wedding-swing-sway {
+  from { transform: rotate3d(1, 0.05, 0, -11deg) rotateZ(-1.2deg); }
+  to { transform: rotate3d(1, 0.05, 0, 13deg) rotateZ(1.2deg); }
+}
+
+.wedding-swing-section {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  justify-items: center;
+  height: 100svh;
+  padding-inline: 1rem;
+  background:
+    linear-gradient(to bottom, #081015, transparent 18%, transparent 88%, #081015),
+    var(--invitation-pattern),
+    radial-gradient(ellipse at center, #20343a, #111d24 56%, #081015);
+}
+
+.wedding-swing-section .wedding-swing {
+  grid-row: 2;
+  align-self: end;
+}

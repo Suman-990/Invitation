@@ -123,6 +123,9 @@
 
 .families-card--bride {
   --family-arch: url('../assets/families/bride-arch.webp');
+  --family-frame-base: url('../assets/families/bride-arch-base.webp');
+  --family-bloom-top: url('../assets/families/bride-arch-top.webp');
+  --family-bloom-bottom: url('../assets/families/bride-arch-bottom.webp');
   --family-panel: url('../assets/families/bride-panel.webp');
   --family-icon: url('../assets/families/beautiful bride silhouette art.png');
 }
@@ -130,6 +133,9 @@
 .families-card--groom {
   --family-medallion-top: 22%;
   --family-arch: url('../assets/families/groom-arch.webp');
+  --family-frame-base: url('../assets/families/groom-arch-base.webp');
+  --family-bloom-top: url('../assets/families/groom-arch-top.webp');
+  --family-bloom-bottom: url('../assets/families/groom-arch-bottom.webp');
   --family-panel: url('../assets/families/groom-panel.webp');
   --family-icon: url('../assets/families/EMAD ALHARTHI®️ on TikTok.png');
 }
@@ -234,5 +240,391 @@
 
   .families-portrait {
     width: min(100%, 44svh);
+  }
+}
+
+.families-card {
+  position: relative;
+}
+
+.families-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  border-radius: 1rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.families-open:focus-visible,
+.families-back:focus-visible {
+  outline: 2px solid var(--families-gold);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .families-card:hover .families-card-copy {
+    filter: brightness(1.07);
+  }
+}
+
+.families-detail-heading {
+  position: relative;
+  width: min(100%, 39rem);
+  padding-inline: 1rem;
+}
+
+.families-detail-heading h2 {
+  max-width: none;
+  font-size: clamp(1.7rem, min(7vw, 6.4svh), 3.8rem);
+}
+
+.families-detail-heading p {
+  max-width: 46ch;
+  margin-inline: auto;
+  font-size: clamp(0.82rem, 2.2svh, 1.1rem);
+}
+
+.families-detail-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 0.2rem;
+}
+
+.families-detail-emblem::before,
+.families-detail-emblem::after {
+  width: clamp(1.75rem, 7vw, 4.5rem);
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--families-gold));
+  content: '';
+}
+
+.families-detail-emblem::after {
+  transform: scaleX(-1);
+}
+
+.families-detail-icon {
+  display: block;
+  width: clamp(1.45rem, 5svh, 2.65rem);
+  height: clamp(1.45rem, 5svh, 2.65rem);
+  background: var(--families-gold);
+  mask: var(--family-icon) center / contain no-repeat;
+}
+
+.families-detail-footer {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+}
+
+.families-detail-footer img {
+  width: auto;
+  height: clamp(0.55rem, 2svh, 1.05rem);
+}
+
+.families-back {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 2.25rem;
+  padding: 0.2rem 0.9rem;
+  border: 1px solid var(--families-gold);
+  border-radius: 999px;
+  color: var(--families-gold);
+  background: #111d24;
+  font: 600 clamp(0.95rem, 2.2svh, 1.15rem)/1.1 'Cormorant Garamond', Georgia, serif;
+  cursor: pointer;
+}
+
+.families-back:hover {
+  background: #20343a;
+}
+
+.families-detail {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  justify-items: center;
+  align-items: center;
+  gap: clamp(0.35rem, 1.1svh, 0.65rem);
+  width: min(100%, 43rem);
+  height: min(100%, calc(min(60vw, 17.6rem) + clamp(9.75rem, 23svh, 14rem)));
+  min-height: 0;
+}
+
+.families-detail-stage {
+  container-type: size;
+  display: grid;
+  place-items: start center;
+  width: 100%;
+  height: 100%;
+}
+
+.families-detail-portrait {
+  --family-frame-base: url('../assets/families/detail-frame-base.webp');
+  --family-bloom-top: url('../assets/families/detail-frame-top.webp');
+  --family-bloom-bottom: url('../assets/families/detail-frame-bottom.webp');
+  --family-top-pivot: 17% 23%;
+  --family-bottom-pivot: 89% 85%;
+  position: relative;
+  width: min(100%, 165cqh, 29rem);
+  aspect-ratio: 235 / 142;
+}
+
+.families-detail-frame,
+.families-detail-photo {
+  position: absolute;
+}
+
+.families-detail-frame {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.families-detail-photo {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  clip-path: polygon(
+    7% 36%, 11% 26%, 18% 18%, 29% 15%, 42% 14%, 49% 11%,
+    53% 6%, 57% 10%, 63% 12%, 71% 13%, 78% 15%, 83% 18%,
+    87% 22%, 90% 28%, 91.5% 31%, 94% 33%, 96% 37%,
+    97% 43%, 96% 49%, 95% 82%, 92% 88%, 87% 91%,
+    13% 91%, 11% 87%, 9% 85%, 7% 84%
+  );
+  background: #e9ded0;
+  filter: saturate(0.85) brightness(0.96);
+}
+
+.families-detail-photo--groom {
+  background: #e6d7c6;
+}
+
+.families-detail-photo img {
+  display: block;
+  width: 100%;
+  height: 86%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center 47%;
+}
+
+.families-detail-photo--groom img {
+  height: 80%;
+  object-fit: contain;
+  object-position: center;
+  transform: translateY(5%);
+}
+
+.families-members {
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.2rem, 1svh, 0.6rem);
+}
+
+.families-members h3 {
+  display: grid;
+  place-items: center;
+  width: clamp(12.5rem, 32svh, 19rem);
+  aspect-ratio: 283 / 33;
+  background: url('../assets/families/detail-heading.webp') center / contain no-repeat;
+  color: var(--families-gold);
+  font: 600 clamp(0.8rem, 2svh, 1.1rem)/1 'Cormorant Garamond', Georgia, serif;
+}
+
+.families-members ul {
+  display: flex;
+  gap: clamp(0.65rem, 3vw, 2rem);
+  list-style: none;
+}
+
+.families-members li {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  font: 600 clamp(0.85rem, 2.2svh, 1.15rem)/1.05 'Cormorant Garamond', Georgia, serif;
+}
+
+.families-members li img {
+  display: block;
+  width: clamp(3.25rem, 12.5svh, 7rem);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.families-member-name {
+  max-width: 15ch;
+  color: #e2d0af;
+  font-size: 0.82em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+@media (max-height: 32rem) and (orientation: landscape) {
+  .families-detail {
+    width: min(100%, 47rem);
+    height: 100%;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .families-detail-footer {
+    grid-column: 1 / -1;
+  }
+}
+
+.families-frame-blooms,
+.families-frame-blooms::before,
+.families-frame-blooms::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.families-frame-blooms {
+  display: none;
+  z-index: 1;
+}
+
+.families-open {
+  z-index: 2;
+}
+
+.families-frame-blooms::before,
+.families-frame-blooms::after {
+  content: '';
+  background: var(--bloom-image) center / 100% 100% no-repeat;
+  transform-origin: var(--bloom-pivot);
+}
+
+.families-frame-blooms::before {
+  --bloom-image: var(--family-bloom-top);
+  --bloom-pivot: var(--family-top-pivot, 24% 29%);
+}
+
+.families-frame-blooms::after {
+  --bloom-image: var(--family-bloom-bottom);
+  --bloom-pivot: var(--family-bottom-pivot, 87% 80%);
+}
+
+.families-type-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .families-entered .families-type-letter {
+    animation: families-type-letter 220ms ease-out var(--letter-delay) both;
+  }
+
+  .families-entered :is(.families-heading, .families-card, .families-detail-portrait, .families-members h3, .families-members li, .families-detail-footer, .families-crest) {
+    animation: families-appear 520ms ease-out var(--family-entrance-delay, 0ms) both;
+  }
+
+  .families-entered .families-card--bride {
+    --family-entrance-delay: 130ms;
+  }
+
+  .families-entered .families-card--groom {
+    --family-entrance-delay: 270ms;
+  }
+
+  .families-detail-portrait {
+    --family-entrance-delay: 120ms;
+  }
+
+  .families-members h3 {
+    --family-entrance-delay: 320ms;
+  }
+
+  .families-members li {
+    --family-entrance-delay: 420ms;
+  }
+
+  .families-members li:nth-child(2) {
+    --family-entrance-delay: 515ms;
+  }
+
+  .families-members li:nth-child(3) {
+    --family-entrance-delay: 610ms;
+  }
+
+  .families-detail-footer,
+  .families-crest {
+    --family-entrance-delay: 540ms;
+  }
+
+  .families-entered .families-frame-blooms {
+    display: block;
+  }
+
+  .families-entered .families-portrait::after {
+    background-image: var(--family-frame-base);
+  }
+
+  .families-entered .families-detail-frame {
+    visibility: hidden;
+  }
+
+  .families-entered .families-detail-portrait::after {
+    position: absolute;
+    inset: 0;
+    background: var(--family-frame-base) center / 100% 100% no-repeat;
+    pointer-events: none;
+    content: '';
+  }
+
+  .families-entered .families-frame-blooms::before,
+  .families-entered .families-frame-blooms::after {
+    animation: families-bloom 750ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  }
+
+  .families-entered .families-frame-blooms::before {
+    animation-delay: calc(var(--family-entrance-delay, 0ms) + 110ms);
+  }
+
+  .families-entered .families-frame-blooms::after {
+    animation-delay: calc(var(--family-entrance-delay, 0ms) + 240ms);
+  }
+
+  .families-entered :is(.families-card, .families-detail-footer):focus-within {
+    animation: none;
+  }
+}
+
+@keyframes families-type-letter {
+  from { opacity: 0.76; }
+  to { opacity: 1; }
+}
+
+@keyframes families-appear {
+  from {
+    opacity: 0;
+    transform: translateY(0.65rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes families-bloom {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+
+  72% {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
   }
 }

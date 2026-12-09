@@ -1,0 +1,148 @@
+.wedding-countdown {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.35rem, 2vw, 2rem);
+  width: min(100%, 65rem);
+  min-height: 0;
+  text-align: center;
+  color: #f5e5c7;
+}
+
+.wedding-countdown-welcome,
+.wedding-countdown h2 {
+  color: #ddbf87;
+  font: 400 clamp(1.55rem, min(5vw, 6svh), 3.6rem)/1.02 'Alex Brush', cursive;
+  text-wrap: balance;
+}
+
+.wedding-countdown-clockwork {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: min(44vw, 37svh, 22rem);
+}
+
+.wedding-clock {
+  position: relative;
+  width: min(24vw, 23svh, 14rem);
+  aspect-ratio: 777 / 1497;
+  filter: saturate(0.85);
+}
+
+.wedding-clock > img:first-child {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wedding-clock-hand,
+.wedding-clock-pin {
+  position: absolute;
+  left: 51.45%;
+  top: 51.12%;
+}
+
+.wedding-clock-hand {
+  display: block;
+  width: auto;
+  height: var(--hand-size);
+  translate: -50% calc(-1 * var(--hand-pivot));
+  transform-origin: 50% var(--hand-pivot);
+}
+
+.wedding-clock-hour {
+  --hand-size: 10.5%;
+  --hand-pivot: 89%;
+}
+
+.wedding-clock-minute {
+  --hand-size: 14%;
+  --hand-pivot: 92%;
+}
+
+.wedding-clock-second {
+  --hand-size: 15%;
+  --hand-pivot: 92%;
+  opacity: 0.72;
+  filter: sepia(1) saturate(1.3) brightness(1.3);
+}
+
+.wedding-clock-pin {
+  width: 2.3%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #875e3e;
+  translate: -50% -50%;
+}
+
+.wedding-countdown-frame {
+  position: absolute;
+  z-index: 0;
+  top: 82%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  width: 82%;
+  aspect-ratio: 2128 / 628;
+  padding: 4% 16% 0;
+  isolation: isolate;
+}
+
+.wedding-countdown-frame::before {
+  position: absolute;
+  z-index: -1;
+  inset: 20% 9% 6%;
+  border-radius: 999px;
+  background: #111d24;
+  content: '';
+}
+
+.wedding-countdown-frame::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url('../assets/countdown/countdown-frame.webp') center / 100% 100% no-repeat;
+  content: '';
+}
+
+.wedding-countdown-frame div {
+  display: grid;
+  grid-template-rows: auto auto;
+  justify-items: center;
+}
+
+.wedding-countdown-frame dt {
+  grid-row: 2;
+  font: 600 clamp(0.64rem, 1.5vw, 0.95rem)/1 'Cormorant Garamond', Georgia, serif;
+}
+
+.wedding-countdown-frame dd {
+  grid-row: 1;
+  color: #e5c591;
+  font: 600 clamp(0.9rem, min(3.5vw, 4svh), 2.15rem)/1 'Cormorant Garamond', Georgia, serif;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 40rem) {
+  .wedding-countdown-clockwork {
+    width: min(52vw, 37svh);
+  }
+
+  .wedding-countdown-welcome,
+  .wedding-countdown h2 {
+    font-size: clamp(1rem, min(4.25vw, 6svh), 2.35rem);
+  }
+
+  .wedding-countdown-frame dt {
+    font-size: clamp(0.57rem, 2.1vw, 0.8rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wedding-clock-second {
+    display: none;
+  }
+}
