@@ -196,28 +196,25 @@
 
 .wedding-swing-section::before,
 .wedding-swing-section::after {
-  --curtain-bleed-inline: 9svh;
-  --curtain-bleed-top: 3svh;
   position: absolute;
   z-index: -1;
   inset-block: 0;
-  width: min(30vw, 66.67svh);
+  width: min(50%, 25svh);
+  background-image: url('../assets/countdown/curtain-mobile.webp');
   background-repeat: no-repeat;
-  background-size: auto calc(100% + var(--curtain-bleed-top));
+  background-size: auto 100%;
   pointer-events: none;
   content: '';
 }
 
 .wedding-swing-section::before {
   left: 0;
-  background-image: url('../assets/countdown/curtain-left.webp');
-  background-position: left calc(-1 * var(--curtain-bleed-inline)) top calc(-1 * var(--curtain-bleed-top));
+  background-position: left top;
 }
 
 .wedding-swing-section::after {
   right: 0;
-  background-image: url('../assets/countdown/curtain-right.webp');
-  background-position: right calc(-1 * var(--curtain-bleed-inline)) top calc(-1 * var(--curtain-bleed-top));
+  background-position: right top;
 }
 
 @media (max-width: 40rem) {
@@ -239,5 +236,297 @@
 
   .wedding-swing-section::after {
     content: none;
+  }
+}
+
+.wedding-garden-accents {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.wedding-garden-lights-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  opacity: 0.88;
+  filter: drop-shadow(0 2px 8px rgba(247, 200, 108, 0.28));
+}
+
+.wedding-garden-lights-tile {
+  flex: 0 0 auto;
+  width: min(36vw, 44svh, 28rem);
+  aspect-ratio: 714 / 213;
+  background: url('../assets/countdown/garden-lights.webp') center / 100% 100% no-repeat;
+}
+
+.wedding-garden-lights-tile--mirrored {
+  transform: scaleX(-1);
+}
+
+.wedding-top-lanterns,
+.wedding-top-lantern {
+  position: absolute;
+  top: 0;
+  display: block;
+  filter: drop-shadow(0 0 0.75rem rgba(246, 186, 82, 0.55));
+}
+
+.wedding-top-lanterns {
+  display: none;
+}
+
+.wedding-top-lantern {
+  width: clamp(1.7rem, min(2.9vw, 4.3svh), 2.7rem);
+  height: auto;
+  transform-origin: top center;
+}
+
+.wedding-top-lantern--center-left {
+  left: calc(50% - min(13.5vw, 17svh));
+  translate: -50% 0;
+}
+
+.wedding-top-lantern--center-right {
+  right: calc(50% - min(13.5vw, 17svh));
+  translate: 50% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wedding-top-lantern {
+    animation: wedding-lantern-sway 4.6s ease-in-out infinite alternate;
+  }
+
+  .wedding-top-lantern--center-right {
+    animation-delay: -2.1s;
+    animation-duration: 5.2s;
+  }
+}
+
+@keyframes wedding-lantern-sway {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(2deg); }
+}
+
+.wedding-garden-flourish,
+.wedding-garden-lanterns {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  background: center / contain no-repeat;
+}
+
+.wedding-garden-flourish {
+  top: 50%;
+  width: min(48vw, 26svh, 15rem);
+  aspect-ratio: 633 / 97;
+  background-image: url('../assets/countdown/garden-flourish.webp');
+  opacity: 0.76;
+}
+
+.wedding-garden-lanterns {
+  bottom: 2%;
+  left: calc(50% + min(32vw, 29svh));
+  width: min(19vw, 18svh);
+  aspect-ratio: 390 / 253;
+  background-image: url('../assets/countdown/garden-lanterns.webp');
+  filter: drop-shadow(0 0 0.55rem #f3b25360);
+}
+
+.wedding-golden-flow {
+  display: none;
+}
+
+.wedding-side-door,
+.wedding-swing-lanterns {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .wedding-top-lanterns {
+    display: block;
+    width: clamp(6.5rem, min(12.5vw, 19svh), 12rem);
+    height: auto;
+    opacity: 0.94;
+  }
+
+  .wedding-top-lanterns--left {
+    left: max(11vw, 17svh);
+    clip-path: inset(35.8% 0 0 0);
+    transform: translateY(-35.8%);
+  }
+
+  .wedding-top-lanterns--right {
+    right: max(11vw, 17svh);
+    clip-path: inset(37% 0 0 0);
+    transform: translateY(-37%);
+  }
+
+  .wedding-garden-lanterns {
+    display: none;
+  }
+
+  .wedding-swing-lanterns {
+    position: absolute;
+    bottom: 1.5%;
+    display: block;
+    width: min(8.5vw, 15svh, 9rem);
+    height: auto;
+    filter: drop-shadow(0 0 0.75rem rgba(246, 186, 82, 0.55));
+  }
+
+  .wedding-swing-lanterns--left {
+    right: calc(50% + min(21vw, 21.5svh, 13.8rem));
+    transform: scaleX(-1);
+  }
+
+  .wedding-swing-lanterns--right {
+    left: calc(50% + min(21vw, 21.5svh, 13.8rem));
+  }
+
+  .wedding-golden-flow {
+    position: absolute;
+    inset: auto 0 0;
+    height: min(34svh, 19rem);
+    display: block;
+    background:
+      radial-gradient(ellipse 20% 42% at 14% 78%, rgba(247, 194, 98, 0.2), transparent 70%),
+      radial-gradient(ellipse 20% 42% at 86% 78%, rgba(247, 194, 98, 0.2), transparent 70%),
+      radial-gradient(ellipse 34% 38% at 50% 92%, rgba(245, 206, 134, 0.16), transparent 70%);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, #000 30%, transparent 100%);
+  }
+
+  .wedding-golden-flow-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.95;
+  }
+
+  .wedding-side-door {
+    position: absolute;
+    bottom: 5.5%;
+    display: block;
+    width: min(17.5vw, 34svh);
+    aspect-ratio: 578 / 687;
+  }
+
+  .wedding-side-door--left {
+    left: max(4vw, 8svh);
+  }
+
+  .wedding-side-door--right {
+    right: max(4vw, 8svh);
+  }
+
+  .wedding-side-door-glow {
+    position: absolute;
+    inset: -35% -75% -25%;
+    background:
+      radial-gradient(ellipse 34% 32% at 50% 60%, rgba(243, 189, 98, 0.16), transparent 64%),
+      radial-gradient(circle at 38% 72%, rgba(255, 202, 102, 0.24), transparent 24%),
+      radial-gradient(circle at 69% 74%, rgba(255, 202, 102, 0.19), transparent 20%);
+    pointer-events: none;
+  }
+
+  .wedding-side-door--right .wedding-side-door-glow {
+    transform: scaleX(-1);
+  }
+
+  .wedding-side-door-arch {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.96;
+    filter: brightness(1.06) saturate(1.06);
+  }
+
+  .wedding-side-door-lantern {
+    position: absolute;
+    bottom: -1.5%;
+    display: block;
+    height: auto;
+    filter: drop-shadow(0 0 0.7rem rgba(246, 186, 82, 0.52));
+  }
+
+  .wedding-side-door-lantern--outer {
+    width: 39%;
+    left: 2%;
+  }
+
+  .wedding-side-door-lantern--inner {
+    width: 32%;
+    right: -13%;
+    bottom: -2%;
+  }
+
+  .wedding-side-door--right .wedding-side-door-lantern--outer {
+    left: auto;
+    right: 2%;
+    transform: scaleX(-1);
+  }
+
+  .wedding-side-door--right .wedding-side-door-lantern--inner {
+    right: auto;
+    left: -13%;
+    transform: scaleX(-1);
+  }
+
+  .wedding-side-door-butterfly {
+    position: absolute;
+    top: -11%;
+    width: 54%;
+    height: auto;
+    opacity: 0.92;
+    filter: drop-shadow(0 0 0.55rem rgba(245, 202, 114, 0.4));
+  }
+
+  .wedding-side-door--left .wedding-side-door-butterfly--top {
+    right: -21%;
+    transform: rotate(-8deg);
+  }
+
+  .wedding-side-door--right .wedding-side-door-butterfly--top {
+    left: -21%;
+    transform: scaleX(-1) rotate(-8deg);
+  }
+}
+
+@media (max-width: 40rem) {
+  .wedding-garden-lights-tile {
+    width: min(56vw, 39svh);
+  }
+
+  .wedding-top-lantern {
+    width: clamp(1.35rem, 6vw, 2rem);
+  }
+
+  .wedding-top-lantern--center-left {
+    left: calc(50% - min(22vw, 13svh));
+  }
+
+  .wedding-top-lantern--center-right {
+    right: calc(50% - min(22vw, 13svh));
+  }
+
+  .wedding-garden-flourish {
+    top: 48%;
+    width: min(41vw, 21svh);
+  }
+
+  .wedding-garden-lanterns {
+    left: 50%;
+    bottom: 2%;
+    width: min(18vw, 10svh);
   }
 }

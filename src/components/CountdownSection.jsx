@@ -2,6 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import clock from '../assets/countdown/floral-clock.webp';
 import hourHand from '../assets/countdown/clock-hour-hand.webp';
 import minuteHand from '../assets/countdown/clock-minute-hand.webp';
+import archLeft from '../assets/countdown/garden-arch-left.webp';
+import archRight from '../assets/countdown/garden-arch-right.webp';
+import lanternLarge from '../assets/countdown/garden-lantern-large.webp';
+import lanternSmall from '../assets/countdown/garden-lantern-small.webp';
+import gardenLanterns from '../assets/countdown/garden-lanterns.webp';
+import hangingLantern from '../assets/countdown/garden-hanging-lantern.webp';
+import leftLanterns from '../assets/families/left-lanterns.webp';
+import rightLanterns from '../assets/families/right-lanterns.webp';
+import butterflyFlourish from '../assets/countdown/garden-butterfly-flourish.webp';
 import WeddingSwing from './WeddingSwing';
 import CurtainReveal from './CurtainReveal';
 import './CountdownSection.css';
@@ -13,6 +22,8 @@ const units = [
   { label: 'Hours', seconds: 3600, limit: 24 },
   { label: 'Minutes', seconds: 60, limit: 60 },
 ];
+
+const lightTiles = [-3, -2, -1, 0, 1, 2, 3];
 
 export default function CountdownSection({ isActive }) {
   const sectionRef = useRef(null);
@@ -50,6 +61,81 @@ export default function CountdownSection({ isActive }) {
   return (
     <section className="wedding-swing-section" id="countdown" aria-labelledby="countdown-title" ref={sectionRef}>
       <CurtainReveal isOpen={curtainsOpen} />
+      <div className="wedding-garden-accents" aria-hidden="true">
+        <div className="wedding-garden-lights-bar">
+          {lightTiles.map(offset => (
+            <span
+              key={offset}
+              className={`wedding-garden-lights-tile${Math.abs(offset) % 2 === 1 ? ' wedding-garden-lights-tile--mirrored' : ''}`}
+            />
+          ))}
+        </div>
+        <img className="wedding-top-lanterns wedding-top-lanterns--left" src={leftLanterns} alt="" />
+        <img className="wedding-top-lanterns wedding-top-lanterns--right" src={rightLanterns} alt="" />
+        <img className="wedding-top-lantern wedding-top-lantern--center-left" src={hangingLantern} alt="" />
+        <img className="wedding-top-lantern wedding-top-lantern--center-right" src={hangingLantern} alt="" />
+
+        <div className="wedding-golden-flow">
+          <svg className="wedding-golden-flow-svg" viewBox="0 0 1440 300" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="golden-flow-left" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stopColor="#ffcf70" stopOpacity="0" />
+                <stop offset="18%" stopColor="#ffd782" stopOpacity="0.52" />
+                <stop offset="55%" stopColor="#e8bd6a" stopOpacity="0.28" />
+                <stop offset="92%" stopColor="#e8bd6a" stopOpacity="0.06" />
+                <stop offset="100%" stopColor="#e8bd6a" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="golden-flow-right" x1="100%" y1="50%" x2="0%" y2="50%">
+                <stop offset="0%" stopColor="#ffcf70" stopOpacity="0" />
+                <stop offset="18%" stopColor="#ffd782" stopOpacity="0.52" />
+                <stop offset="55%" stopColor="#e8bd6a" stopOpacity="0.28" />
+                <stop offset="92%" stopColor="#e8bd6a" stopOpacity="0.06" />
+                <stop offset="100%" stopColor="#e8bd6a" stopOpacity="0" />
+              </linearGradient>
+              <filter id="golden-flow-blur" x="-15%" y="-50%" width="130%" height="200%">
+                <feGaussianBlur stdDeviation="14" />
+              </filter>
+              <filter id="golden-flow-silk" x="-15%" y="-50%" width="130%" height="200%">
+                <feGaussianBlur stdDeviation="4.5" />
+              </filter>
+            </defs>
+            <g filter="url(#golden-flow-blur)">
+              <path d="M110 215 Q360 275 700 248 Q450 225 160 170 Z" fill="url(#golden-flow-left)" />
+              <path d="M175 245 Q430 282 720 258 Q455 258 205 220 Z" fill="url(#golden-flow-left)" opacity="0.85" />
+              <path d="M1330 215 Q1080 275 740 248 Q990 225 1280 170 Z" fill="url(#golden-flow-right)" />
+              <path d="M1265 245 Q1010 282 720 258 Q985 258 1235 220 Z" fill="url(#golden-flow-right)" opacity="0.85" />
+            </g>
+            <g filter="url(#golden-flow-silk)" opacity="0.72">
+              <path d="M165 228 Q410 264 675 248" fill="none" stroke="url(#golden-flow-left)" strokeWidth="7" strokeLinecap="round" />
+              <path d="M265 248 Q465 272 688 256" fill="none" stroke="url(#golden-flow-left)" strokeWidth="4" strokeLinecap="round" />
+              <path d="M1275 228 Q1030 264 765 248" fill="none" stroke="url(#golden-flow-right)" strokeWidth="7" strokeLinecap="round" />
+              <path d="M1175 248 Q975 272 752 256" fill="none" stroke="url(#golden-flow-right)" strokeWidth="4" strokeLinecap="round" />
+            </g>
+          </svg>
+        </div>
+
+        <div className="wedding-side-door wedding-side-door--left">
+          <span className="wedding-side-door-glow" />
+          <img className="wedding-side-door-arch" src={archLeft} alt="" width="578" height="687" />
+          <img className="wedding-side-door-lantern wedding-side-door-lantern--outer" src={lanternLarge} alt="" width="208" height="253" />
+          <img className="wedding-side-door-lantern wedding-side-door-lantern--inner" src={lanternSmall} alt="" width="182" height="251" />
+          <img className="wedding-side-door-butterfly wedding-side-door-butterfly--top" src={butterflyFlourish} alt="" width="714" height="491" />
+        </div>
+
+        <div className="wedding-side-door wedding-side-door--right">
+          <span className="wedding-side-door-glow" />
+          <img className="wedding-side-door-arch" src={archRight} alt="" width="586" height="687" />
+          <img className="wedding-side-door-lantern wedding-side-door-lantern--outer" src={lanternLarge} alt="" width="208" height="253" />
+          <img className="wedding-side-door-lantern wedding-side-door-lantern--inner" src={lanternSmall} alt="" width="182" height="251" />
+          <img className="wedding-side-door-butterfly wedding-side-door-butterfly--top" src={butterflyFlourish} alt="" width="714" height="491" />
+        </div>
+
+        <img className="wedding-swing-lanterns wedding-swing-lanterns--left" src={gardenLanterns} alt="" width="390" height="253" />
+        <img className="wedding-swing-lanterns wedding-swing-lanterns--right" src={gardenLanterns} alt="" width="390" height="253" />
+
+        <span className="wedding-garden-flourish" />
+        <span className="wedding-garden-lanterns" />
+      </div>
       <div className="wedding-countdown">
         <p className="wedding-countdown-welcome">We await your arrival</p>
         <div className="wedding-countdown-clockwork">
