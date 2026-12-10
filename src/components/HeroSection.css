@@ -7,10 +7,10 @@
   min-height: 100svh;
   padding: clamp(5rem, 13svh, 10rem) 1rem clamp(5rem, 12svh, 9rem);
   background:
-    linear-gradient(#0b1b24b3, #0b1b2466),
+    linear-gradient(#111d248c, #111d244d),
     var(--invitation-pattern),
-    radial-gradient(ellipse at center, #1d3949, #091922 75%);
-  color: #fff3df;
+    radial-gradient(ellipse at center, #20343a, #111d24 56%, #081015);
+  color: #f2e4cf;
   text-align: center;
 }
 
@@ -19,6 +19,7 @@
   inset-inline: 0;
   z-index: -1;
   pointer-events: none;
+  filter: saturate(0.77) brightness(0.88) contrast(0.92);
 }
 
 .hero-canopy {
@@ -68,7 +69,7 @@
   place-items: center;
   width: clamp(5rem, 13svh, 9rem);
   aspect-ratio: 1;
-  color: #ffda88;
+  color: #e3c58d;
   container-type: inline-size;
 }
 
@@ -94,9 +95,9 @@
 
 .hero-welcome {
   padding: 0.28rem clamp(0.7rem, 3vw, 1.5rem);
-  border: 1px solid #dca74f;
+  border: 1px solid #b99457;
   border-radius: 100vw;
-  color: #ffe0a0;
+  color: #e9d0a0;
   font: 600 clamp(0.67rem, 2.7vw, 1rem)/1.2 'Cormorant Garamond', serif;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -104,7 +105,7 @@
 
 .hero-greeting,
 .hero-names {
-  color: #ffcf79;
+  color: #ddbf87;
   font: 400 clamp(1.95rem, min(8vw, 7svh), 4.3rem)/1.07 'Alex Brush', cursive;
 }
 
@@ -127,10 +128,29 @@
   width: auto;
   height: 100%;
   fill: #102531;
-  stroke: #ffcf79;
+  stroke: #ddbf87;
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.hero-heart-replay {
+  display: grid;
+  place-items: center;
+  width: max(2.75rem, 100%);
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  cursor: pointer;
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+}
+
+.hero-heart-replay .hero-heart-icon {
+  height: clamp(1.4rem, 3.4svh, 2.2rem);
 }
 
 .hero-flourish {
@@ -162,8 +182,8 @@
 .hero-continue::after {
   width: 0.6rem;
   height: 0.6rem;
-  border-right: 2px solid #ffcf79;
-  border-bottom: 2px solid #ffcf79;
+  border-right: 2px solid #ddbf87;
+  border-bottom: 2px solid #ddbf87;
   rotate: 45deg;
   content: '';
 }
@@ -247,7 +267,7 @@
 
 .hero-butterfly-wings,
 .hero-butterfly-details {
-  filter: drop-shadow(0 0 3px #efb85465);
+  filter: saturate(0.76) brightness(0.92) drop-shadow(0 0 3px #ddbf8740);
 }
 
 .hero-butterfly-details {

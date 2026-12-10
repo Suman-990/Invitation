@@ -74,9 +74,23 @@ export default function MemoriesSection({ isActive }) {
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
   const [isInView, setIsInView] = useState(false);
+  const [canAutoplay, setCanAutoplay] = useState(false);
+  const [isPaused, setIsPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [isPageVisible, setIsPageVisible] = useState(() => !document.hidden);
   const [scene, setScene] = useState({ index: 0, previous: null });
   const memory = memories[scene.index];
   const previous = memories[scene.previous];
+  const hasNextScene = scene.index < memories.length - 1;
+  const isPlaying = isActive && canAutoplay && isPageVisible && !isPaused;
+
+  useEffect(() => {
+    function updatePageVisibility() {
+      setIsPageVisible(!document.hidden);
+    }
+
+    document.addEventListener('visibilitychange', updatePageVisibility);
+    return () => document.removeEventListener('visibilitychange', updatePageVisibility);
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -112,14 +126,24 @@ export default function MemoriesSection({ isActive }) {
 
     const observer = new IntersectionObserver(([entry]) => {
       setIsInView(entry.isIntersecting);
+      setCanAutoplay(entry.intersectionRatio >= 0.65);
       if (!entry.isIntersecting) {
         setScene(current => current.previous === null ? current : { ...current, previous: null });
       }
-    });
+    }, { threshold: [0, 0.65] });
 
     observer.observe(stageRef.current);
     return () => observer.disconnect();
   }, [isActive]);
+
+  function advanceScene() {
+    if (!isPlaying || !hasNextScene) return;
+    const sectionTop = sectionRef.current.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({
+      top: sectionTop + (scene.index + 1) * stageRef.current.offsetHeight,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  }
 
   function finishPoseTransition(event) {
     if (event.animationName === 'memories-wheel-in') {
@@ -131,16 +155,31 @@ export default function MemoriesSection({ isActive }) {
     <section className="memories-section" ref={sectionRef} aria-labelledby="memories-title" style={{ '--memory-spacer-count': memories.length - 1 }}>
       <div className="memories-stage" ref={stageRef} data-in-view={isActive && isInView}>
         <h2 id="memories-title">The Story of Us</h2>
-        <div className="memories-scene-indicator">
+        <div className="memories-scene-indicator" data-playing={isPlaying}>
           <ol aria-label="Story scenes">
             {memories.map((item, index) => (
-              <li key={item.dateTime} aria-current={index === scene.index ? 'step' : undefined}>
+              <li key={item.dateTime} aria-current={index === scene.index ? 'step' : undefined} data-complete={index < scene.index}>
                 <span className="memories-scene-label">{item.title}</span>
+                {index < memories.length - 1 && (
+                  <span className="memories-scene-track" aria-hidden="true">
+                    {index === scene.index && <span className="memories-scene-progress" onAnimationEnd={advanceScene} />}
+                  </span>
+                )}
               </li>
             ))}
           </ol>
-          {scene.index < memories.length - 1 && (
-            <p className="memories-scroll-hint">Scroll <span aria-hidden="true">↓</span></p>
+          {hasNextScene && (
+            <>
+              <button
+                type="button"
+                className="memories-playback"
+                aria-label={isPaused ? 'Play story scenes' : 'Pause story scenes'}
+                onClick={() => setIsPaused(paused => !paused)}
+              >
+                <span aria-hidden="true">{isPaused ? '▶' : 'Ⅱ'}</span>
+              </button>
+              <p className="memories-scroll-hint">Scroll <span aria-hidden="true">↓</span></p>
+            </>
           )}
         </div>
         <div key={`lanterns-${scene.index}`} className="memories-decoration" aria-hidden="true">

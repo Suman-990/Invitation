@@ -69,7 +69,7 @@
 
 .memories-scroll-hint {
   position: absolute;
-  top: calc(100% + 0.65rem);
+  top: calc(100% + 2.55rem);
   inset-inline-end: 0;
   margin: 0;
   color: #ddbf87;
@@ -78,11 +78,60 @@
 }
 
 .memories-scene-indicator li {
+  position: relative;
   display: grid;
   place-items: center;
   width: 0.8rem;
   height: 0.8rem;
   color: #ddbf87;
+}
+
+.memories-scene-track {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 2px;
+  height: 0.6rem;
+  translate: -50% 0;
+  background: #ddbf874a;
+}
+
+.memories-scene-indicator [data-complete='true'] .memories-scene-track,
+.memories-scene-progress {
+  background: #f5d28f;
+}
+
+.memories-scene-progress {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: top;
+  animation: memories-scene-timer 5s linear both paused;
+}
+
+.memories-scene-indicator[data-playing='true'] .memories-scene-progress {
+  animation-play-state: running;
+}
+
+@keyframes memories-scene-timer {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.memories-playback {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  inset-inline-end: -0.4rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #ddbf8780;
+  border-radius: 50%;
+  background: #111d24;
+  color: #f5d28f;
+  font-size: 0.78rem;
+  cursor: pointer;
 }
 
 .memories-scene-indicator li::before {
