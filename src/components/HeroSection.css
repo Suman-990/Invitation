@@ -1,0 +1,315 @@
+.hero-section {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100svh;
+  padding: clamp(5rem, 13svh, 10rem) 1rem clamp(5rem, 12svh, 9rem);
+  background:
+    linear-gradient(#0b1b24b3, #0b1b2466),
+    var(--invitation-pattern),
+    radial-gradient(ellipse at center, #1d3949, #091922 75%);
+  color: #fff3df;
+  text-align: center;
+}
+
+.hero-art {
+  position: absolute;
+  inset-inline: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-canopy {
+  top: 0;
+}
+
+.hero-garland {
+  top: 0;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: 52%;
+  height: min(9svh, 11vw);
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%);
+}
+
+.hanging-garland {
+  background: url('../assets/hero/hanging-garland.webp') center top / auto 100% repeat-x;
+  transform-origin: center top;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hanging-garland {
+    animation: hero-garland-sway 6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes hero-garland-sway {
+  from { transform: skewX(-2deg); }
+  to { transform: skewX(2deg); }
+}
+
+.hero-wall {
+  bottom: 0;
+}
+
+.hero-invitation {
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.35rem, 1.3svh, 0.85rem);
+  width: min(100%, 35rem);
+}
+
+.hero-monogram {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(5rem, 13svh, 9rem);
+  aspect-ratio: 1;
+  color: #ffda88;
+  container-type: inline-size;
+}
+
+.hero-monogram-initials {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.12em;
+  width: 60%;
+  font: italic 600 29cqw/1 'Cormorant Garamond', Georgia, serif;
+}
+
+.hero-monogram img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.hero-monogram small,
+.hero-names small {
+  font-size: 0.62em;
+}
+
+.hero-welcome {
+  padding: 0.28rem clamp(0.7rem, 3vw, 1.5rem);
+  border: 1px solid #dca74f;
+  border-radius: 100vw;
+  color: #ffe0a0;
+  font: 600 clamp(0.67rem, 2.7vw, 1rem)/1.2 'Cormorant Garamond', serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.hero-greeting,
+.hero-names {
+  color: #ffcf79;
+  font: 400 clamp(1.95rem, min(8vw, 7svh), 4.3rem)/1.07 'Alex Brush', cursive;
+}
+
+.hero-message {
+  max-width: 37ch;
+  font: 600 clamp(1rem, 2.6svh, 1.5rem)/1.22 'Cormorant Garamond', serif;
+  text-wrap: pretty;
+}
+
+.hero-heart {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(53%, 15rem);
+  height: clamp(1.4rem, 3.4svh, 2.2rem);
+}
+
+.hero-heart-icon {
+  position: relative;
+  width: auto;
+  height: 100%;
+  fill: #102531;
+  stroke: #ffcf79;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-flourish {
+  width: min(36%, 9rem);
+}
+
+.hero-names {
+  display: grid;
+  font-size: clamp(1.85rem, min(7vw, 6svh), 3.65rem);
+}
+
+.hero-details {
+  display: grid;
+  font: 600 clamp(0.85rem, 2svh, 1.12rem)/1.2 'Cormorant Garamond', serif;
+}
+
+.hero-continue {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem;
+  color: inherit;
+  font: 500 clamp(0.58rem, 1.8vw, 0.74rem)/1.2 'Montserrat', sans-serif;
+  letter-spacing: 0.17em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.hero-continue::after {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 2px solid #ffcf79;
+  border-bottom: 2px solid #ffcf79;
+  rotate: 45deg;
+  content: '';
+}
+
+@media (width > 40rem) {
+  .hero-section {
+    padding-block: 7svh 9svh;
+  }
+
+  .hero-canopy {
+    --corner-width: min(38vw, 58svh);
+    height: calc(var(--corner-width) * 500 / 836);
+  }
+
+  .hero-canopy::before,
+  .hero-canopy::after {
+    position: absolute;
+    inset-block: 0;
+    width: var(--corner-width);
+    background: center / 100% 100% no-repeat;
+    content: '';
+  }
+
+  .hero-canopy::before {
+    left: 0;
+    background-image: url('../assets/hero/canopy-left.webp');
+    mask-image: linear-gradient(to right, #000 97%, transparent);
+  }
+
+  .hero-canopy::after {
+    right: 0;
+    background-image: url('../assets/hero/canopy-right.webp');
+    mask-image: linear-gradient(to left, #000 97%, transparent);
+  }
+
+  .hero-wall {
+    --wall-side: min(37vw, 43svh);
+    height: calc(var(--wall-side) * 371 / 680);
+    background:
+      url('../assets/hero/wall-left.webp') left bottom / var(--wall-side) 100% no-repeat,
+      url('../assets/hero/wall-right.webp') right bottom / var(--wall-side) 100% no-repeat,
+      url('../assets/hero/wall-center.webp') center bottom / calc(var(--wall-side) * 312 / 680) 100% no-repeat,
+      url('../assets/hero/wall-molding.webp') center bottom / calc(100% - 2 * var(--wall-side) + 4px) 100% no-repeat;
+  }
+
+  .hero-invitation {
+    gap: clamp(0.25rem, 1svh, 0.65rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  .hero-garland {
+    width: 55%;
+    height: min(6svh, 9vw);
+  }
+
+  .hero-canopy {
+    height: min(68vw, 31svh);
+    background: url('../assets/hero/canopy-mobile.webp') center / 100% 100% no-repeat;
+  }
+
+  .hero-wall {
+    height: min(48vw, 23svh);
+    background: url('../assets/hero/lantern-wall-mobile.webp') center / 100% 100% no-repeat;
+  }
+}
+
+.hero-butterflies {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100vw, 184.615svh);
+  height: auto;
+  translate: -50% -50%;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.hero-butterfly-wings,
+.hero-butterfly-details {
+  filter: drop-shadow(0 0 3px #efb85465);
+}
+
+.hero-butterfly-details {
+  stroke-width: 1;
+}
+
+.hero-butterfly-body {
+  fill: url('#hero-butterfly-gold');
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-butterflies path[pathLength],
+  .hero-heart-icon path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .hero-butterfly-details {
+    opacity: 0;
+  }
+
+  .hero-heart-icon path {
+    fill: transparent;
+  }
+
+  .hero-heart[data-active='true'] .hero-heart-icon path {
+    animation: hero-butterfly-draw 650ms ease-in-out 200ms both;
+  }
+
+  .hero-butterflies[data-active='true'] .hero-butterfly-thread path {
+    animation: hero-butterfly-draw 1.4s ease-in-out 850ms both;
+  }
+
+  .hero-butterflies[data-active='true'] .hero-butterfly-wings path {
+    animation: hero-butterfly-draw 1.35s ease-out 2.25s both;
+  }
+
+  .hero-butterflies[data-active='true'] .hero-butterfly-details {
+    animation: hero-butterfly-finish 650ms ease-out 3.15s both;
+  }
+}
+
+@keyframes hero-butterfly-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes hero-butterfly-finish {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 40rem) {
+  .hero-butterflies {
+    stroke-width: 2.5;
+    opacity: 0.65;
+  }
+}
+
+.hero-invitation {
+  isolation: isolate;
+}
+
+.hero-butterflies {
+  z-index: -1;
+}

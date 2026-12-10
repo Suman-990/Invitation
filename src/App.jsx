@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import IntroScreen from './components/IntroScreen';
-import BlossomBranches from './components/BlossomBranches';
-import FloralBackground from './components/FloralBackground';
-import InvitationCard from './components/InvitationCard';
+import HeroSection from './components/HeroSection';
 import FallingLeaves from './components/FallingLeaves';
 import TogetherSection from './components/TogetherSection';
 import MemoriesSection from './components/MemoriesSection';
@@ -26,21 +24,12 @@ export default function App() {
       {/* Falling leaves / sakura petals atmospheric background */}
       <FallingLeaves active={!isIntroOpen} />
 
-      {/* SECTION 1: HERO WEDDING INVITATION */}
-      <section className="hero-section" id="hero">
-        {/* Outer blossom branches framing the viewport */}
-        <BlossomBranches isActive={!isIntroOpen} />
-
-        {/* Central animated floral wreath with invitation card */}
-        <FloralBackground isActive={!isIntroOpen} showReplay={false}>
-          <InvitationCard isVisible={!isIntroOpen} />
-        </FloralBackground>
-      </section>
+      <HeroSection isActive={!isIntroOpen} />
 
       <TogetherSection isActive={!isIntroOpen} />
       <MemoriesSection isActive={!isIntroOpen} />
       <FamiliesSection />
-      <CountdownSection />
+      <CountdownSection isActive={!isIntroOpen} />
 
       {/* CEREMONIES & FUNCTIONS */}
       <CeremonySection />

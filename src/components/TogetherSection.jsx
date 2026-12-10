@@ -54,25 +54,38 @@ export default function TogetherSection({ isActive }) {
   }
 
   return (
-    <section className="together-section" ref={sectionRef} aria-labelledby="together-title">
-      <h2 id="together-title">Together and Forever</h2>
-
-      <div className="together-artwork" role="img" aria-label="A bride and groom surrounded by flowering branches and waves">
-        {['stems', 'upper-left', 'upper-right', 'lower-right'].map((part) => (
-          <img
-            className={`together-artwork-frame together-frame-${part}`}
-            src="/circular-wreath.png"
-            alt=""
-            width="1200"
-            height="1200"
-            key={part}
+    <section id="together" className="together-section" ref={sectionRef} aria-labelledby="together-title">
+      <div className="together-garland" aria-hidden="true">
+        {[1, 0.76, 0.56, 0.4, 0.3, 0.25, 0.3, 0.4, 0.56, 0.76, 1].map((scale, index) => (
+          <span
+            className="hanging-garland"
+            key={index}
+            style={{ '--garland-scale': scale, '--garland-delay': `${-Math.abs(index - 5) * 0.25}s` }}
           />
         ))}
-        {['couple', 'left-branch', 'right-branch', 'waves'].map((layer) => (
-          <div className={`together-artwork-layer together-artwork-${layer}`} key={layer}>
-            <img src={illustration} alt="" width="736" height="736" />
-          </div>
-        ))}
+      </div>
+      <h2 id="together-title">Together and Forever</h2>
+
+      <div className="together-portrait">
+        <p className="together-name together-name-bride">Jenifer Smith</p>
+        <div className="together-artwork" role="img" aria-label="A bride and groom surrounded by flowering branches and waves">
+          {['stems', 'upper-left', 'upper-right', 'lower-right'].map((part) => (
+            <img
+              className={`together-artwork-frame together-frame-${part}`}
+              src="/circular-wreath.png"
+              alt=""
+              width="1200"
+              height="1200"
+              key={part}
+            />
+          ))}
+          {['couple', 'left-branch', 'right-branch', 'waves'].map((layer) => (
+            <div className={`together-artwork-layer together-artwork-${layer}`} key={layer}>
+              <img src={illustration} alt="" width="736" height="736" />
+            </div>
+          ))}
+        </div>
+        <p className="together-name together-name-groom">Stephen Marthin</p>
       </div>
 
       <div className="together-date">

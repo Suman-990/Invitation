@@ -7,27 +7,3 @@
   background: #081015;
   overflow-x: clip;
 }
-
-.hero-section {
-  position: relative;
-  min-height: 100vh;
-  width: 100%;
-  background: var(--invitation-pattern), radial-gradient(ellipse at center, #1b2d35 0%, #111a21 55%, #081015 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-/* Seamless gradient blend into next section */
-.hero-section::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 220px;
-  background: linear-gradient(to bottom, transparent 0%, rgba(8, 16, 21, 0.7) 40%, #081015 75%, #081015 100%);
-  pointer-events: none;
-  z-index: 2;
-}

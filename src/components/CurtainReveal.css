@@ -1,0 +1,49 @@
+.curtain-reveal {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .curtain-reveal {
+    position: absolute;
+    z-index: 60;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .curtain-reveal::before,
+  .curtain-reveal::after {
+    position: absolute;
+    inset-block: 0;
+    width: 50%;
+    background: #e6dedf url('../assets/countdown/curtain-closed.webp') no-repeat;
+    background-size: 200% 100%;
+    content: '';
+    transition: transform 320ms ease-out;
+  }
+
+  .curtain-reveal::before {
+    left: 0;
+    background-position: left top;
+    transform-origin: left top;
+  }
+
+  .curtain-reveal::after {
+    right: 0;
+    background-position: right top;
+    transform-origin: right top;
+  }
+
+  .curtain-reveal[data-open='true']::before {
+    transform: translateX(-100%) skewX(-4deg);
+  }
+
+  .curtain-reveal[data-open='true']::after {
+    transform: translateX(100%) skewX(4deg);
+  }
+
+  .curtain-reveal[data-open='true']::before,
+  .curtain-reveal[data-open='true']::after {
+    transition: transform 1.55s cubic-bezier(0.76, 0, 0.24, 1) 120ms;
+  }
+}

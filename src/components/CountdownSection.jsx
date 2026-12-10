@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import clock from '../assets/countdown/floral-clock.webp';
 import hourHand from '../assets/countdown/clock-hour-hand.webp';
 import minuteHand from '../assets/countdown/clock-minute-hand.webp';
 import WeddingSwing from './WeddingSwing';
+import CurtainReveal from './CurtainReveal';
 import './CountdownSection.css';
 
 // The main invitation lists July 24, 2029 at 5 p.m. in Hopland, California.
@@ -13,13 +14,33 @@ const units = [
   { label: 'Minutes', seconds: 60, limit: 60 },
 ];
 
-export default function CountdownSection() {
+export default function CountdownSection({ isActive }) {
+  const sectionRef = useRef(null);
   const [now, setNow] = useState(() => new Date());
+  const [curtainsOpen, setCurtainsOpen] = useState(false);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 1000);
     return () => window.clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (!isActive) return;
+
+    if (!('IntersectionObserver' in window)) {
+      setCurtainsOpen(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setCurtainsOpen(open => open
+        ? entry.intersectionRatio >= 0.86
+        : entry.intersectionRatio >= 0.92);
+    }, { threshold: [0.86, 0.92] });
+
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, [isActive]);
 
   const remaining = Math.max(0, Math.ceil((weddingTime - now.getTime()) / 1000));
   const seconds = now.getSeconds();
@@ -27,7 +48,8 @@ export default function CountdownSection() {
   const hourAngle = (now.getHours() % 12) * 30 + minutes / 2;
 
   return (
-    <section className="wedding-swing-section" id="countdown" aria-labelledby="countdown-title">
+    <section className="wedding-swing-section" id="countdown" aria-labelledby="countdown-title" ref={sectionRef}>
+      <CurtainReveal isOpen={curtainsOpen} />
       <div className="wedding-countdown">
         <p className="wedding-countdown-welcome">We await your arrival</p>
         <div className="wedding-countdown-clockwork">
