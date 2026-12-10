@@ -131,6 +131,18 @@ export default function MemoriesSection({ isActive }) {
     <section className="memories-section" ref={sectionRef} aria-labelledby="memories-title" style={{ '--memory-spacer-count': memories.length - 1 }}>
       <div className="memories-stage" ref={stageRef} data-in-view={isActive && isInView}>
         <h2 id="memories-title">The Story of Us</h2>
+        <div className="memories-scene-indicator">
+          <ol aria-label="Story scenes">
+            {memories.map((item, index) => (
+              <li key={item.dateTime} aria-current={index === scene.index ? 'step' : undefined}>
+                <span className="memories-scene-label">{item.title}</span>
+              </li>
+            ))}
+          </ol>
+          {scene.index < memories.length - 1 && (
+            <p className="memories-scroll-hint">Scroll <span aria-hidden="true">↓</span></p>
+          )}
+        </div>
         <div key={`lanterns-${scene.index}`} className="memories-decoration" aria-hidden="true">
           <div className="memories-lanterns memories-lanterns-left">
             <img src={lanterns} alt="" width="424" height="725" />

@@ -50,6 +50,65 @@
   display: contents;
 }
 
+.memories-scene-indicator {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: clamp(0.6rem, 2vw, 2rem);
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.memories-scene-indicator ol {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.memories-scroll-hint {
+  position: absolute;
+  top: calc(100% + 0.65rem);
+  inset-inline-end: 0;
+  margin: 0;
+  color: #ddbf87;
+  font: 600 0.8rem/1 'Cormorant Garamond', Georgia, serif;
+  white-space: nowrap;
+}
+
+.memories-scene-indicator li {
+  display: grid;
+  place-items: center;
+  width: 0.8rem;
+  height: 0.8rem;
+  color: #ddbf87;
+}
+
+.memories-scene-indicator li::before {
+  width: 0.4rem;
+  height: 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  content: '';
+}
+
+.memories-scene-indicator [aria-current='step']::before {
+  width: 0.65rem;
+  height: 0.65rem;
+  background: #f5e5c7;
+  box-shadow: 0 0 0.45rem #ddbf8780;
+}
+
+.memories-scene-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .memories-stage img {
   display: block;
 }
@@ -59,7 +118,7 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: clamp(1rem, 4vw, 4rem);
-  width: min(100%, 67rem);
+  width: min(calc(100% - 1.5rem), 67rem);
 }
 
 .memories-story-heading {
