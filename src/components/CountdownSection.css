@@ -142,8 +142,8 @@
   .wedding-countdown h2 {
     position: absolute;
     top: 47%;
-    left: calc(50% + min(12vw, 7svh));
-    width: min(19vw, 5rem);
+    left: calc(50% + min(14vw, 8svh));
+    width: min(22vw, 5.75rem);
     translate: 0 -50%;
     color: #f1d5a0;
     text-shadow: 0 1px 0.3rem #081015;
@@ -151,11 +151,11 @@
 
   .wedding-countdown-clockwork {
     grid-area: 1 / 2;
-    width: min(53vw, 34svh);
+    width: min(61vw, 39svh);
   }
 
   .wedding-clock {
-    width: min(24vw, 14svh);
+    width: min(28vw, 16svh);
   }
 
   .wedding-countdown-frame {
@@ -164,11 +164,11 @@
 
   .wedding-countdown-welcome,
   .wedding-countdown h2 {
-    font-size: clamp(1rem, min(4.6vw, 3.5svh), 2.35rem);
+    font-size: clamp(1rem, min(5.2vw, 4svh), 2.35rem);
   }
 
   .wedding-countdown-frame dt {
-    font-size: clamp(0.57rem, 2.1vw, 0.8rem);
+    font-size: clamp(0.57rem, 2.35vw, 0.8rem);
   }
 }
 
@@ -212,18 +212,18 @@
 
 @media (max-width: 40rem) {
   .wedding-swing-section {
-    grid-template-rows: 42% 36% 22%;
+    grid-template-rows: 48% 42% 10%;
   }
 
   .wedding-swing-section .wedding-swing {
-    width: min(64vw, 35svh);
+    width: min(74vw, 41svh);
     margin-bottom: 0.5svh;
   }
 
   .wedding-swing-section::before {
-    inset: -0.35rem -0.25rem auto;
+    inset: -0.35rem -7vw auto;
     width: auto;
-    height: min(calc(87svh + 0.35rem), 205vw);
+    height: calc(100% + 0.35rem);
     background: url('../assets/countdown/curtain-mobile.webp') center top / 100% 100% no-repeat;
   }
 
