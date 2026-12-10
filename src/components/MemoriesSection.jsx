@@ -73,6 +73,8 @@ const memories = [
 export default function MemoriesSection({ isActive }) {
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
+  const touchStartRef = useRef(null);
+  const pendingSwipeRef = useRef(null);
   const [isInView, setIsInView] = useState(false);
   const [canAutoplay, setCanAutoplay] = useState(false);
   const [isPaused, setIsPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -99,6 +101,9 @@ export default function MemoriesSection({ isActive }) {
     function updateScene() {
       const { top } = section.getBoundingClientRect();
       const next = Math.min(memories.length - 1, Math.max(0, Math.round(-top / stage.offsetHeight)));
+      if (pendingSwipeRef.current?.index === next) {
+        pendingSwipeRef.current = null;
+      }
       setScene(current => current.index === next ? current : { index: next, previous: current.index });
     }
 
@@ -136,13 +141,98 @@ export default function MemoriesSection({ isActive }) {
     return () => observer.disconnect();
   }, [isActive]);
 
-  function advanceScene() {
-    if (!isPlaying || !hasNextScene) return;
-    const sectionTop = sectionRef.current.getBoundingClientRect().top + window.scrollY;
+  function scrollToScene(targetIndex) {
+    const section = sectionRef.current;
+    const stage = stageRef.current;
+    if (!section || !stage || !stage.offsetHeight) return;
+
+    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({
-      top: sectionTop + (scene.index + 1) * stageRef.current.offsetHeight,
+      top: sectionTop + targetIndex * stage.offsetHeight,
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     });
+  }
+
+  function advanceScene() {
+    if (!isPlaying || !hasNextScene) return;
+    scrollToScene(scene.index + 1);
+  }
+
+  function beginSwipe(x, y, target, source, pointerId = null) {
+    if (!isActive || target?.closest?.('button')) {
+      touchStartRef.current = null;
+      return;
+    }
+
+    touchStartRef.current = {
+      x,
+      y,
+      time: Date.now(),
+      source,
+      pointerId,
+    };
+  }
+
+  function completeSwipe(x, y, source, pointerId = null) {
+    const start = touchStartRef.current;
+    if (!isActive || !start) return;
+    if (source === 'pointer' && start.source === 'touch') return;
+    if (pointerId !== null && start.pointerId !== null && start.pointerId !== pointerId) return;
+
+    touchStartRef.current = null;
+    const dx = x - start.x;
+    const dy = y - start.y;
+    const elapsed = Date.now() - start.time;
+
+    // Only treat intentional horizontal swipes as scene navigation; vertical swipes keep scrolling.
+    if (elapsed > 800 || Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy) * 1.25) {
+      return;
+    }
+
+    const delta = dx < 0 ? 1 : -1;
+    const now = Date.now();
+    const pending = pendingSwipeRef.current;
+    const baseIndex = pending && now - pending.time < 750 ? pending.index : scene.index;
+    const nextIndex = Math.max(0, Math.min(memories.length - 1, baseIndex + delta));
+    if (nextIndex === baseIndex) return;
+
+    pendingSwipeRef.current = { index: nextIndex, time: now };
+    scrollToScene(nextIndex);
+  }
+
+  function handleTouchStart(event) {
+    if (!event.touches || event.touches.length !== 1) {
+      touchStartRef.current = null;
+      return;
+    }
+
+    const touch = event.touches[0];
+    beginSwipe(touch.clientX, touch.clientY, event.target, 'touch');
+  }
+
+  function handleTouchEnd(event) {
+    if (!event.changedTouches || event.changedTouches.length !== 1) {
+      touchStartRef.current = null;
+      return;
+    }
+
+    const touch = event.changedTouches[0];
+    completeSwipe(touch.clientX, touch.clientY, 'touch');
+  }
+
+  function handlePointerDown(event) {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    if (touchStartRef.current?.source === 'touch') return;
+    beginSwipe(event.clientX, event.clientY, event.target, 'pointer', event.pointerId);
+  }
+
+  function handlePointerUp(event) {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    completeSwipe(event.clientX, event.clientY, 'pointer', event.pointerId);
+  }
+
+  function clearTouch() {
+    touchStartRef.current = null;
   }
 
   function finishPoseTransition(event) {
@@ -153,7 +243,17 @@ export default function MemoriesSection({ isActive }) {
 
   return (
     <section className="memories-section" ref={sectionRef} aria-labelledby="memories-title" style={{ '--memory-spacer-count': memories.length - 1 }}>
-      <div className="memories-stage" ref={stageRef} data-in-view={isActive && isInView}>
+      <div
+        className="memories-stage"
+        ref={stageRef}
+        data-in-view={isActive && isInView}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={clearTouch}
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={clearTouch}
+      >
         <h2 id="memories-title">The Story of Us</h2>
         <div className="memories-scene-indicator" data-playing={isPlaying}>
           <ol aria-label="Story scenes">

@@ -525,8 +525,6 @@
   }
 
   .wedding-garden-lanterns {
-    left: 50%;
-    bottom: 2%;
-    width: min(18vw, 10svh);
+    display: none;
   }
 }
