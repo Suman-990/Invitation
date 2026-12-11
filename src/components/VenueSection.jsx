@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import venuePhoto from '../assets/venue/red-barn-ranch.webp';
 import venueFrame from '../assets/venue/venue-frame.webp';
 import venueBadge from '../assets/venue/venue-badge.webp';
@@ -26,18 +26,18 @@ const VENUE_DETAILS = {
 const CONTACTS = [
   {
     id: 'bride',
-    name: 'Rajesh Sharma',
+    name: 'Robert Smith',
     role: "Bride's family",
-    phone: '+91 98200 11223',
-    tel: '+919820011223',
+    phone: '+1 707 555 0148',
+    tel: '+17075550148',
     frame: cardLeftFrame,
   },
   {
     id: 'groom',
-    name: 'Anil Mehta',
+    name: 'Thomas Marthin',
     role: "Groom's family",
-    phone: '+91 98670 44556',
-    tel: '+919867044556',
+    phone: '+1 707 555 0192',
+    tel: '+17075550192',
     frame: cardRightFrame,
   },
 ];
@@ -92,6 +92,23 @@ function DirectionsIcon() {
   );
 }
 
+function CopyIcon() {
+  return (
+    <svg className="venue-copy-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg className="venue-copy-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 12.5 9.5 17 19 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function downloadCalendarInvite() {
   const ics = [
     'BEGIN:VCALENDAR',
@@ -121,6 +138,34 @@ function downloadCalendarInvite() {
 }
 
 export default function VenueSection() {
+  const [copiedId, setCopiedId] = useState(null);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => () => window.clearTimeout(copyTimerRef.current), []);
+
+  async function handleCopyPhone(contact) {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(contact.phone);
+      } else {
+        const input = document.createElement('textarea');
+        input.value = contact.phone;
+        input.setAttribute('readonly', '');
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+      }
+      setCopiedId(contact.id);
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopiedId(null), 1800);
+    } catch {
+      // Ignore clipboard permission denials cleanly
+    }
+  }
+
   return (
     <section className="venue-section" id="venue" aria-labelledby="venue-title">
       <div className="venue-lanterns-glow venue-lanterns-glow--left" aria-hidden="true" />
@@ -221,19 +266,34 @@ export default function VenueSection() {
           </div>
 
           <div className="venue-contacts">
-            {CONTACTS.map(contact => (
-              <article className={`venue-contact-card venue-contact-card--${contact.id}`} key={contact.id}>
-                <img className="venue-card-frame" src={contact.frame} alt="" aria-hidden="true" />
-                <div className="venue-card-body">
-                  <h3>{contact.name}</h3>
-                  <p className="venue-card-role">{contact.role}</p>
-                  <img className="venue-card-divider" src={dividerSm} alt="" width="290" height="24" aria-hidden="true" />
-                  <a className="venue-card-phone" href={`tel:${contact.tel}`}>
-                    {contact.phone}
-                  </a>
-                </div>
-              </article>
-            ))}
+            {CONTACTS.map(contact => {
+              const isCopied = copiedId === contact.id;
+              return (
+                <article className={`venue-contact-card venue-contact-card--${contact.id}`} key={contact.id}>
+                  <img className="venue-card-frame" src={contact.frame} alt="" aria-hidden="true" />
+                  <div className="venue-card-body">
+                    <h3>{contact.name}</h3>
+                    <p className="venue-card-role">{contact.role}</p>
+                    <img className="venue-card-divider" src={dividerSm} alt="" width="290" height="24" aria-hidden="true" />
+                    <div className="venue-card-phone-row">
+                      <a className="venue-card-phone" href={`tel:${contact.tel}`}>
+                        {contact.phone}
+                      </a>
+                      <button
+                        type="button"
+                        className="venue-copy-btn"
+                        data-copied={isCopied}
+                        onClick={() => handleCopyPhone(contact)}
+                        aria-label={isCopied ? `Copied ${contact.name}'s phone number` : `Copy ${contact.name}'s phone number`}
+                        title={isCopied ? 'Copied!' : 'Copy phone number'}
+                      >
+                        {isCopied ? <CheckIcon /> : <CopyIcon />}
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>
