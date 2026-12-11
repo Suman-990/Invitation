@@ -32,7 +32,7 @@ export default function App() {
       <FamiliesSection />
       <CountdownSection isActive={!isIntroOpen} />
 
-      <VenueSection />
+      <VenueSection isActive={!isIntroOpen} />
 
       {/* CEREMONIES & FUNCTIONS */}
       <CeremonySection />

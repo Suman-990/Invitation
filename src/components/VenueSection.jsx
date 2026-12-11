@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import venuePhoto from '../assets/venue/red-barn-ranch.webp';
 import venueFrame from '../assets/venue/venue-frame.webp';
 import venueBadge from '../assets/venue/venue-badge.webp';
@@ -8,6 +8,7 @@ import cardLeftFrame from '../assets/venue/venue-card-left.webp';
 import cardRightFrame from '../assets/venue/venue-card-right.webp';
 import lanternsLeft from '../assets/venue/venue-lanterns-left.webp';
 import lanternsRight from '../assets/venue/venue-lanterns-right.webp';
+import VenueFlightAnimation from './VenueFlightAnimation';
 import './VenueSection.css';
 
 const VENUE_DETAILS = {
@@ -137,11 +138,57 @@ function downloadCalendarInvite() {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export default function VenueSection() {
+export default function VenueSection({ isActive = true }) {
+  const sectionRef = useRef(null);
+  const inViewRef = useRef(false);
   const [copiedId, setCopiedId] = useState(null);
+  const [phase, setPhase] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'revealed'
+      : 'idle'
+  );
+  const [flightRun, setFlightRun] = useState(0);
   const copyTimerRef = useRef(null);
 
   useEffect(() => () => window.clearTimeout(copyTimerRef.current), []);
+
+  useEffect(() => {
+    if (!isActive) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      setPhase('revealed');
+      return;
+    }
+
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+          if (!inViewRef.current) {
+            inViewRef.current = true;
+            setFlightRun(run => run + 1);
+            setPhase('flying');
+          }
+        } else if (!entry.isIntersecting || entry.intersectionRatio < 0.05) {
+          if (inViewRef.current) {
+            inViewRef.current = false;
+            setPhase('idle');
+          }
+        }
+      },
+      { threshold: [0.05, 0.35] },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [isActive]);
+
+  const handleFlightComplete = useCallback(() => {
+    setPhase('revealed');
+  }, []);
 
   async function handleCopyPhone(contact) {
     try {
@@ -167,7 +214,19 @@ export default function VenueSection() {
   }
 
   return (
-    <section className="venue-section" id="venue" aria-labelledby="venue-title">
+    <section
+      ref={sectionRef}
+      className="venue-section"
+      id="venue"
+      aria-labelledby="venue-title"
+      data-phase={phase}
+    >
+      <VenueFlightAnimation
+        key={flightRun}
+        active={phase === 'flying'}
+        onComplete={handleFlightComplete}
+      />
+
       <div className="venue-lanterns-glow venue-lanterns-glow--left" aria-hidden="true" />
       <div className="venue-lanterns-glow venue-lanterns-glow--right" aria-hidden="true" />
 

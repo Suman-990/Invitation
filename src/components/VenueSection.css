@@ -14,6 +14,63 @@
   color: #f5e5c7;
 }
 
+.venue-flight-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 380ms ease-out, transform 420ms ease-out;
+}
+
+.venue-flight-overlay.is-active {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 180ms ease-out;
+}
+
+.venue-flight-svg {
+  width: min(88vw, 76svh, 39rem);
+  height: auto;
+  overflow: visible;
+}
+
+.venue-section[data-phase='idle'] :is(.venue-showcase, .venue-details, .venue-regards-block, .venue-corner-lanterns, .venue-lanterns-glow) {
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  pointer-events: none;
+  transition: none;
+}
+
+.venue-section[data-phase='flying'] :is(.venue-showcase, .venue-details, .venue-regards-block, .venue-corner-lanterns, .venue-lanterns-glow) {
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  pointer-events: none;
+  transition: none;
+}
+
+.venue-section[data-phase='revealed'] :is(.venue-showcase, .venue-details, .venue-regards-block, .venue-corner-lanterns, .venue-lanterns-glow) {
+  opacity: 1;
+  transform: none;
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.venue-section[data-phase='revealed'] .venue-details {
+  transition-delay: 110ms;
+}
+
+.venue-section[data-phase='revealed'] .venue-regards-block {
+  transition-delay: 220ms;
+}
+
+.venue-section[data-phase='revealed'] :is(.venue-corner-lanterns, .venue-lanterns-glow) {
+  transition-delay: 260ms;
+}
+
 .venue-lanterns-glow {
   position: absolute;
   z-index: -1;
