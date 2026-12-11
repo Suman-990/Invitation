@@ -6,7 +6,6 @@ import envFlapClosed from '../assets/rsvp/rsvp-envelope-flap-closed.webp';
 import envPocket from '../assets/rsvp/rsvp-envelope-pocket.webp';
 import cardInviteBg from '../assets/rsvp/rsvp-card-invite.webp';
 import cardAcceptedBg from '../assets/rsvp/rsvp-card-accepted.webp';
-import sealCord from '../assets/rsvp/rsvp-seal-cord.webp';
 import dividerTop from '../assets/rsvp/rsvp-divider-top.webp';
 import dividerLine from '../assets/rsvp/rsvp-divider-line.webp';
 import cornerLeft from '../assets/rsvp/rsvp-corner-left.webp';
@@ -80,7 +79,6 @@ export default function RsvpSection({ isActive = true }) {
   const flapOpenRef = useRef(null);
   const pocketClipRef = useRef(null);
   const cardSlotRef = useRef(null);
-  const sealTopRef = useRef(null);
   const headerRef = useRef(null);
   const hasEnteredRef = useRef(false);
   const timelineRef = useRef(null);
@@ -126,9 +124,6 @@ export default function RsvpSection({ isActive = true }) {
       if (cardSlotRef.current) {
         gsap.set(cardSlotRef.current, { yPercent: 36, scale: 0.72, opacity: 0 });
       }
-      if (sealTopRef.current) {
-        gsap.set(sealTopRef.current, { opacity: 0, scale: 0.75 });
-      }
       if (headerRef.current) {
         gsap.set(headerRef.current, { opacity: 0, y: 12 });
       }
@@ -142,7 +137,6 @@ export default function RsvpSection({ isActive = true }) {
       const flapOpen = flapOpenRef.current;
       const pocketClip = pocketClipRef.current;
       const cardSlot = cardSlotRef.current;
-      const sealTop = sealTopRef.current;
       const header = headerRef.current;
       if (!flapClosed || !flapOpen || !pocketClip || !cardSlot) return;
 
@@ -150,7 +144,6 @@ export default function RsvpSection({ isActive = true }) {
       gsap.set(flapOpen, { transformPerspective: 1100, rotateX: -90, opacity: 0, transformOrigin: 'center bottom' });
       gsap.set(pocketClip, { zIndex: 2, overflow: 'hidden', pointerEvents: 'none' });
       gsap.set(cardSlot, { yPercent: 36, scale: 0.72, opacity: 0 });
-      if (sealTop) gsap.set(sealTop, { opacity: 0, scale: 0.75 });
       if (header) gsap.set(header, { opacity: 0, y: 12 });
 
       const tl = gsap.timeline({
@@ -193,15 +186,6 @@ export default function RsvpSection({ isActive = true }) {
         duration: 0.62,
         ease: 'power3.out',
       }, 1.54);
-
-      if (sealTop) {
-        tl.to(sealTop, {
-          opacity: 1,
-          scale: 1,
-          duration: 0.42,
-          ease: 'back.out(1.6)',
-        }, 1.76);
-      }
 
       if (header) {
         tl.to(header, {
@@ -277,9 +261,6 @@ export default function RsvpSection({ isActive = true }) {
       if (flapOpenRef.current) {
         gsap.set(flapOpenRef.current, { rotateX: 0, opacity: 1 });
       }
-      if (sealTopRef.current) {
-        gsap.set(sealTopRef.current, { opacity: 1, scale: 1 });
-      }
       if (headerRef.current) {
         gsap.set(headerRef.current, { opacity: 1, y: 0 });
       }
@@ -323,10 +304,6 @@ export default function RsvpSection({ isActive = true }) {
                 <div ref={cardSlotRef} className="rsvp-card-slot">
                   <div className="rsvp-card rsvp-card--invite">
                     <img className="rsvp-card-art" src={cardInviteBg} alt="" width="326" height="427" aria-hidden="true" />
-                    <div ref={sealTopRef} className="rsvp-seal-top" aria-hidden="true">
-                      <img className="rsvp-seal-cord" src={sealCord} alt="" width="206" height="99" />
-                      <span className="rsvp-seal-monogram">J&amp;S</span>
-                    </div>
 
                     <div className="rsvp-card-content">
                       <p className="rsvp-card-kicker">A Personal Invitation</p>

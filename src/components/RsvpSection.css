@@ -218,29 +218,6 @@
   pointer-events: none;
 }
 
-.rsvp-seal-top {
-  position: absolute;
-  z-index: 2;
-  top: -4.2%;
-  left: 40%;
-  width: 55%;
-  aspect-ratio: 206 / 99;
-  pointer-events: none;
-}
-
-.rsvp-seal-cord {
-  display: block;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 4px 8px rgba(45, 27, 8, 0.35));
-}
-
-.rsvp-seal-top .rsvp-seal-monogram {
-  left: 23.8%;
-  top: 50%;
-  font-size: clamp(0.95rem, 2.3vw, 1.25rem);
-}
-
 .rsvp-card-content {
   position: absolute;
   z-index: 1;
