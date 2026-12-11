@@ -7,7 +7,7 @@ import MemoriesSection from './components/MemoriesSection';
 import FamiliesSection from './components/FamiliesSection';
 import CountdownSection from './components/CountdownSection';
 import VenueSection from './components/VenueSection';
-import CeremonySection from './components/CeremonySection';
+import RsvpSection from './components/RsvpSection';
 import ThankYouSection from './components/ThankYouSection';
 import './App.css';
 
@@ -34,8 +34,7 @@ export default function App() {
 
       <VenueSection isActive={!isIntroOpen} />
 
-      {/* CEREMONIES & FUNCTIONS */}
-      <CeremonySection />
+      <RsvpSection isActive={!isIntroOpen} />
 
       {/* THANK YOU & BLESSINGS */}
       <ThankYouSection />

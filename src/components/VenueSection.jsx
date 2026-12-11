@@ -9,6 +9,7 @@ import cardRightFrame from '../assets/venue/venue-card-right.webp';
 import lanternsLeft from '../assets/venue/venue-lanterns-left.webp';
 import lanternsRight from '../assets/venue/venue-lanterns-right.webp';
 import VenueFlightAnimation from './VenueFlightAnimation';
+import VenueDirectionsFlight from './VenueDirectionsFlight';
 import './VenueSection.css';
 
 const VENUE_DETAILS = {
@@ -22,6 +23,7 @@ const VENUE_DETAILS = {
   timeValue: '5:00 PM onwards',
   address: 'Hopland, California',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Red+Barn+Ranch+Hopland+California',
+  mapEmbedUrl: 'https://maps.google.com/maps?q=Red%20Barn%20Ranch%2C%20Hopland%2C%20California&t=&z=14&ie=UTF8&iwloc=&output=embed',
 };
 
 const CONTACTS = [
@@ -93,6 +95,14 @@ function DirectionsIcon() {
   );
 }
 
+function StopIcon() {
+  return (
+    <svg className="venue-btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" strokeWidth="1.7" />
+    </svg>
+  );
+}
+
 function CopyIcon() {
   return (
     <svg className="venue-copy-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -142,6 +152,8 @@ export default function VenueSection({ isActive = true }) {
   const sectionRef = useRef(null);
   const inViewRef = useRef(false);
   const [copiedId, setCopiedId] = useState(null);
+  const [showcaseMode, setShowcaseMode] = useState('photo');
+  const [dirFlightKey, setDirFlightKey] = useState(0);
   const [phase, setPhase] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ? 'revealed'
@@ -190,6 +202,27 @@ export default function VenueSection({ isActive = true }) {
     setPhase('revealed');
   }, []);
 
+  const handleDirectionsFlightComplete = useCallback(() => {
+    setShowcaseMode(current => {
+      if (current === 'to-map') return 'map';
+      if (current === 'to-photo') return 'photo';
+      return current;
+    });
+  }, []);
+
+  function handleDirectionsToggle() {
+    if (showcaseMode === 'to-map' || showcaseMode === 'to-photo') return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      setShowcaseMode(current => (current === 'photo' ? 'map' : 'photo'));
+      return;
+    }
+
+    setDirFlightKey(key => key + 1);
+    setShowcaseMode(current => (current === 'photo' ? 'to-map' : 'to-photo'));
+  }
+
   async function handleCopyPhone(contact) {
     try {
       if (navigator.clipboard?.writeText) {
@@ -237,12 +270,40 @@ export default function VenueSection({ isActive = true }) {
         <div className="venue-hero-grid">
           <div className="venue-showcase">
             <div className="venue-showcase-glow" aria-hidden="true" />
-            <div className="venue-arch-wrap">
-              <img
-                className="venue-photo"
-                src={venuePhoto}
-                alt="Red Barn Ranch in Hopland, California illuminated at golden twilight"
-              />
+            <div className="venue-arch-wrap" data-mode={showcaseMode}>
+              <div className="venue-arch-interior">
+                <img
+                  className={`venue-photo${showcaseMode === 'photo' ? ' is-visible' : ''}`}
+                  src={venuePhoto}
+                  alt="Red Barn Ranch in Hopland, California illuminated at golden twilight"
+                />
+                {(showcaseMode === 'map' || showcaseMode === 'to-photo') && (
+                  <div className={`venue-map-stage${showcaseMode === 'map' ? ' is-visible' : ''}`}>
+                    <iframe
+                      className="venue-map-iframe"
+                      title="Google Map showing Red Barn Ranch in Hopland, California"
+                      src={VENUE_DETAILS.mapEmbedUrl}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      allowFullScreen
+                    />
+                    <a
+                      className="venue-map-external"
+                      href={VENUE_DETAILS.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open in Maps ↗
+                    </a>
+                  </div>
+                )}
+                <VenueDirectionsFlight
+                  key={dirFlightKey}
+                  active={showcaseMode === 'to-map' || showcaseMode === 'to-photo'}
+                  reverse={showcaseMode === 'to-photo'}
+                  onComplete={handleDirectionsFlightComplete}
+                />
+              </div>
               <img
                 className="venue-frame-overlay"
                 src={venueFrame}
@@ -293,15 +354,16 @@ export default function VenueSection({ isActive = true }) {
             </p>
 
             <div className="venue-actions">
-              <a
+              <button
+                type="button"
                 className="venue-action-btn"
-                href={VENUE_DETAILS.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                data-active={showcaseMode === 'map' || showcaseMode === 'to-map'}
+                disabled={showcaseMode === 'to-map' || showcaseMode === 'to-photo'}
+                onClick={handleDirectionsToggle}
               >
-                <DirectionsIcon />
-                <span>Get Directions</span>
-              </a>
+                {showcaseMode === 'map' || showcaseMode === 'to-map' ? <StopIcon /> : <DirectionsIcon />}
+                <span>{showcaseMode === 'map' || showcaseMode === 'to-map' ? 'Stop Directions' : 'Get Directions'}</span>
+              </button>
               <button
                 type="button"
                 className="venue-action-btn"
