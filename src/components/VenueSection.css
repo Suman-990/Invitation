@@ -1,0 +1,523 @@
+.venue-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-height: 100svh;
+  padding: clamp(2.25rem, 4.5svh, 3.75rem) clamp(1rem, 3vw, 2.5rem) clamp(3rem, 5svh, 4.25rem);
+  background:
+    linear-gradient(to bottom, #081015, transparent 14%, transparent 86%, #081015),
+    var(--invitation-pattern),
+    radial-gradient(ellipse at 50% 44%, #20343a, #111d24 56%, #081015);
+  color: #f5e5c7;
+}
+
+.venue-lanterns-glow {
+  position: absolute;
+  z-index: -1;
+  bottom: -6%;
+  width: min(36vw, 28rem);
+  height: min(32svh, 19rem);
+  pointer-events: none;
+}
+
+.venue-lanterns-glow--left {
+  left: -4%;
+  background: radial-gradient(ellipse 68% 65% at 24% 82%, rgba(247, 194, 96, 0.24), transparent 72%);
+}
+
+.venue-lanterns-glow--right {
+  right: -4%;
+  background: radial-gradient(ellipse 68% 65% at 76% 82%, rgba(247, 194, 96, 0.24), transparent 72%);
+}
+
+.venue-corner-lanterns {
+  position: absolute;
+  z-index: 0;
+  bottom: 0;
+  width: clamp(8.5rem, min(17vw, 26svh), 17.5rem);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 0 1rem rgba(245, 185, 82, 0.42));
+}
+
+.venue-corner-lanterns--left {
+  left: 0;
+}
+
+.venue-corner-lanterns--right {
+  right: 0;
+}
+
+.venue-container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: clamp(1rem, 2.4svh, 1.85rem);
+  width: min(100%, 73rem);
+}
+
+.venue-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.75rem);
+  width: 100%;
+}
+
+.venue-showcase {
+  position: relative;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: min(100%, 34rem);
+}
+
+.venue-showcase-glow {
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  background: radial-gradient(ellipse 60% 56% at 50% 52%, rgba(235, 186, 102, 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+.venue-arch-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 597 / 413;
+}
+
+.venue-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  mask: url('../assets/venue/venue-frame-mask.webp') center / 100% 100% no-repeat;
+  -webkit-mask: url('../assets/venue/venue-frame-mask.webp') center / 100% 100% no-repeat;
+}
+
+.venue-frame-overlay {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 0.75rem 1.8rem rgba(6, 12, 16, 0.55));
+}
+
+.venue-details {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: clamp(0.45rem, 1.2svh, 0.85rem);
+}
+
+.venue-eyebrow {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 24rem);
+  aspect-ratio: 413 / 51;
+}
+
+.venue-eyebrow-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.venue-eyebrow span {
+  position: relative;
+  color: #f3dfb8;
+  font: 500 clamp(0.65rem, 1vw, 0.82rem)/1 'Montserrat', sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.venue-title {
+  margin: 0.1rem 0 0;
+  color: #f6e7ca;
+  font: 600 clamp(1.95rem, 3.6vw, 3.25rem)/1.06 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 16px rgba(6, 12, 16, 0.5);
+}
+
+.venue-tagline {
+  margin-top: -0.2rem;
+  color: #ddbf87;
+  font: 400 clamp(1.45rem, 2.5vw, 2.2rem)/1.05 'Alex Brush', cursive;
+}
+
+.venue-divider-lg {
+  display: block;
+  width: min(14.5rem, 56%);
+  height: auto;
+  opacity: 0.95;
+}
+
+.venue-description {
+  max-width: 56ch;
+  color: #e6d9c3;
+  font: 400 clamp(0.95rem, 1.35vw, 1.15rem)/1.45 'Cormorant Garamond', Georgia, serif;
+}
+
+.venue-schedule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+  width: min(100%, 31rem);
+  margin-top: 0.25rem;
+}
+
+.venue-schedule-item {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+}
+
+.venue-schedule-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: #ddbf87;
+  font: 500 clamp(0.66rem, 0.95vw, 0.78rem)/1 'Montserrat', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.venue-schedule-value {
+  color: #f7ebd5;
+  font: 600 clamp(0.95rem, 1.35vw, 1.12rem)/1.25 'Cormorant Garamond', Georgia, serif;
+}
+
+.venue-schedule-sep {
+  width: 1px;
+  height: 2.35rem;
+  background: linear-gradient(to bottom, transparent, rgba(221, 191, 135, 0.55), transparent);
+}
+
+.venue-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: #ddbf87;
+  flex: 0 0 auto;
+}
+
+.venue-address {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  max-width: 58ch;
+  margin-top: 0.15rem;
+  color: #eadcc4;
+  font: 400 clamp(0.9rem, 1.2vw, 1.05rem)/1.35 'Cormorant Garamond', Georgia, serif;
+}
+
+.venue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+.venue-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-width: 11.75rem;
+  padding: 0.65rem 1.35rem;
+  border: 1px solid rgba(221, 191, 135, 0.72);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(22, 39, 46, 0.82), rgba(11, 21, 27, 0.9));
+  box-shadow:
+    inset 0 0 0 1px rgba(245, 224, 179, 0.14),
+    0 6px 18px rgba(5, 10, 14, 0.45);
+  color: #f4e2bf;
+  font: 500 0.72rem/1 'Montserrat', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease, background 180ms ease;
+}
+
+.venue-action-btn:hover,
+.venue-action-btn:focus-visible {
+  border-color: #f5d89a;
+  background: linear-gradient(180deg, rgba(33, 55, 64, 0.92), rgba(16, 29, 36, 0.96));
+  box-shadow:
+    inset 0 0 0 1px rgba(245, 216, 154, 0.3),
+    0 0 16px rgba(221, 191, 135, 0.25);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.venue-btn-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: #ddbf87;
+  flex: 0 0 auto;
+}
+
+.venue-regards-block {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1rem, 2.4svh, 1.85rem);
+  width: 100%;
+}
+
+.venue-regards-heading {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  width: min(100%, 44rem);
+}
+
+.venue-divider-sm {
+  display: block;
+  width: min(15rem, 62%);
+  height: auto;
+  opacity: 0.92;
+}
+
+.venue-regards-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.venue-regards-rule {
+  height: 1px;
+  background: linear-gradient(to left, rgba(221, 191, 135, 0.65), transparent);
+}
+
+.venue-regards-rule--right {
+  background: linear-gradient(to right, rgba(221, 191, 135, 0.65), transparent);
+}
+
+.venue-regards-label {
+  color: #f3e2c2;
+  font: 400 clamp(0.75rem, 1.15vw, 0.9rem)/1 'Montserrat', sans-serif;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.venue-contacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  width: min(100%, 44rem);
+}
+
+.venue-contact-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 18.75rem);
+  aspect-ratio: 264 / 145;
+  padding: 1rem 1.25rem;
+}
+
+.venue-card-frame {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+.venue-contact-card--bride .venue-card-frame {
+  top: -11.03%;
+  right: -3.79%;
+  bottom: -15.86%;
+  left: -11.74%;
+  width: 115.53%;
+  height: 126.89%;
+}
+
+.venue-contact-card--groom .venue-card-frame {
+  top: -21.92%;
+  right: -3.53%;
+  bottom: -14.38%;
+  left: -3.18%;
+  width: 106.71%;
+  height: 136.3%;
+}
+
+.venue-card-body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.28rem;
+  text-align: center;
+}
+
+.venue-card-body h3 {
+  margin: 0;
+  color: #f6e7ca;
+  font: 600 clamp(1.2rem, 1.8vw, 1.5rem)/1.15 'Cormorant Garamond', Georgia, serif;
+}
+
+.venue-card-role {
+  color: #ddbf87;
+  font: italic 400 clamp(0.88rem, 1.2vw, 1.02rem)/1.2 'Cormorant Garamond', Georgia, serif;
+}
+
+.venue-card-divider {
+  display: block;
+  width: 8.5rem;
+  height: auto;
+  margin-block: 0.15rem;
+  opacity: 0.85;
+}
+
+.venue-card-phone {
+  color: #f5e5c7;
+  font: 500 clamp(0.9rem, 1.3vw, 1.08rem)/1.2 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.venue-card-phone:hover,
+.venue-card-phone:focus-visible {
+  color: #ffdf9a;
+  text-decoration: underline;
+  outline: none;
+}
+
+@media (max-width: 60rem) {
+  .venue-section {
+    padding: 0 clamp(0.75rem, 3vw, 1.5rem);
+  }
+
+  .venue-container {
+    gap: 0;
+  }
+
+  .venue-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    min-height: 100svh;
+    padding-block: clamp(0.75rem, 2svh, 1.5rem);
+    gap: clamp(0.65rem, 2svh, 1.35rem);
+    scroll-snap-align: start;
+  }
+
+  .venue-showcase {
+    width: min(84vw, 32svh, 24rem);
+  }
+
+  .venue-regards-block {
+    min-height: 100svh;
+    align-content: center;
+    padding-block: 2rem clamp(5.5rem, 12vw, 7.5rem);
+    gap: clamp(1.25rem, 3svh, 2rem);
+    scroll-snap-align: start;
+  }
+
+  .venue-corner-lanterns {
+    width: clamp(6rem, 22vw, 10rem);
+    opacity: 0.88;
+  }
+}
+
+@media (max-width: 40rem) {
+  .venue-showcase {
+    width: min(82vw, 29svh, 20rem);
+  }
+
+  .venue-details {
+    gap: clamp(0.28rem, 0.95svh, 0.6rem);
+  }
+
+  .venue-eyebrow {
+    width: min(76vw, 18.5rem);
+  }
+
+  .venue-title {
+    font-size: clamp(1.75rem, min(7vw, 4.4svh), 2.45rem);
+  }
+
+  .venue-tagline {
+    font-size: clamp(1.25rem, min(5.5vw, 3.2svh), 1.8rem);
+  }
+
+  .venue-divider-lg {
+    width: min(11.5rem, 48%);
+  }
+
+  .venue-description {
+    font-size: clamp(0.86rem, min(3.4vw, 2.1svh), 1rem);
+  }
+
+  .venue-schedule {
+    gap: 0.5rem;
+    margin-top: 0.1rem;
+  }
+
+  .venue-schedule-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+
+  .venue-schedule-value {
+    font-size: clamp(0.85rem, 3.2vw, 0.98rem);
+  }
+
+  .venue-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    width: min(100%, 22.5rem);
+    margin-top: 0.25rem;
+  }
+
+  .venue-action-btn {
+    min-width: 0;
+    padding: 0.55rem 0.6rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  .venue-regards-block {
+    padding-bottom: 6.75rem;
+  }
+
+  .venue-contacts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+    width: min(100%, 19rem);
+  }
+
+  .venue-contact-card {
+    width: min(82vw, 17.5rem);
+  }
+
+  .venue-regards-label {
+    letter-spacing: 0.2em;
+  }
+
+  .venue-corner-lanterns {
+    width: clamp(4.75rem, 24vw, 7rem);
+  }
+}

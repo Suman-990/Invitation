@@ -6,6 +6,7 @@ import TogetherSection from './components/TogetherSection';
 import MemoriesSection from './components/MemoriesSection';
 import FamiliesSection from './components/FamiliesSection';
 import CountdownSection from './components/CountdownSection';
+import VenueSection from './components/VenueSection';
 import CeremonySection from './components/CeremonySection';
 import ThankYouSection from './components/ThankYouSection';
 import './App.css';
@@ -30,6 +31,8 @@ export default function App() {
       <MemoriesSection isActive={!isIntroOpen} />
       <FamiliesSection />
       <CountdownSection isActive={!isIntroOpen} />
+
+      <VenueSection />
 
       {/* CEREMONIES & FUNCTIONS */}
       <CeremonySection />

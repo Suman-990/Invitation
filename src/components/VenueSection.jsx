@@ -1,0 +1,242 @@
+import React from 'react';
+import venuePhoto from '../assets/venue/red-barn-ranch.webp';
+import venueFrame from '../assets/venue/venue-frame.webp';
+import venueBadge from '../assets/venue/venue-badge.webp';
+import dividerLg from '../assets/venue/venue-divider-lg.webp';
+import dividerSm from '../assets/venue/venue-divider-sm.webp';
+import cardLeftFrame from '../assets/venue/venue-card-left.webp';
+import cardRightFrame from '../assets/venue/venue-card-right.webp';
+import lanternsLeft from '../assets/venue/venue-lanterns-left.webp';
+import lanternsRight from '../assets/venue/venue-lanterns-right.webp';
+import './VenueSection.css';
+
+const VENUE_DETAILS = {
+  eyebrow: 'The Wedding Venue',
+  name: 'Red Barn Ranch',
+  tagline: 'Where Forever Begins',
+  description: 'A beautiful setting for our families to gather and celebrate.',
+  dateLabel: 'Wedding Date',
+  dateValue: 'Tuesday, 24 July 2029',
+  timeLabel: 'Ceremony Time',
+  timeValue: '5:00 PM onwards',
+  address: 'Hopland, California',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Red+Barn+Ranch+Hopland+California',
+};
+
+const CONTACTS = [
+  {
+    id: 'bride',
+    name: 'Rajesh Sharma',
+    role: "Bride's family",
+    phone: '+91 98200 11223',
+    tel: '+919820011223',
+    frame: cardLeftFrame,
+  },
+  {
+    id: 'groom',
+    name: 'Anil Mehta',
+    role: "Groom's family",
+    phone: '+91 98670 44556',
+    tel: '+919867044556',
+    frame: cardRightFrame,
+  },
+];
+
+function CalendarIcon() {
+  return (
+    <svg className="venue-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2.2" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M3.5 9.5h17M8 3.2v3.3M16 3.2v3.3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="8.5" cy="13.5" r="1" fill="currentColor" />
+      <circle cx="12" cy="13.5" r="1" fill="currentColor" />
+      <circle cx="15.5" cy="13.5" r="1" fill="currentColor" />
+      <circle cx="8.5" cy="16.8" r="1" fill="currentColor" />
+      <circle cx="12" cy="16.8" r="1" fill="currentColor" />
+    </svg>
+  );
+}
+
+function ClockIcon() {
+  return (
+    <svg className="venue-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M12 7.5v4.8l3.2 2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function PinIcon() {
+  return (
+    <svg className="venue-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M12 20.5s6-5.6 6-10.5a6 6 0 1 0-12 0c0 4.9 6 10.5 6 10.5Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="10" r="2.1" fill="currentColor" />
+    </svg>
+  );
+}
+
+function DirectionsIcon() {
+  return (
+    <svg className="venue-btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M20.5 3.8 3.6 10.7l7.2 2.5 2.5 7.2 7.2-16.6Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function downloadCalendarInvite() {
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Wedding Invitation//Venue//EN',
+    'BEGIN:VEVENT',
+    'UID:wedding-venue-20290724@invitation',
+    'DTSTAMP:20261211T000000Z',
+    'DTSTART:20290725T000000Z',
+    'DTEND:20290725T050000Z',
+    `SUMMARY:Wedding Ceremony - ${VENUE_DETAILS.name}`,
+    `LOCATION:${VENUE_DETAILS.name}, ${VENUE_DETAILS.address}`,
+    `DESCRIPTION:${VENUE_DETAILS.description}`,
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ].join('\r\n');
+
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'wedding-venue.ics';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export default function VenueSection() {
+  return (
+    <section className="venue-section" id="venue" aria-labelledby="venue-title">
+      <div className="venue-lanterns-glow venue-lanterns-glow--left" aria-hidden="true" />
+      <div className="venue-lanterns-glow venue-lanterns-glow--right" aria-hidden="true" />
+
+      <img className="venue-corner-lanterns venue-corner-lanterns--left" src={lanternsLeft} alt="" width="301" height="255" aria-hidden="true" />
+      <img className="venue-corner-lanterns venue-corner-lanterns--right" src={lanternsRight} alt="" width="292" height="256" aria-hidden="true" />
+
+      <div className="venue-container">
+        <div className="venue-hero-grid">
+          <div className="venue-showcase">
+            <div className="venue-showcase-glow" aria-hidden="true" />
+            <div className="venue-arch-wrap">
+              <img
+                className="venue-photo"
+                src={venuePhoto}
+                alt="Red Barn Ranch in Hopland, California illuminated at golden twilight"
+              />
+              <img
+                className="venue-frame-overlay"
+                src={venueFrame}
+                alt=""
+                width="597"
+                height="413"
+                aria-hidden="true"
+              />
+            </div>
+          </div>
+
+          <div className="venue-details">
+            <div className="venue-eyebrow">
+              <img className="venue-eyebrow-art" src={venueBadge} alt="" width="413" height="51" aria-hidden="true" />
+              <span>{VENUE_DETAILS.eyebrow}</span>
+            </div>
+
+            <h2 className="venue-title" id="venue-title">{VENUE_DETAILS.name}</h2>
+            <p className="venue-tagline">{VENUE_DETAILS.tagline}</p>
+
+            <img className="venue-divider-lg" src={dividerLg} alt="" width="232" height="45" aria-hidden="true" />
+
+            <p className="venue-description">{VENUE_DETAILS.description}</p>
+
+            <div className="venue-schedule">
+              <div className="venue-schedule-item">
+                <span className="venue-schedule-label">
+                  <CalendarIcon />
+                  <span>{VENUE_DETAILS.dateLabel}</span>
+                </span>
+                <strong className="venue-schedule-value">{VENUE_DETAILS.dateValue}</strong>
+              </div>
+
+              <span className="venue-schedule-sep" aria-hidden="true" />
+
+              <div className="venue-schedule-item">
+                <span className="venue-schedule-label">
+                  <ClockIcon />
+                  <span>{VENUE_DETAILS.timeLabel}</span>
+                </span>
+                <strong className="venue-schedule-value">{VENUE_DETAILS.timeValue}</strong>
+              </div>
+            </div>
+
+            <p className="venue-address">
+              <PinIcon />
+              <span>{VENUE_DETAILS.address}</span>
+            </p>
+
+            <div className="venue-actions">
+              <a
+                className="venue-action-btn"
+                href={VENUE_DETAILS.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <DirectionsIcon />
+                <span>Get Directions</span>
+              </a>
+              <button
+                type="button"
+                className="venue-action-btn"
+                onClick={downloadCalendarInvite}
+              >
+                <CalendarIcon />
+                <span>Add to Calendar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="venue-regards-block">
+          <div className="venue-regards-heading">
+            <img className="venue-divider-sm" src={dividerSm} alt="" width="290" height="24" aria-hidden="true" />
+            <div className="venue-regards-row">
+              <span className="venue-regards-rule" aria-hidden="true" />
+              <span className="venue-regards-label">With Warm Regards</span>
+              <span className="venue-regards-rule venue-regards-rule--right" aria-hidden="true" />
+            </div>
+          </div>
+
+          <div className="venue-contacts">
+            {CONTACTS.map(contact => (
+              <article className={`venue-contact-card venue-contact-card--${contact.id}`} key={contact.id}>
+                <img className="venue-card-frame" src={contact.frame} alt="" aria-hidden="true" />
+                <div className="venue-card-body">
+                  <h3>{contact.name}</h3>
+                  <p className="venue-card-role">{contact.role}</p>
+                  <img className="venue-card-divider" src={dividerSm} alt="" width="290" height="24" aria-hidden="true" />
+                  <a className="venue-card-phone" href={`tel:${contact.tel}`}>
+                    {contact.phone}
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
