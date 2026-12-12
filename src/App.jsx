@@ -4,6 +4,7 @@ import HeroSection from './components/HeroSection';
 import FallingLeaves from './components/FallingLeaves';
 import TogetherSection from './components/TogetherSection';
 import MemoriesSection from './components/MemoriesSection';
+import GallerySection from './components/GallerySection';
 import FamiliesSection from './components/FamiliesSection';
 import CountdownSection from './components/CountdownSection';
 import VenueSection from './components/VenueSection';
@@ -29,6 +30,7 @@ export default function App() {
 
       <TogetherSection isActive={!isIntroOpen} />
       <MemoriesSection isActive={!isIntroOpen} />
+      <GallerySection isActive={!isIntroOpen} />
       <FamiliesSection />
       <CountdownSection isActive={!isIntroOpen} />
 

@@ -1,0 +1,479 @@
+.gallery-section {
+  --gallery-gold: #ddbf87;
+  --gallery-gold-bright: #f5d28f;
+  --gallery-cream: #f5e5c7;
+  --gallery-scroll-distance: 220svh;
+  --gallery-stride: clamp(12.25rem, min(23vw, 34svh), 17rem);
+  --gallery-chain-h: calc(var(--gallery-stride) * 132 / 260);
+  --gallery-frame-w: clamp(6.6rem, min(19vw, 15.2svh), 9.6rem);
+  position: relative;
+  overflow: clip;
+  height: calc(100svh + var(--gallery-scroll-distance));
+  color: var(--gallery-cream);
+}
+
+html.gallery-free-scroll {
+  scroll-snap-type: none;
+}
+
+.gallery-stage {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  width: 100%;
+  height: 100svh;
+  min-height: 33rem;
+  padding: clamp(0.85rem, 2.5svh, 1.75rem) 0 clamp(0.7rem, 2svh, 1.35rem);
+  background:
+    linear-gradient(to bottom, #081015, transparent 8rem, transparent calc(100% - 7rem), #081015),
+    var(--invitation-pattern),
+    radial-gradient(ellipse at 50% 48%, #20343a, #111d24 56%, #081015);
+}
+
+/* Corner Florals */
+.gallery-corners {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gallery-corner {
+  position: absolute;
+  height: auto;
+  opacity: 0.94;
+}
+
+.gallery-corner--tl {
+  top: -0.25rem;
+  left: -0.25rem;
+  width: clamp(5.5rem, min(17vw, 22svh), 14.5rem);
+}
+
+.gallery-corner--tr {
+  top: -0.25rem;
+  right: -0.25rem;
+  width: clamp(5.5rem, min(17vw, 22svh), 14.2rem);
+}
+
+.gallery-corner--bl {
+  bottom: -0.25rem;
+  left: -0.25rem;
+  width: clamp(4.5rem, min(14vw, 18svh), 9.75rem);
+}
+
+.gallery-corner--br {
+  bottom: -0.25rem;
+  right: -0.25rem;
+  width: clamp(4.5rem, min(14vw, 18svh), 9.5rem);
+}
+
+/* Floating Petals */
+.gallery-petals {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gallery-petal {
+  position: absolute;
+  width: clamp(0.85rem, 1.5vw, 1.35rem);
+  height: auto;
+  opacity: 0.72;
+  filter: drop-shadow(0 0.15rem 0.35rem #00000066);
+}
+
+.gallery-petal--1 { top: 18%; left: 22%; transform: rotate(-18deg); }
+.gallery-petal--2 { top: 15%; right: 27%; transform: rotate(24deg); }
+.gallery-petal--3 { top: 32%; right: 6%; transform: rotate(-32deg); }
+.gallery-petal--4 { bottom: 26%; left: 19%; transform: rotate(42deg); }
+.gallery-petal--5 { bottom: 13%; left: 37%; transform: rotate(-15deg); }
+.gallery-petal--6 { bottom: 17%; right: 16%; transform: rotate(19deg); }
+
+/* Header */
+.gallery-header {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.18rem, 0.55svh, 0.4rem);
+  padding-inline: clamp(3.5rem, 12vw, 10rem);
+  text-align: center;
+}
+
+.gallery-rosette {
+  width: clamp(1rem, 2svh, 1.45rem);
+  height: auto;
+  filter: drop-shadow(0 0 0.45rem #e5c37e66);
+}
+
+.gallery-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  color: var(--gallery-gold);
+  font: 600 clamp(0.68rem, 1.1vw, 0.86rem)/1.2 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.gallery-eyebrow-line {
+  width: clamp(1.5rem, 3.5vw, 2.75rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gallery-gold), transparent);
+}
+
+.gallery-header h2 {
+  margin: 0;
+  font: 400 clamp(2.1rem, min(5.4vw, 7.6svh), 4.15rem)/1.06 'Alex Brush', cursive;
+  background: linear-gradient(180deg, #fae7be 0%, #e4be73 60%, #c89d4e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px #00000070);
+}
+
+.gallery-subtitle {
+  margin: 0;
+  max-width: 48ch;
+  color: #f2e4cf;
+  font: 400 clamp(0.84rem, min(1.5vw, 2svh), 1.12rem)/1.35 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.02em;
+}
+
+/* Horizontal Chain Viewport & Track */
+.gallery-viewport {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+}
+
+.gallery-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  padding-inline-start: clamp(3.5rem, 11vw, 10rem);
+  padding-inline-end: clamp(3.5rem, 11vw, 10rem);
+  will-change: transform;
+}
+
+/* Each Gallery Slot */
+.gallery-item {
+  position: relative;
+  flex: 0 0 var(--gallery-stride);
+  width: var(--gallery-stride);
+  display: grid;
+  grid-template-rows: 1fr var(--gallery-chain-h) 1fr;
+  align-items: center;
+  justify-items: center;
+}
+
+.gallery-slot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding-inline: 0.35rem;
+}
+
+.gallery-slot--top {
+  align-self: end;
+  justify-content: flex-end;
+  margin-bottom: calc(var(--gallery-chain-h) * -0.02);
+}
+
+.gallery-slot--bottom {
+  align-self: start;
+  justify-content: flex-start;
+  margin-top: calc(var(--gallery-chain-h) * -0.02);
+}
+
+/* Chain Node + Bridge Segment */
+.gallery-chain-node {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: var(--gallery-chain-h);
+  pointer-events: none;
+}
+
+.gallery-chain-start {
+  position: absolute;
+  top: 0;
+  right: calc(50% - var(--gallery-stride) * 12 / 260);
+  width: calc(var(--gallery-stride) * 272 / 260);
+  height: var(--gallery-chain-h);
+  max-width: none;
+  display: block;
+}
+
+.gallery-chain-bridge {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--gallery-stride) * 12 / 260);
+  width: calc(var(--gallery-stride) * 284 / 260);
+  height: var(--gallery-chain-h);
+  max-width: none;
+  display: block;
+}
+
+.gallery-chain-tail {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--gallery-stride) * 12 / 260);
+  width: calc(var(--gallery-stride) * 267 / 260);
+  height: var(--gallery-chain-h);
+  max-width: none;
+  display: block;
+}
+
+/* Photo Frame (reusing Story of Us oval floral frame) */
+.gallery-frame {
+  position: relative;
+  width: var(--gallery-frame-w);
+  flex-shrink: 0;
+  filter: drop-shadow(0 0.65rem 1.4rem #00000080);
+}
+
+.gallery-frame::before {
+  position: absolute;
+  inset: 4.6% 2.8% 4% 7.6%;
+  border-radius: 50% / 32%;
+  background: radial-gradient(ellipse, #2a3a40, #111c23 75%);
+  content: '';
+}
+
+.gallery-frame img {
+  display: block;
+}
+
+.gallery-frame-art {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+.gallery-photo {
+  position: absolute;
+  top: 4.6%;
+  left: 7.6%;
+  width: 89.6%;
+  height: 91.4%;
+  object-fit: cover;
+  border-radius: 50% / 32%;
+}
+
+.gallery-frame-bloom {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.gallery-frame-flowers {
+  transform-origin: 17% 31%;
+}
+
+.gallery-frame-leaves {
+  transform-origin: 83% 87%;
+}
+
+/* Caption Card */
+.gallery-caption {
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.18rem, 0.45svh, 0.32rem);
+  text-align: center;
+  max-width: 19ch;
+  padding-block: clamp(0.2rem, 0.7svh, 0.5rem);
+}
+
+.gallery-caption h3 {
+  margin: 0;
+  font: 400 clamp(1.35rem, min(2.4vw, 3.6svh), 2rem)/1.08 'Alex Brush', cursive;
+  color: #f3d28f;
+  text-shadow: 0 2px 8px #00000088;
+}
+
+.gallery-caption-divider {
+  width: clamp(5.5rem, 11vw, 8.5rem);
+  height: auto;
+  opacity: 0.9;
+}
+
+.gallery-caption p {
+  margin: 0;
+  color: #f2e4cf;
+  font: 400 clamp(0.76rem, min(1.15vw, 1.65svh), 0.96rem)/1.35 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Footer Cue & Progress */
+.gallery-footer {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 0.38rem;
+}
+
+.gallery-progress-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.gallery-progress-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  padding: 0;
+  border: 1px solid #ddbf8788;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 220ms ease, background-color 220ms ease, border-color 220ms ease;
+}
+
+.gallery-progress-dot[aria-current='step'] {
+  background: var(--gallery-gold-bright);
+  border-color: var(--gallery-gold-bright);
+  transform: scale(1.3);
+  box-shadow: 0 0 8px #f5d28f88;
+}
+
+.gallery-progress-bar {
+  width: clamp(7rem, 18vw, 13rem);
+  height: 2px;
+  border-radius: 999px;
+  background: #ddbf8733;
+  overflow: hidden;
+}
+
+.gallery-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #c89d4e, #f8e5b6);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.gallery-scroll-cue {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  margin: 0;
+  color: var(--gallery-gold);
+  font: 600 clamp(0.62rem, 1vw, 0.74rem)/1 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.gallery-chevrons {
+  display: grid;
+  justify-items: center;
+  gap: 0.05rem;
+}
+
+.gallery-chevrons span {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 1.5px solid var(--gallery-gold-bright);
+  border-bottom: 1.5px solid var(--gallery-gold-bright);
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .invitation-app-root > .gallery-section {
+    scroll-snap-align: start;
+  }
+
+  .gallery-stage[data-in-view='true'] .gallery-chevrons span,
+  .gallery-section[data-in-view='true'] .gallery-chevrons span {
+    animation: gallery-chevron-bob 1.8s ease-in-out infinite;
+  }
+
+  .gallery-section[data-in-view='true'] .gallery-chevrons span:last-child {
+    animation-delay: 220ms;
+  }
+}
+
+@keyframes gallery-chevron-bob {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateY(0) rotate(45deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(3px) rotate(45deg);
+  }
+}
+
+/* Reduced Motion Fallback: horizontally scrollable gallery strip */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-section {
+    height: auto;
+  }
+
+  .gallery-stage {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    gap: 1.5rem;
+  }
+
+  .gallery-viewport {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
+
+/* Compact / Mobile adjustments */
+@media (max-width: 48rem) {
+  .gallery-section {
+    --gallery-stride: clamp(11.5rem, 48vw, 14.5rem);
+    --gallery-frame-w: clamp(6.4rem, min(33vw, 17svh), 8.5rem);
+  }
+
+  .gallery-header {
+    padding-inline: 2.5rem;
+  }
+
+  .gallery-track {
+    padding-inline-start: clamp(2rem, 12vw, 4.5rem);
+    padding-inline-end: clamp(2rem, 12vw, 4.5rem);
+  }
+}
+
+@media (max-height: 36rem) {
+  .gallery-section {
+    --gallery-stride: clamp(10.5rem, 24svh, 13.5rem);
+    --gallery-frame-w: clamp(5.2rem, 15.5svh, 7.2rem);
+  }
+
+  .gallery-stage {
+    min-height: 25rem;
+    padding-block: 0.5rem;
+  }
+
+  .gallery-subtitle {
+    display: none;
+  }
+}
