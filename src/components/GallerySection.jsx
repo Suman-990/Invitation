@@ -16,6 +16,8 @@ import petal3 from '../assets/gallery/petal-3.png';
 import chainStart from '../assets/gallery/chain-start.png';
 import chainUnitA from '../assets/gallery/chain-unit-a.png';
 import chainUnitB from '../assets/gallery/chain-unit-b.png';
+import chainUnitAWide from '../assets/gallery/chain-unit-a-wide.png';
+import chainUnitBWide from '../assets/gallery/chain-unit-b-wide.png';
 import chainEnd from '../assets/gallery/chain-end.png';
 import galleryPhoto1 from '../assets/gallery/photos/gallery-1.jpg';
 import galleryPhoto2 from '../assets/gallery/photos/gallery-2.jpg';
@@ -218,14 +220,14 @@ export default function GallerySection({ isActive }) {
           }, 0);
         });
 
-        // Gentle reveal settle for trailing items entering from the right
+        // Subtle settle as trailing items glide onto the stage (staying crisp & legible)
         items.forEach((item, index) => {
           if (index <= 3) return;
           const itemRevealStart = Math.max(0, (index - 4) / galleryMoments.length);
-          const itemRevealSpan = Math.min(0.24, 1 - itemRevealStart);
+          const itemRevealSpan = Math.min(0.22, 1 - itemRevealStart);
           tl.fromTo(
             item.querySelectorAll('.gallery-frame, .gallery-caption'),
-            { opacity: 0.35, scale: 0.94 },
+            { opacity: 0.82, scale: 0.94 },
             { opacity: 1, scale: 1, ease: 'power2.out', duration: itemRevealSpan },
             itemRevealStart,
           );
@@ -314,6 +316,7 @@ export default function GallerySection({ isActive }) {
               const isFirst = index === 0;
               const isLast = index === galleryMoments.length - 1;
               const segmentSrc = index % 2 === 0 ? chainUnitA : chainUnitB;
+              const wideSegmentSrc = index % 2 === 0 ? chainUnitAWide : chainUnitBWide;
 
               return (
                 <article
@@ -334,24 +337,27 @@ export default function GallerySection({ isActive }) {
                         className="gallery-chain-start"
                         src={chainStart}
                         alt=""
-                        width="272"
+                        width="260"
                         height="132"
                       />
                     )}
                     {!isLast ? (
-                      <img
-                        className="gallery-chain-bridge"
-                        src={segmentSrc}
-                        alt=""
-                        width="284"
-                        height="132"
-                      />
+                      <picture className="gallery-chain-bridge-picture">
+                        <source media="(min-width: 48.0625rem)" srcSet={wideSegmentSrc} />
+                        <img
+                          className="gallery-chain-bridge"
+                          src={segmentSrc}
+                          alt=""
+                          width="345"
+                          height="132"
+                        />
+                      </picture>
                     ) : (
                       <img
                         className="gallery-chain-tail"
                         src={chainEnd}
                         alt=""
-                        width="267"
+                        width="270"
                         height="132"
                       />
                     )}
