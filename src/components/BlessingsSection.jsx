@@ -250,65 +250,79 @@ export default function BlessingsSection({ isActive }) {
         ))}
       </div>
 
-      {/* Section Header */}
-      <header className="blessings-header">
-        <img className="blessings-rosette" src={headerRosette} alt="" width="105" height="37" />
-        <p className="blessings-eyebrow">
-          <span className="blessings-eyebrow-line" aria-hidden="true" />
-          <span>BLESSINGS</span>
-          <span className="blessings-eyebrow-line" aria-hidden="true" />
-        </p>
-        <h2 id="blessings-title">Your Blessings</h2>
-        <p className="blessings-subtitle">
-          Share your heartfelt wishes and blessings for our new journey together.
-        </p>
-        <img className="blessings-divider-heart" src={dividerHeart} alt="" width="189" height="25" />
-      </header>
+      <div className="blessings-scene">
+        {/* Section Header */}
+        <header className="blessings-header">
+          <img className="blessings-rosette" src={headerRosette} alt="" width="105" height="37" />
+          <p className="blessings-eyebrow">
+            <span className="blessings-eyebrow-line" aria-hidden="true" />
+            <span>BLESSINGS</span>
+            <span className="blessings-eyebrow-line" aria-hidden="true" />
+          </p>
+          <h2 id="blessings-title">Your Blessings</h2>
+          <p className="blessings-subtitle">
+            Share your heartfelt wishes and blessings for our new journey together.
+          </p>
+          <img className="blessings-divider-heart" src={dividerHeart} alt="" width="189" height="25" />
+        </header>
 
-      {/* Flying Doves Sky Zone (above the waterfall fountain) */}
-      <div className="blessings-sky" ref={skyRef} aria-label="Flying blessing messages">
-        <div className="blessings-flight-band">
-          {FLIGHT_LANES.map((index) => {
-            const item = laneMessages[index];
-            return (
-              <article
-                key={index}
-                className={`blessing-carrier blessing-carrier--lane-${index}`}
-                ref={(el) => {
-                  carrierRefs.current[index] = el;
-                }}
-                onMouseEnter={() => handleCarrierHover(true)}
-                onMouseLeave={() => handleCarrierHover(false)}
-              >
-                <div className="blessing-plaque-wrap">
-                  <img
-                    className="blessing-plaque-bg"
-                    src={plaqueHanging}
-                    alt=""
-                    width="307"
-                    height="210"
-                  />
-                  <div className="blessing-plaque-content">
-                    <p className="blessing-plaque-quote">“{item.message}”</p>
-                    <span className="blessing-plaque-author">{item.author}</span>
+        {/* Flying Doves Sky Zone (above the waterfall fountain) */}
+        <div className="blessings-sky" ref={skyRef} aria-label="Flying blessing messages">
+          <div className="blessings-flight-band">
+            {FLIGHT_LANES.map((index) => {
+              const item = laneMessages[index];
+              return (
+                <article
+                  key={index}
+                  className={`blessing-carrier blessing-carrier--lane-${index}`}
+                  ref={(el) => {
+                    carrierRefs.current[index] = el;
+                  }}
+                  onMouseEnter={() => handleCarrierHover(true)}
+                  onMouseLeave={() => handleCarrierHover(false)}
+                >
+                  <div className="blessing-plaque-wrap">
+                    <img
+                      className="blessing-plaque-bg"
+                      src={plaqueHanging}
+                      alt=""
+                      width="307"
+                      height="210"
+                    />
+                    <div className="blessing-plaque-content">
+                      <p className="blessing-plaque-quote">“{item.message}”</p>
+                      <span className="blessing-plaque-author">{item.author}</span>
+                    </div>
                   </div>
-                </div>
 
-                <div className="blessing-dove-wrap" aria-hidden="true">
-                  <picture>
-                    {isActive && isInView && (
-                      <source media="(prefers-reduced-motion: no-preference)" srcSet={doveMotion} />
-                    )}
-                    <img className="blessing-dove-img" src={doveStill} alt="" width="480" height="512" />
-                  </picture>
-                </div>
-              </article>
-            );
-          })}
+                  <div className="blessing-dove-wrap" aria-hidden="true">
+                    <picture>
+                      {isActive && isInView && (
+                        <source media="(prefers-reduced-motion: no-preference)" srcSet={doveMotion} />
+                      )}
+                      <img className="blessing-dove-img" src={doveStill} alt="" width="480" height="512" />
+                    </picture>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Center Focal Piece: Animated Floral Fountain */}
+        <div className="blessings-fountain-wrap" aria-hidden="true">
+          <div className="blessings-fountain-aura" />
+          <div className="blessings-fountain-flower-bed" />
+          <picture>
+            {isActive && isInView && (
+              <source media="(prefers-reduced-motion: no-preference)" srcSet={fountainMotion} />
+            )}
+            <img className="blessings-fountain-img" src={fountainStill} alt="" width="495" height="470" />
+          </picture>
         </div>
       </div>
 
-      {/* Lower 3-Column Interactive Stage: Form | Fountain | Wall */}
+      {/* Send a blessing and browse the wall */}
       <div className="blessings-stage-grid">
         {/* Left Card: Send Your Blessings */}
         <div className="blessings-panel blessings-panel--form">
@@ -368,18 +382,6 @@ export default function BlessingsSection({ isActive }) {
               </button>
             </form>
           </div>
-        </div>
-
-        {/* Center Focal Piece: Animated Floral Fountain */}
-        <div className="blessings-fountain-wrap" aria-hidden="true">
-          <div className="blessings-fountain-aura" />
-          <div className="blessings-fountain-flower-bed" />
-          <picture>
-            {isActive && isInView && (
-              <source media="(prefers-reduced-motion: no-preference)" srcSet={fountainMotion} />
-            )}
-            <img className="blessings-fountain-img" src={fountainStill} alt="" width="495" height="470" />
-          </picture>
         </div>
 
         {/* Right Card: Blessings Wall */}
