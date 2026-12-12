@@ -14,7 +14,6 @@ import doveMotion from '../assets/blessings/dove-motion.webp';
 import doveStill from '../assets/blessings/dove-still.webp';
 import fountainMotion from '../assets/blessings/fountain-motion.webp';
 import fountainStill from '../assets/blessings/fountain-still.webp';
-import fountainFlowerBed from '../assets/blessings/fountain-flower-bed.webp';
 import './BlessingsSection.css';
 
 const INITIAL_BLESSINGS = [
@@ -374,13 +373,7 @@ export default function BlessingsSection({ isActive }) {
         {/* Center Focal Piece: Animated Floral Fountain */}
         <div className="blessings-fountain-wrap" aria-hidden="true">
           <div className="blessings-fountain-aura" />
-          <img
-            className="blessings-fountain-flower-bed"
-            src={fountainFlowerBed}
-            alt=""
-            width="626"
-            height="190"
-          />
+          <div className="blessings-fountain-flower-bed" />
           <picture>
             {isActive && isInView && (
               <source media="(prefers-reduced-motion: no-preference)" srcSet={fountainMotion} />
