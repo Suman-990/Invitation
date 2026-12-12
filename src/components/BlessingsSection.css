@@ -1,0 +1,701 @@
+.blessings-section {
+  --blessings-gold: #ddbf87;
+  --blessings-gold-bright: #f5d28f;
+  --blessings-cream: #f5e5c7;
+  --blessings-ink: #3c2a1a;
+  --blessings-muted: #6b5139;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(clamp(12rem, 25vw, 16rem), 1fr) auto;
+  align-items: end;
+  justify-items: center;
+  width: 100%;
+  min-height: 100svh;
+  padding: clamp(0.75rem, 2.2svh, 1.5rem) clamp(0.9rem, 3vw, 2.5rem) clamp(1.5rem, 4svh, 2.75rem);
+  color: var(--blessings-cream);
+  background:
+    linear-gradient(to bottom, #081015, transparent 8rem, transparent calc(100% - 7rem), #081015),
+    linear-gradient(#08131855, #08131855),
+    var(--invitation-pattern),
+    radial-gradient(ellipse at 50% 62%, #233a40, #111d24 54%, #081015);
+}
+
+/* Top Hanging Floral Corners */
+.blessings-corners {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.blessings-corner {
+  position: absolute;
+  top: clamp(0.2rem, 0.6vw, 0.6rem);
+  width: min(26%, clamp(5.6rem, 16.8vw, 16.8rem));
+  aspect-ratio: 534 / 381;
+  background: url('../assets/blessings/corner-top-right.png') center / contain no-repeat;
+}
+
+.blessings-corner--tl {
+  left: clamp(0.25rem, 0.7vw, 0.75rem);
+  transform: scaleX(-1);
+}
+
+.blessings-corner--tr {
+  right: clamp(0.25rem, 0.7vw, 0.75rem);
+}
+
+/* Drifting Petals */
+.blessings-petals {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.blessings-petal {
+  position: absolute;
+  width: clamp(0.85rem, 1.4vw, 1.35rem);
+  height: auto;
+  opacity: 0.72;
+  filter: drop-shadow(0 2px 6px #00000066);
+}
+
+.blessings-petal--1 { top: 13%; left: 22%; transform: rotate(-18deg); }
+.blessings-petal--2 { top: 20%; right: 24%; transform: rotate(22deg); }
+.blessings-petal--3 { top: 38%; left: 8%; transform: rotate(35deg); }
+.blessings-petal--4 { top: 44%; right: 9%; transform: rotate(-28deg); }
+.blessings-petal--5 { bottom: 26%; left: 34%; transform: rotate(15deg); }
+.blessings-petal--6 { bottom: 29%; right: 33%; transform: rotate(-20deg); }
+
+/* Header */
+.blessings-header {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.12rem, 0.45svh, 0.35rem);
+  padding-inline: 1rem;
+  text-align: center;
+}
+
+.blessings-rosette {
+  width: clamp(3.6rem, 6.5vw, 5.2rem);
+  height: auto;
+  filter: drop-shadow(0 0 0.45rem #e5c37e66);
+}
+
+.blessings-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  color: var(--blessings-gold);
+  font: 600 clamp(0.68rem, 1.1vw, 0.86rem)/1.2 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.blessings-eyebrow-line {
+  width: clamp(1.75rem, 4vw, 3.25rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--blessings-gold), transparent);
+}
+
+.blessings-header h2 {
+  margin: 0;
+  font: 400 clamp(2.15rem, min(5.4vw, 7.6svh), 4.25rem)/1.04 'Alex Brush', cursive;
+  background: linear-gradient(180deg, #fae7be 0%, #e4be73 60%, #c89d4e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px #00000075);
+}
+
+.blessings-subtitle {
+  margin: 0;
+  max-width: 65ch;
+  color: #f2e4cf;
+  font: 400 clamp(0.84rem, min(1.45vw, 2svh), 1.12rem)/1.3 'Cormorant Garamond', Georgia, serif;
+}
+
+.blessings-divider-heart {
+  width: clamp(8rem, 14vw, 12rem);
+  height: auto;
+  margin-top: 0.1rem;
+  opacity: 0.92;
+}
+
+/* Flying Birds Sky Zone */
+.blessings-sky {
+  position: relative;
+  width: 100%;
+  align-self: stretch;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.blessings-flight-band {
+  --wing-clearance: 4rem;
+  position: absolute;
+  inset: calc(-1 * var(--wing-clearance)) 0 -2rem;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 clamp(2.5rem, 8vw, 8rem),
+    #000 calc(100% - clamp(2.5rem, 8vw, 8rem)),
+    transparent
+  );
+}
+
+.blessing-carrier {
+  position: absolute;
+  top: var(--wing-clearance);
+  left: 0;
+  width: clamp(11rem, 17vw, 18rem);
+  pointer-events: auto;
+  cursor: default;
+  transition: filter 250ms ease;
+}
+
+.blessing-carrier:hover {
+  z-index: 20;
+  filter: drop-shadow(0 0 18px #f5d28f55);
+}
+
+.blessing-plaque-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 307 / 210;
+  filter: drop-shadow(0 10px 22px #00000080);
+}
+
+.blessing-plaque-bg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.blessing-plaque-content {
+  position: absolute;
+  inset: 42% 28% 20% 13%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.18rem;
+  text-align: center;
+  color: var(--blessings-ink);
+  transform: rotate(-1.5deg);
+}
+
+.blessing-plaque-quote {
+  margin: 0;
+  font: italic 500 clamp(0.56rem, min(1.05vw, 1.7svh), 0.89rem)/1.2 'Cormorant Garamond', Georgia, serif;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blessing-plaque-author {
+  font: 600 clamp(0.54rem, min(0.9vw, 1.5svh), 0.78rem)/1.1 'Cormorant Garamond', Georgia, serif;
+  color: var(--blessings-muted);
+  letter-spacing: 0.03em;
+}
+
+/* Align the stabilized beak with the cord apex. */
+.blessing-dove-wrap {
+  position: absolute;
+  left: 29.7%;
+  top: 1.9%;
+  width: 52%;
+  aspect-ratio: 480 / 512;
+  transform: translate(-94.167%, -55.664%);
+  pointer-events: none;
+}
+
+.blessing-dove-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 88% 58%;
+  filter: drop-shadow(0 6px 14px #00000070);
+}
+
+/* Lower 3-Column Architectural Stage */
+.blessings-stage-grid {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(0.65rem, 1.6vw, 1.5rem);
+  width: min(92%, 100rem);
+}
+
+/* Ornate Parchment Cards */
+.blessings-panel {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  color: var(--blessings-ink);
+  align-self: stretch;
+  border: 5px double #ad793a;
+  border-radius: 1.35rem 0.85rem;
+  background: radial-gradient(ellipse at 50% 34%, #fff3dd, #f0d5ab);
+  box-shadow: 0 0 0 1px #f7dca6, inset 0 0 1.3rem #92531a30, 0 10px 24px #0008;
+}
+
+.blessings-panel::before {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  top: -0.85rem;
+  left: -0.75rem;
+  width: clamp(3.25rem, 6vw, 5.5rem);
+  aspect-ratio: 534 / 381;
+  background: url('../assets/blessings/corner-top-right.png') center / contain no-repeat;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+
+.blessings-panel--wall::before {
+  left: auto;
+  right: -0.75rem;
+  transform: none;
+}
+
+.blessings-panel-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: clamp(0.55rem, 1.3svh, 0.85rem);
+  height: 100%;
+  align-content: center;
+  padding: clamp(1rem, 2.5svh, 1.65rem) clamp(0.9rem, 2vw, 2rem);
+}
+
+.blessings-panel--form .blessings-panel-inner {
+  padding-inline: clamp(0.9rem, 2vw, 2rem);
+}
+
+.blessings-panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: #5b3f20;
+  font: 600 clamp(0.72rem, 1.1vw, 0.88rem)/1.2 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.blessings-form {
+  display: grid;
+  gap: clamp(0.4rem, 0.9svh, 0.6rem);
+}
+
+.blessings-field {
+  display: grid;
+  gap: 0.22rem;
+}
+
+.blessings-field-label {
+  color: #6b5139;
+  font: 600 0.65rem/1 'Montserrat', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.blessings-input-shell {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.75rem;
+  border-radius: 999px;
+  background: #f9efde;
+  border: 1px solid #d4b483;
+  box-shadow: inset 0 1px 3px #00000014;
+}
+
+.blessings-input-shell--textarea {
+  align-items: flex-start;
+  border-radius: 0.75rem;
+  padding-block: 0.48rem;
+}
+
+.blessings-field-icon {
+  color: #8c6a3e;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.blessings-input-shell input,
+.blessings-input-shell textarea {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--blessings-ink);
+  font: 500 clamp(0.8rem, 1.1vw, 0.92rem)/1.35 'Cormorant Garamond', Georgia, serif;
+  resize: none;
+}
+
+.blessings-input-shell input::placeholder,
+.blessings-input-shell textarea::placeholder {
+  color: #8a735b;
+  font-style: italic;
+}
+
+.blessings-submit-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(2.25rem, 4.5svh, 2.7rem);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(165deg, #c79a4e, #916021 64%, #a5722a);
+  border: 1px solid #ae813c;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 6px 16px #3a240848;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.blessings-submit-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.blessings-submit-btn:active {
+  transform: translateY(0);
+}
+
+.blessings-submit-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #fff8ea;
+  font: 600 clamp(0.76rem, 1.1vw, 0.9rem)/1 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 3px #00000066;
+}
+
+/* Center Fountain */
+.blessings-fountain-wrap {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: clamp(13rem, min(30vw, 49svh), 32rem);
+  align-self: end;
+  margin-block: clamp(-5.5rem, -6vw, -2.25rem) -1rem;
+  pointer-events: none;
+}
+
+.blessings-fountain-aura {
+  position: absolute;
+  inset: 10% 8% 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f8d88e42 0%, #e5b7621e 48%, transparent 72%);
+  filter: blur(12px);
+}
+
+.blessings-fountain-flower-bed {
+  position: absolute;
+  z-index: 1;
+  bottom: -0.65rem;
+  left: 50%;
+  width: min(136%, calc(100vw - 1.5rem));
+  height: auto;
+  transform: translateX(-50%);
+  mask-image:
+    linear-gradient(to right, transparent, #000 12% 88%, transparent),
+    linear-gradient(to bottom, #000 75%, transparent);
+  mask-composite: intersect;
+}
+
+.blessings-fountain-img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 26px #00000099);
+}
+
+/* Right Card: Blessings Wall */
+.blessings-wall-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.blessings-wall-header .blessings-panel-title {
+  justify-content: flex-start;
+}
+
+.blessings-wishes-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid #d5b07a;
+  border-radius: 999px;
+  background: #f2d6a5;
+}
+
+.blessings-wishes-badge span {
+  position: relative;
+  z-index: 1;
+  color: #5b3f20;
+  font: 600 0.72rem/1 'Cormorant Garamond', Georgia, serif;
+  white-space: nowrap;
+}
+
+.blessings-wall-list {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.blessings-wall-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.5rem;
+  padding: 0.48rem 0.65rem;
+  border-radius: 0.55rem;
+  background: #f9efdecc;
+  border: 1px solid #d7b98866;
+}
+
+.blessings-wall-quote {
+  margin: 0 0 0.2rem;
+  color: var(--blessings-ink);
+  font: italic 500 clamp(0.86rem, 1.15vw, 1.03rem)/1.28 'Cormorant Garamond', Georgia, serif;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blessings-wall-author {
+  color: var(--blessings-muted);
+  font: 600 0.72rem/1.1 'Cormorant Garamond', Georgia, serif;
+}
+
+.blessings-wall-star {
+  width: 1.15rem;
+  height: auto;
+  margin-top: 0.1rem;
+}
+
+.blessings-wall-divider {
+  width: 65%;
+  height: auto;
+  justify-self: center;
+  opacity: 0.75;
+}
+
+.blessings-view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  justify-self: center;
+  padding: 0.25rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: #6b4c24;
+  font: 600 0.84rem/1.2 'Cormorant Garamond', Georgia, serif;
+  cursor: pointer;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.blessings-view-all-btn:hover {
+  color: #3c2a1a;
+  transform: translateX(2px);
+}
+
+/* Floor Florals */
+.blessings-floor-florals {
+  position: absolute;
+  inset: auto clamp(0.25rem, 0.7vw, 0.75rem) 0.35rem;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+}
+
+.blessings-floor-cluster {
+  align-self: end;
+  width: clamp(3.25rem, 8vw, 10rem);
+  height: auto;
+}
+
+/* Modal */
+.blessings-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: #060b0fcc;
+  backdrop-filter: blur(4px);
+}
+
+.blessings-modal {
+  width: min(100%, 34rem);
+  max-height: 78svh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  border-radius: 0.9rem;
+  background: radial-gradient(ellipse at 50% 35%, #fcf3e3, #efd7b3);
+  border: 2px solid #d4aa62;
+  box-shadow: 0 24px 56px #000000aa;
+  color: var(--blessings-ink);
+  overflow: hidden;
+}
+
+.blessings-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #d4b27c88;
+}
+
+.blessings-modal-head h3 {
+  margin: 0;
+  font: 600 1.35rem/1.1 'Cormorant Garamond', Georgia, serif;
+}
+
+.blessings-modal-close {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #b88b4366;
+  border-radius: 50%;
+  background: #f9efde;
+  color: var(--blessings-ink);
+  cursor: pointer;
+}
+
+.blessings-modal-list {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  list-style: none;
+  overflow-y: auto;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.blessings-modal-item {
+  padding: 0.75rem 0.95rem;
+  border-radius: 0.6rem;
+  background: #faf1e1;
+  border: 1px solid #d7b98888;
+}
+
+.blessings-modal-item p {
+  margin: 0 0 0.25rem;
+  font: italic 500 0.98rem/1.35 'Cormorant Garamond', Georgia, serif;
+}
+
+.blessings-modal-item span {
+  font: 600 0.82rem/1 'Cormorant Garamond', Georgia, serif;
+  color: var(--blessings-muted);
+}
+
+/* Animations */
+@media (prefers-reduced-motion: no-preference) {
+  .blessings-section[data-in-view='true'] .blessings-petal {
+    animation: blessings-petal-drift 7s ease-in-out infinite alternate;
+  }
+
+  .blessings-section[data-in-view='true'] .blessings-petal:nth-child(even) {
+    animation-duration: 9s;
+    animation-direction: alternate-reverse;
+  }
+}
+
+@keyframes blessings-petal-drift {
+  from {
+    transform: translate(0, 0) rotate(-14deg);
+  }
+  to {
+    transform: translate(16px, 22px) rotate(22deg);
+  }
+}
+
+/* Reduced Motion: clean static 3-dove display */
+@media (prefers-reduced-motion: reduce) {
+  .blessings-flight-band { mask-image: none; }
+  .blessing-carrier:nth-child(1) { transform: translate(12vw, 0.5rem); }
+  .blessing-carrier:nth-child(2) { transform: translate(42vw, 1.6rem); }
+  .blessing-carrier:nth-child(3) { transform: translate(71vw, 0.5rem); }
+}
+
+/* Responsive Tablet / Mobile */
+@media (max-width: 58rem) {
+  .blessings-section {
+    grid-template-rows: auto minmax(12.5rem, auto) auto;
+    gap: 0.75rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .blessings-sky {
+    height: clamp(12.5rem, 32svh, 16rem);
+  }
+
+  .blessing-carrier {
+    width: clamp(9.5rem, 42vw, 11.75rem);
+  }
+
+  .blessing-carrier--lane-2 {
+    display: none;
+  }
+
+  .blessings-stage-grid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 1.75rem;
+  }
+
+  .blessings-fountain-wrap {
+    order: -1;
+    width: clamp(12.5rem, 58vw, 18rem);
+    margin-block: 0;
+  }
+
+  .blessings-fountain-flower-bed {
+    width: min(156%, calc(100vw - 1.5rem));
+    mask-image:
+      linear-gradient(to right, transparent, #000 8% 92%, transparent),
+      linear-gradient(to bottom, #000 82%, transparent);
+  }
+
+  .blessings-floor-florals {
+    z-index: 2;
+  }
+
+  .blessings-panel {
+    max-width: min(86vw, 24rem);
+  }
+}
+
+@media (max-width: 58rem) and (prefers-reduced-motion: reduce) {
+  .blessing-carrier:nth-child(1) { transform: translate(14vw, 1.8rem); }
+  .blessing-carrier:nth-child(2) { transform: translate(51vw, 0.25rem); }
+}

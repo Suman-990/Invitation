@@ -9,6 +9,7 @@ import FamiliesSection from './components/FamiliesSection';
 import CountdownSection from './components/CountdownSection';
 import VenueSection from './components/VenueSection';
 import RsvpSection from './components/RsvpSection';
+import BlessingsSection from './components/BlessingsSection';
 import ThankYouSection from './components/ThankYouSection';
 import './App.css';
 
@@ -38,7 +39,9 @@ export default function App() {
 
       <RsvpSection isActive={!isIntroOpen} />
 
-      {/* THANK YOU & BLESSINGS */}
+      <BlessingsSection isActive={!isIntroOpen} />
+
+      {/* THANK YOU */}
       <ThankYouSection />
     </main>
   );
