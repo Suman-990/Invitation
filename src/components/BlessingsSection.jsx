@@ -10,6 +10,8 @@ import iconStarImg from '../assets/blessings/icon-star.png';
 import petal1 from '../assets/blessings/petal-1.png';
 import petal2 from '../assets/blessings/petal-2.png';
 import petal3 from '../assets/blessings/petal-3.png';
+import btnSendBlessings from '../assets/blessings/btn-send-blessings.webp';
+import btnAllBlessings from '../assets/blessings/btn-all-blessings.webp';
 import doveMotion from '../assets/blessings/dove-motion.webp';
 import doveStill from '../assets/blessings/dove-still.webp';
 import fountainMotion from '../assets/blessings/fountain-motion.webp';
@@ -96,9 +98,17 @@ export default function BlessingsSection({ isActive }) {
   );
   const [nameInput, setNameInput] = useState('');
   const [messageInput, setMessageInput] = useState('');
-  const [justPosted, setJustPosted] = useState(false);
+  const [isSendOpen, setIsSendOpen] = useState(false);
+  const [sendMode, setSendMode] = useState('form'); // 'form' | 'sending'
+  const [lastSubmitted, setLastSubmitted] = useState(null);
   const [isWallOpen, setIsWallOpen] = useState(false);
   const [isInView, setIsInView] = useState(false);
+
+  const sendFlightRigRef = useRef(null);
+  const sendCarryCardRef = useRef(null);
+  const sendDoveRef = useRef(null);
+  const sendSealGlowRef = useRef(null);
+  const sendTimelineRef = useRef(null);
 
   useEffect(() => {
     blessingsRef.current = blessings;
@@ -121,17 +131,167 @@ export default function BlessingsSection({ isActive }) {
   }, [isActive]);
 
   useEffect(() => {
-    if (!isWallOpen) return undefined;
+    if (!isWallOpen && !isSendOpen) return undefined;
 
     function handleKeyDown(event) {
       if (event.key === 'Escape') {
-        setIsWallOpen(false);
+        if (isWallOpen) setIsWallOpen(false);
+        if (isSendOpen) handleCloseSend();
       }
     }
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isWallOpen]);
+  }, [isWallOpen, isSendOpen]);
+
+  useLayoutEffect(() => {
+    if (!isSendOpen || sendMode !== 'sending') return undefined;
+
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      setIsSendOpen(false);
+      setSendMode('form');
+      return undefined;
+    }
+
+    const flightRig = sendFlightRigRef.current;
+    const carryCard = sendCarryCardRef.current;
+    const dove = sendDoveRef.current;
+    const sealGlow = sendSealGlowRef.current;
+    if (!flightRig || !carryCard || !dove) {
+      setIsSendOpen(false);
+      setSendMode('form');
+      return undefined;
+    }
+
+    sendTimelineRef.current?.kill();
+
+    gsap.set(flightRig, { x: 0, y: 0, rotation: 0, opacity: 1 });
+    gsap.set(carryCard, { scale: 1, rotation: 0, transformOrigin: '50% 50%' });
+    gsap.set(dove, { x: '-58vw', y: '-18vh', scale: 0.84, rotation: 8, opacity: 0 });
+    if (sealGlow) gsap.set(sealGlow, { opacity: 0, scale: 0.7 });
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        setIsSendOpen(false);
+        setSendMode('form');
+      },
+    });
+    sendTimelineRef.current = tl;
+
+    if (sealGlow) {
+      tl.to(
+        sealGlow,
+        {
+          opacity: 0.92,
+          scale: 1.35,
+          duration: 0.28,
+          ease: 'power2.out',
+        },
+        0.08,
+      );
+      tl.to(
+        sealGlow,
+        {
+          opacity: 0,
+          scale: 1.75,
+          duration: 0.36,
+          ease: 'power2.out',
+        },
+        0.36,
+      );
+    }
+
+    // Card condenses cleanly into a keepsake blessing plaque for the dove to carry
+    tl.to(
+      carryCard,
+      {
+        scale: 0.56,
+        duration: 0.48,
+        ease: 'power2.inOut',
+      },
+      0.15,
+    );
+
+    // Dove flies in from the left down to clutch the sealed blessing card
+    tl.to(
+      dove,
+      {
+        opacity: 1,
+        duration: 0.24,
+        ease: 'power1.out',
+      },
+      0.4,
+    );
+    tl.to(
+      dove,
+      {
+        x: 0,
+        y: 0,
+        scale: 1,
+        rotation: -3,
+        duration: 0.85,
+        ease: 'power2.out',
+      },
+      0.4,
+    );
+
+    // Dove lifts the blessing card into flight and carries it smoothly off to the right
+    tl.to(
+      carryCard,
+      {
+        scale: 0.45,
+        rotation: -8,
+        duration: 0.42,
+        ease: 'power2.inOut',
+      },
+      1.22,
+    );
+    tl.to(
+      dove,
+      {
+        rotation: 5,
+        duration: 0.36,
+        ease: 'power2.inOut',
+      },
+      1.22,
+    );
+    tl.to(
+      flightRig,
+      {
+        y: -26,
+        duration: 0.42,
+        ease: 'power2.out',
+      },
+      1.26,
+    );
+    tl.to(
+      flightRig,
+      {
+        x: '68vw',
+        y: '-24vh',
+        rotation: -3,
+        duration: 1.35,
+        ease: 'power2.in',
+      },
+      1.58,
+    );
+    tl.to(
+      flightRig,
+      {
+        opacity: 0,
+        duration: 0.25,
+        ease: 'power1.in',
+      },
+      2.68,
+    );
+
+    return () => {
+      tl.kill();
+    };
+  }, [isSendOpen, sendMode]);
 
   useLayoutEffect(() => {
     const sky = skyRef.current;
@@ -207,6 +367,18 @@ export default function BlessingsSection({ isActive }) {
     flightTweenRef.current?.timeScale(isHovering ? 0.22 : 1);
   }
 
+  function handleOpenSend() {
+    sendTimelineRef.current?.kill();
+    setSendMode('form');
+    setIsSendOpen(true);
+  }
+
+  function handleCloseSend() {
+    sendTimelineRef.current?.kill();
+    setIsSendOpen(false);
+    setSendMode('form');
+  }
+
   function handleSubmit(event) {
     event.preventDefault();
     const trimmedName = nameInput.trim();
@@ -221,13 +393,11 @@ export default function BlessingsSection({ isActive }) {
 
     setBlessings((prev) => [newBlessing, ...prev]);
     priorityQueueRef.current.unshift(newBlessing);
+    setLastSubmitted(newBlessing);
     setNameInput('');
     setMessageInput('');
-    setJustPosted(true);
-    window.setTimeout(() => setJustPosted(false), 3800);
+    setSendMode('sending');
   }
-
-  const featuredWallBlessings = blessings.slice(0, 2);
 
   return (
     <section
@@ -322,123 +492,37 @@ export default function BlessingsSection({ isActive }) {
         </div>
       </div>
 
-      {/* Send a blessing and browse the wall */}
+      {/* Action Buttons flanking the fountain */}
       <div className="blessings-stage-grid">
-        {/* Left Card: Send Your Blessings */}
-        <div className="blessings-panel blessings-panel--form">
-          <div className="blessings-panel-inner">
-            <h3 className="blessings-panel-title">
-              <span aria-hidden="true">✦</span>
-              <span>SEND YOUR BLESSINGS</span>
-              <span aria-hidden="true">✦</span>
-            </h3>
+        <button
+          type="button"
+          className="blessings-stage-btn blessings-stage-btn--send"
+          aria-label="Send your Blessings"
+          onClick={handleOpenSend}
+        >
+          <img
+            className="blessings-stage-btn-img"
+            src={btnSendBlessings}
+            alt="Send your Blessings"
+            width="471"
+            height="152"
+          />
+        </button>
 
-            <form className="blessings-form" onSubmit={handleSubmit}>
-              <label className="blessings-field">
-                <span className="blessings-field-label">YOUR NAME</span>
-                <span className="blessings-input-shell">
-                  <span className="blessings-field-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
-                      <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2.25c-4.14 0-7.5 2.01-7.5 4.5V20h15v-1.25c0-2.49-3.36-4.5-7.5-4.5Z" />
-                    </svg>
-                  </span>
-                  <input
-                    type="text"
-                    value={nameInput}
-                    onChange={(e) => setNameInput(e.target.value)}
-                    placeholder="Enter your name..."
-                    maxLength={40}
-                    required
-                  />
-                </span>
-              </label>
-
-              <label className="blessings-field">
-                <span className="blessings-field-label">YOUR BLESSING</span>
-                <span className="blessings-input-shell blessings-input-shell--textarea">
-                  <span className="blessings-field-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                      <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Zm17.71-10.21a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82Z" />
-                    </svg>
-                  </span>
-                  <textarea
-                    rows={3}
-                    value={messageInput}
-                    onChange={(e) => setMessageInput(e.target.value)}
-                    placeholder="Write your blessings here..."
-                    maxLength={140}
-                    required
-                  />
-                </span>
-              </label>
-
-              <button type="submit" className="blessings-submit-btn">
-                <span className="blessings-submit-label">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-                    <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z" />
-                  </svg>
-                  <span>{justPosted ? 'Blessing Sent to Sky!' : 'Post Blessing'}</span>
-                </span>
-              </button>
-            </form>
-          </div>
-        </div>
-
-        {/* Right Card: Blessings Wall */}
-        <div className="blessings-panel blessings-panel--wall">
-          <div className="blessings-panel-inner">
-            <div className="blessings-wall-header">
-              <h3 className="blessings-panel-title">
-                <span aria-hidden="true">✦</span>
-                <span>BLESSINGS WALL</span>
-              </h3>
-              <div className="blessings-wishes-badge">
-                <span aria-hidden="true">♥</span>
-                <span>{blessings.length} Wishes</span>
-              </div>
-            </div>
-
-            <div className="blessings-wall-list">
-              {featuredWallBlessings.map((item, idx) => (
-                <React.Fragment key={item.id}>
-                  <div className="blessings-wall-item">
-                    <div className="blessings-wall-text">
-                      <p className="blessings-wall-quote">“{item.message}”</p>
-                      <span className="blessings-wall-author">{item.author}</span>
-                    </div>
-                    <img
-                      className="blessings-wall-star"
-                      src={iconStarImg}
-                      alt=""
-                      width="35"
-                      height="35"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  {idx === 0 && (
-                    <img
-                      className="blessings-wall-divider"
-                      src={dividerDiamond}
-                      alt=""
-                      width="177"
-                      height="20"
-                      aria-hidden="true"
-                    />
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="blessings-view-all-btn"
-              onClick={() => setIsWallOpen(true)}
-            >
-              <span>View All Wishes</span>
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-        </div>
+        <button
+          type="button"
+          className="blessings-stage-btn blessings-stage-btn--wall"
+          aria-label={`All Blessings (${blessings.length} wishes)`}
+          onClick={() => setIsWallOpen(true)}
+        >
+          <img
+            className="blessings-stage-btn-img"
+            src={btnAllBlessings}
+            alt="All Blessings"
+            width="461"
+            height="135"
+          />
+        </button>
       </div>
 
       {/* Bottom Corner Florals */}
@@ -446,6 +530,133 @@ export default function BlessingsSection({ isActive }) {
         <img className="blessings-floor-cluster" src={floorCornerLeft} alt="" />
         <img className="blessings-floor-cluster" src={floorCornerRight} alt="" />
       </div>
+
+      {/* Send Your Blessings Popup + Dove Carrying Animation */}
+      {isSendOpen && (
+        <div
+          className="blessings-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={sendMode === 'form' ? 'blessings-send-modal-title' : undefined}
+          onClick={(e) => {
+            if (e.target === e.currentTarget && sendMode !== 'sending') {
+              handleCloseSend();
+            }
+          }}
+        >
+          {sendMode === 'form' && (
+            <div className="blessings-panel blessings-modal-panel blessings-modal-panel--form">
+              <button
+                type="button"
+                className="blessings-modal-close blessings-modal-close--floating"
+                aria-label="Close send blessings popup"
+                onClick={handleCloseSend}
+              >
+                ✕
+              </button>
+              <div className="blessings-panel-inner">
+                <img className="blessings-modal-rosette" src={headerRosette} alt="" width="105" height="37" aria-hidden="true" />
+                <h3 id="blessings-send-modal-title" className="blessings-panel-title">
+                  <span aria-hidden="true">✦</span>
+                  <span>SEND YOUR BLESSINGS</span>
+                  <span aria-hidden="true">✦</span>
+                </h3>
+                <img className="blessings-wall-divider" src={dividerDiamond} alt="" width="177" height="20" aria-hidden="true" />
+
+                <form className="blessings-form" onSubmit={handleSubmit}>
+                  <label className="blessings-field">
+                    <span className="blessings-field-label">YOUR NAME</span>
+                    <span className="blessings-input-shell">
+                      <span className="blessings-field-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                          <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2.25c-4.14 0-7.5 2.01-7.5 4.5V20h15v-1.25c0-2.49-3.36-4.5-7.5-4.5Z" />
+                        </svg>
+                      </span>
+                      <input
+                        type="text"
+                        value={nameInput}
+                        onChange={(e) => setNameInput(e.target.value)}
+                        placeholder="Enter your name..."
+                        maxLength={40}
+                        required
+                        autoFocus
+                      />
+                    </span>
+                  </label>
+
+                  <label className="blessings-field">
+                    <span className="blessings-field-label">YOUR BLESSING</span>
+                    <span className="blessings-input-shell blessings-input-shell--textarea">
+                      <span className="blessings-field-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                          <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Zm17.71-10.21a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82Z" />
+                        </svg>
+                      </span>
+                      <textarea
+                        rows={3}
+                        value={messageInput}
+                        onChange={(e) => setMessageInput(e.target.value)}
+                        placeholder="Write your blessings here..."
+                        maxLength={140}
+                        required
+                      />
+                    </span>
+                  </label>
+
+                  <button type="submit" className="blessings-submit-btn">
+                    <span className="blessings-submit-label">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                        <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z" />
+                      </svg>
+                      <span>Post Blessing</span>
+                    </span>
+                  </button>
+                </form>
+              </div>
+            </div>
+          )}
+
+          {sendMode === 'sending' && (
+            <div className="blessings-send-stage">
+              <div ref={sendFlightRigRef} className="blessings-flight-rig">
+                <div ref={sendDoveRef} className="blessings-dove-actor" aria-hidden="true">
+                  <picture>
+                    <source media="(prefers-reduced-motion: no-preference)" srcSet={doveMotion} />
+                    <img className="blessings-send-dove-img" src={doveStill} alt="" width="480" height="512" />
+                  </picture>
+                </div>
+
+                <div ref={sendCarryCardRef} className="blessings-panel blessings-modal-panel blessings-carry-card" aria-hidden="true">
+                  <span ref={sendSealGlowRef} className="blessings-seal-glow" />
+                  <div className="blessings-panel-inner">
+                    <img className="blessings-modal-rosette" src={headerRosette} alt="" width="105" height="37" />
+                    <h3 className="blessings-panel-title">
+                      <span>✦</span>
+                      <span>BLESSING SEALED</span>
+                      <span>✦</span>
+                    </h3>
+                    <img className="blessings-wall-divider" src={dividerDiamond} alt="" width="177" height="20" />
+                    {lastSubmitted && (
+                      <div className="blessings-wall-item blessings-carry-preview">
+                        <div className="blessings-wall-text">
+                          <p className="blessings-wall-quote">“{lastSubmitted.message}”</p>
+                          <span className="blessings-wall-author">— {lastSubmitted.author}</span>
+                        </div>
+                        <img className="blessings-wall-star" src={iconStarImg} alt="" width="35" height="35" />
+                      </div>
+                    )}
+                    <span className="blessings-confirmed-pill">✦ Carrying To The Sky</span>
+                  </div>
+                </div>
+              </div>
+
+              <p className="blessings-sending-caption" role="status" aria-live="polite">
+                Sending your blessing to the sky…
+              </p>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Full Blessings Wall Modal */}
       {isWallOpen && (
@@ -458,9 +669,18 @@ export default function BlessingsSection({ isActive }) {
             if (e.target === e.currentTarget) setIsWallOpen(false);
           }}
         >
-          <div className="blessings-modal">
+          <div className="blessings-panel blessings-modal-panel blessings-modal-panel--wall">
             <div className="blessings-modal-head">
-              <h3 id="blessings-modal-title">All Blessings ({blessings.length})</h3>
+              <div className="blessings-wall-header">
+                <h3 id="blessings-modal-title" className="blessings-panel-title">
+                  <span aria-hidden="true">✦</span>
+                  <span>BLESSINGS WALL</span>
+                </h3>
+                <div className="blessings-wishes-badge">
+                  <span aria-hidden="true">♥</span>
+                  <span>{blessings.length} Wishes</span>
+                </div>
+              </div>
               <button
                 type="button"
                 className="blessings-modal-close"
@@ -472,9 +692,19 @@ export default function BlessingsSection({ isActive }) {
             </div>
             <ul className="blessings-modal-list">
               {blessings.map((item) => (
-                <li key={item.id} className="blessings-modal-item">
-                  <p>“{item.message}”</p>
-                  <span>— {item.author}</span>
+                <li key={item.id} className="blessings-wall-item blessings-modal-item">
+                  <div className="blessings-wall-text">
+                    <p className="blessings-wall-quote blessings-wall-quote--full">“{item.message}”</p>
+                    <span className="blessings-wall-author">— {item.author}</span>
+                  </div>
+                  <img
+                    className="blessings-wall-star"
+                    src={iconStarImg}
+                    alt=""
+                    width="35"
+                    height="35"
+                    aria-hidden="true"
+                  />
                 </li>
               ))}
             </ul>
