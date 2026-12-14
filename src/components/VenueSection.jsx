@@ -391,6 +391,38 @@ export default function VenueSection({ isActive = true }) {
               const isCopied = copiedId === contact.id;
               return (
                 <article className={`venue-contact-card venue-contact-card--${contact.id}`} key={contact.id}>
+                  <svg
+                    className="venue-card-bg"
+                    viewBox="0 0 264 145"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <radialGradient id={`venue-plaque-grad-${contact.id}`} cx="50%" cy="38%" r="68%">
+                        <stop offset="0%" stopColor="#1b3440" stopOpacity="0.96" />
+                        <stop offset="62%" stopColor="#10212a" stopOpacity="0.97" />
+                        <stop offset="100%" stopColor="#091319" stopOpacity="0.99" />
+                      </radialGradient>
+                      <radialGradient id={`venue-plaque-sheen-${contact.id}`} cx="50%" cy="18%" r="55%">
+                        <stop offset="0%" stopColor="#f3d79b" stopOpacity="0.14" />
+                        <stop offset="100%" stopColor="#f3d79b" stopOpacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <path
+                      d="M 18 2 L 241 2 Q 247 2 249 10 Q 251 15 262 18 L 262 127 Q 262 143 246 143 L 23 143 Q 17 143 15 135 Q 13 130 2 127 L 2 18 Q 2 2 18 2 Z"
+                      fill={`url(#venue-plaque-grad-${contact.id})`}
+                    />
+                    <path
+                      d="M 18 2 L 241 2 Q 247 2 249 10 Q 251 15 262 18 L 262 127 Q 262 143 246 143 L 23 143 Q 17 143 15 135 Q 13 130 2 127 L 2 18 Q 2 2 18 2 Z"
+                      fill={`url(#venue-plaque-sheen-${contact.id})`}
+                    />
+                    <path
+                      d="M 20 7 L 238 7 Q 243 7 245 13 Q 247 18 257 21 L 257 124 Q 257 138 243 138 L 26 138 Q 21 138 19 132 Q 17 127 7 124 L 7 21 Q 7 7 20 7 Z"
+                      fill="none"
+                      stroke="rgba(221, 191, 135, 0.28)"
+                      strokeWidth="0.9"
+                    />
+                  </svg>
                   <img className="venue-card-frame" src={contact.frame} alt="" aria-hidden="true" />
                   <div className="venue-card-body">
                     <h3>{contact.name}</h3>

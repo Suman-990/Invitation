@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import envLining from '../assets/rsvp/rsvp-envelope-lining.webp';
 import envFlapOpen from '../assets/rsvp/rsvp-envelope-flap-open.webp';
@@ -10,6 +10,8 @@ import dividerTop from '../assets/rsvp/rsvp-divider-top.webp';
 import dividerLine from '../assets/rsvp/rsvp-divider-line.webp';
 import cornerLeft from '../assets/rsvp/rsvp-corner-left.webp';
 import cornerRight from '../assets/rsvp/rsvp-corner-right.webp';
+import doveMotion from '../assets/blessings/dove-motion.webp';
+import doveStill from '../assets/blessings/dove-still.webp';
 import './RsvpSection.css';
 
 function GuestsIcon() {
@@ -65,16 +67,12 @@ function HeartIcon() {
   );
 }
 
-function DeclineIcon() {
-  return (
-    <svg className="rsvp-btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="m7 7 10 10M17 7 7 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export default function RsvpSection({ isActive = true }) {
   const sectionRef = useRef(null);
+  const flightRigRef = useRef(null);
+  const envelopeRef = useRef(null);
+  const doveRef = useRef(null);
+  const sealGlowRef = useRef(null);
   const flapClosedRef = useRef(null);
   const flapOpenRef = useRef(null);
   const pocketClipRef = useRef(null);
@@ -82,13 +80,14 @@ export default function RsvpSection({ isActive = true }) {
   const headerRef = useRef(null);
   const hasEnteredRef = useRef(false);
   const timelineRef = useRef(null);
+  const sendTimelineRef = useRef(null);
 
   const [envPhase, setEnvPhase] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ? 'opened'
       : 'closed'
   );
-  const [viewMode, setViewMode] = useState('invite'); // 'invite' | 'accepted' | 'submitted' | 'declined'
+  const [viewMode, setViewMode] = useState('invite'); // 'invite' | 'accepted' | 'sending' | 'submitted'
   const viewModeRef = useRef(viewMode);
   viewModeRef.current = viewMode;
   const [guestCount, setGuestCount] = useState('2');
@@ -226,29 +225,234 @@ export default function RsvpSection({ isActive = true }) {
     return () => {
       observer.disconnect();
       timelineRef.current?.kill();
+      sendTimelineRef.current?.kill();
     };
   }, [isActive]);
+
+  useLayoutEffect(() => {
+    if (viewMode !== 'sending') return undefined;
+
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      setViewMode('submitted');
+      return undefined;
+    }
+
+    const flightRig = flightRigRef.current;
+    const envelope = envelopeRef.current;
+    const dove = doveRef.current;
+    const sealGlow = sealGlowRef.current;
+    const flapClosed = flapClosedRef.current;
+    const flapOpen = flapOpenRef.current;
+    const pocketClip = pocketClipRef.current;
+    const cardSlot = cardSlotRef.current;
+    if (!flightRig || !envelope || !dove || !flapClosed || !flapOpen || !pocketClip || !cardSlot) {
+      setViewMode('submitted');
+      return undefined;
+    }
+
+    timelineRef.current?.kill();
+    sendTimelineRef.current?.kill();
+
+    // Start in the exact opened state (reverse target of playEnvelopeOpening)
+    gsap.set(flightRig, { x: 0, y: 0, rotation: 0, opacity: 1 });
+    gsap.set(envelope, { scale: 1, rotation: 0, transformOrigin: '50% 38.5%' });
+    gsap.set(dove, { x: '-58vw', y: '-18vh', scale: 0.84, rotation: 8, opacity: 0 });
+    if (sealGlow) gsap.set(sealGlow, { opacity: 0, scale: 0.7 });
+    gsap.set(flapClosed, { transformPerspective: 1100, rotateX: 90, opacity: 0, transformOrigin: 'center top' });
+    gsap.set(flapOpen, { transformPerspective: 1100, rotateX: 0, opacity: 1, transformOrigin: 'center bottom' });
+    gsap.set(pocketClip, { zIndex: 5, overflow: 'visible', pointerEvents: 'none' });
+    gsap.set(cardSlot, { yPercent: 0, scale: 1, opacity: 1 });
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        setViewMode('submitted');
+      },
+    });
+    sendTimelineRef.current = tl;
+
+    // 1. Reverse Step 3: Card lifts off the front of the open envelope to the pocket mouth
+    tl.to(
+      cardSlot,
+      {
+        yPercent: -72,
+        scale: 0.88,
+        duration: 0.62,
+        ease: 'power2.inOut',
+      },
+      0.16,
+    );
+
+    // 2. Tuck card behind the front pocket (z-index 2 behind pocket z-index 3) and slide down inside
+    tl.set(pocketClip, { zIndex: 2, overflow: 'hidden' }, 0.78);
+    tl.to(
+      cardSlot,
+      {
+        yPercent: 36,
+        scale: 0.72,
+        duration: 0.64,
+        ease: 'power2.in',
+      },
+      0.78,
+    );
+    tl.to(
+      cardSlot,
+      {
+        opacity: 0,
+        duration: 0.22,
+        ease: 'power1.in',
+      },
+      1.2,
+    );
+
+    // 3. Reverse Step 1: Open flap folds down and seals with the golden wax seal
+    tl.to(
+      flapOpen,
+      {
+        rotateX: -90,
+        duration: 0.32,
+        ease: 'power2.in',
+      },
+      1.22,
+    );
+    tl.set(flapOpen, { opacity: 0 }, 1.54);
+    tl.set(flapClosed, { opacity: 1 }, 1.52);
+    tl.to(
+      flapClosed,
+      {
+        rotateX: 0,
+        duration: 0.34,
+        ease: 'power2.out',
+      },
+      1.52,
+    );
+
+    if (sealGlow) {
+      tl.to(
+        sealGlow,
+        {
+          opacity: 0.9,
+          scale: 1.35,
+          duration: 0.22,
+          ease: 'power2.out',
+        },
+        1.82,
+      );
+      tl.to(
+        sealGlow,
+        {
+          opacity: 0,
+          scale: 1.7,
+          duration: 0.35,
+          ease: 'power2.out',
+        },
+        2.04,
+      );
+    }
+
+    // 4. Dove flies in from the left side of the screen down to clutch the sealed envelope
+    tl.to(
+      dove,
+      {
+        opacity: 1,
+        duration: 0.24,
+        ease: 'power1.out',
+      },
+      1.8,
+    );
+    tl.to(
+      dove,
+      {
+        x: 0,
+        y: 0,
+        scale: 1,
+        rotation: -3,
+        duration: 0.85,
+        ease: 'power2.out',
+      },
+      1.8,
+    );
+
+    // 5. Dove lifts the envelope into flight and carries it smoothly off to the right side of the screen
+    tl.to(
+      envelope,
+      {
+        scale: 0.45,
+        rotation: -8,
+        duration: 0.48,
+        ease: 'power2.inOut',
+      },
+      2.62,
+    );
+    tl.to(
+      dove,
+      {
+        rotation: 5,
+        duration: 0.36,
+        ease: 'power2.inOut',
+      },
+      2.62,
+    );
+    tl.to(
+      flightRig,
+      {
+        y: -26,
+        duration: 0.42,
+        ease: 'power2.out',
+      },
+      2.66,
+    );
+    tl.to(
+      flightRig,
+      {
+        x: '68vw',
+        y: '-24vh',
+        rotation: -3,
+        duration: 1.35,
+        ease: 'power2.in',
+      },
+      2.98,
+    );
+    tl.to(
+      flightRig,
+      {
+        opacity: 0,
+        duration: 0.25,
+        ease: 'power1.in',
+      },
+      4.1,
+    );
+
+    return () => {
+      tl.kill();
+    };
+  }, [viewMode]);
 
   function handleAccept() {
     setViewMode('accepted');
     setEnvPhase('opened');
   }
 
-  function handleDecline() {
-    setViewMode('declined');
-    setEnvPhase('opened');
-  }
-
   function handleSubmitDetails(event) {
     event.preventDefault();
-    setViewMode('submitted');
+    setEnvPhase('opened');
+    setViewMode('sending');
   }
 
   function handleResetToInvite() {
+    sendTimelineRef.current?.kill();
     hasEnteredRef.current = true;
     setViewMode('invite');
     setEnvPhase('opened');
     requestAnimationFrame(() => {
+      if (flightRigRef.current) {
+        gsap.set(flightRigRef.current, { x: 0, y: 0, rotation: 0, opacity: 1 });
+      }
+      if (envelopeRef.current) {
+        gsap.set(envelopeRef.current, { scale: 1, rotation: 0 });
+      }
       if (pocketClipRef.current) {
         gsap.set(pocketClipRef.current, { zIndex: 5, overflow: 'visible', pointerEvents: 'auto' });
       }
@@ -294,50 +498,84 @@ export default function RsvpSection({ isActive = true }) {
           </header>
         )}
 
-        {viewMode === 'invite' && (
+        {(viewMode === 'invite' || viewMode === 'sending') && (
           <div className="rsvp-envelope-stage">
-            <div className="rsvp-envelope">
-              <img className="rsvp-env-lining" src={envLining} alt="" width="318" height="232" aria-hidden="true" />
-              <img ref={flapOpenRef} className="rsvp-env-flap-open" src={envFlapOpen} alt="" width="318" height="140" aria-hidden="true" />
+            <div ref={flightRigRef} className="rsvp-flight-rig">
+              {viewMode === 'sending' && (
+                <div ref={doveRef} className="rsvp-dove-actor" aria-hidden="true">
+                  <picture>
+                    <source media="(prefers-reduced-motion: no-preference)" srcSet={doveMotion} />
+                    <img className="rsvp-dove-img" src={doveStill} alt="" width="480" height="512" />
+                  </picture>
+                </div>
+              )}
 
-              <div ref={pocketClipRef} className="rsvp-pocket-clip">
-                <div ref={cardSlotRef} className="rsvp-card-slot">
-                  <div className="rsvp-card rsvp-card--invite">
-                    <img className="rsvp-card-art" src={cardInviteBg} alt="" width="326" height="427" aria-hidden="true" />
+              <div ref={envelopeRef} className="rsvp-envelope">
+                <img className="rsvp-env-lining" src={envLining} alt="" width="318" height="232" aria-hidden="true" />
+                <img ref={flapOpenRef} className="rsvp-env-flap-open" src={envFlapOpen} alt="" width="318" height="140" aria-hidden="true" />
 
-                    <div className="rsvp-card-content">
-                      <p className="rsvp-card-kicker">A Personal Invitation</p>
-                      <h3 className="rsvp-card-salutation">Dear Family &amp; Friends</h3>
-                      <p className="rsvp-card-message">
-                        We cordially invite you to grace the occasion with your presence, blessings and love as we begin this new chapter together.
-                      </p>
+                <div ref={pocketClipRef} className="rsvp-pocket-clip">
+                  <div ref={cardSlotRef} className="rsvp-card-slot">
+                    {viewMode === 'invite' ? (
+                      <div className="rsvp-card rsvp-card--invite">
+                        <img className="rsvp-card-art" src={cardInviteBg} alt="" width="326" height="427" aria-hidden="true" />
 
-                      <div className="rsvp-card-actions">
-                        <button type="button" className="rsvp-pill-btn rsvp-pill-btn--gold" onClick={handleAccept}>
-                          <HeartIcon />
-                          <span>Joyfully Accept</span>
-                        </button>
-                        <button type="button" className="rsvp-pill-btn rsvp-pill-btn--cream" onClick={handleDecline}>
-                          <DeclineIcon />
-                          <span>Regretfully Decline</span>
-                        </button>
+                        <div className="rsvp-card-content">
+                          <p className="rsvp-card-kicker">A Personal Invitation</p>
+                          <h3 className="rsvp-card-salutation">Dear Family &amp; Friends</h3>
+                          <p className="rsvp-card-message">
+                            We cordially invite you to grace the occasion with your presence, blessings and love as we begin this new chapter together.
+                          </p>
+
+                          <div className="rsvp-card-actions">
+                            <button type="button" className="rsvp-pill-btn rsvp-pill-btn--gold" onClick={handleAccept}>
+                              <HeartIcon />
+                              <span>Joyfully Accept</span>
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="rsvp-card-signoff">
+                          <span className="rsvp-signoff-with">With love,</span>
+                          <span className="rsvp-signoff-names">Jenifer &amp; Stephen</span>
+                        </div>
                       </div>
-                    </div>
-
-                    <div className="rsvp-card-signoff">
-                      <span className="rsvp-signoff-with">With love,</span>
-                      <span className="rsvp-signoff-names">Jenifer &amp; Stephen</span>
-                    </div>
+                    ) : (
+                      <div className="rsvp-card rsvp-card--invite rsvp-card--sending-letter" aria-hidden="true">
+                        <img className="rsvp-card-art" src={cardInviteBg} alt="" width="326" height="427" />
+                        <div className="rsvp-card-content">
+                          <p className="rsvp-card-kicker">RSVP Confirmed</p>
+                          <h3 className="rsvp-card-salutation">With Joyful Hearts</h3>
+                          <p className="rsvp-card-message">
+                            {guestCount || 1} {Number(guestCount) === 1 ? 'Guest' : 'Guests'} attending
+                            {foodPreference ? ` • ${foodPreference}` : ''}
+                            {arrivalTime ? ` • ${arrivalTime}` : ''}
+                          </p>
+                          <span className="rsvp-confirmed-pill">✓ Sealed For Delivery</span>
+                        </div>
+                        <div className="rsvp-card-signoff">
+                          <span className="rsvp-signoff-with">For</span>
+                          <span className="rsvp-signoff-names">Jenifer &amp; Stephen</span>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
-              </div>
 
-              <img className="rsvp-env-pocket" src={envPocket} alt="" width="318" height="232" aria-hidden="true" />
-              <div ref={flapClosedRef} className="rsvp-env-flap-closed-wrap" aria-hidden="true">
-                <img className="rsvp-env-flap-closed" src={envFlapClosed} alt="" width="324" height="195" />
-                <span className="rsvp-seal-monogram rsvp-seal-monogram--flap">J&amp;S</span>
+                <img className="rsvp-env-pocket" src={envPocket} alt="" width="318" height="232" aria-hidden="true" />
+                <div ref={flapClosedRef} className="rsvp-env-flap-closed-wrap" aria-hidden="true">
+                  <img className="rsvp-env-flap-closed" src={envFlapClosed} alt="" width="324" height="195" />
+                  <span className="rsvp-seal-monogram rsvp-seal-monogram--flap">J&amp;S</span>
+                  <span ref={sealGlowRef} className="rsvp-seal-glow" />
+                </div>
               </div>
             </div>
+
+            {viewMode === 'sending' && (
+              <p className="rsvp-sending-caption" role="status" aria-live="polite">
+                Sealing &amp; sending your RSVP…
+              </p>
+            )}
           </div>
         )}
 
@@ -473,27 +711,6 @@ export default function RsvpSection({ isActive = true }) {
               <div className="rsvp-form-actions">
                 <button type="button" className="rsvp-pill-btn rsvp-pill-btn--gold" onClick={() => setViewMode('accepted')}>
                   <span>Edit Details</span>
-                </button>
-                <button type="button" className="rsvp-pill-btn rsvp-pill-btn--cream" onClick={handleResetToInvite}>
-                  <span>Back to Invitation</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {viewMode === 'declined' && (
-          <div className="rsvp-card rsvp-card--accepted" role="status">
-            <img className="rsvp-card-art" src={cardAcceptedBg} alt="" width="331" height="469" aria-hidden="true" />
-            <div className="rsvp-accepted-content rsvp-status-content">
-              <h2 className="rsvp-accepted-title">You Will Be Missed</h2>
-              <span className="rsvp-diamond-sep" aria-hidden="true" />
-              <p className="rsvp-accepted-copy">
-                Thank you for letting us know. We will keep you warmly in our hearts as we celebrate our special day.
-              </p>
-              <div className="rsvp-form-actions">
-                <button type="button" className="rsvp-pill-btn rsvp-pill-btn--gold" onClick={handleAccept}>
-                  <span>Change to Accept</span>
                 </button>
                 <button type="button" className="rsvp-pill-btn rsvp-pill-btn--cream" onClick={handleResetToInvite}>
                   <span>Back to Invitation</span>

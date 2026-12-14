@@ -100,10 +100,56 @@
   margin-top: clamp(0.35rem, 1.5svh, 0.85rem);
 }
 
+.rsvp-flight-rig {
+  position: relative;
+  width: 100%;
+  will-change: transform, opacity;
+}
+
+.rsvp-dove-actor {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  z-index: 8;
+  width: clamp(11.5rem, 27vw, 16rem);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.rsvp-dove-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  translate: -59.7% -77.8%;
+  filter: drop-shadow(0 12px 22px rgba(4, 9, 13, 0.45));
+}
+
+.rsvp-seal-glow {
+  position: absolute;
+  left: 50%;
+  top: 76.2%;
+  width: 4.5rem;
+  height: 4.5rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 188, 0.92) 0%, rgba(235, 190, 96, 0.45) 45%, transparent 72%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.rsvp-sending-caption {
+  margin-top: 0.75rem;
+  color: #ddbf87;
+  font: italic 500 clamp(0.95rem, 1.5vw, 1.12rem)/1.2 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 10px rgba(4, 9, 13, 0.55);
+}
+
 .rsvp-envelope {
   position: relative;
   width: 100%;
   aspect-ratio: 318 / 370;
+  will-change: transform;
 }
 
 .rsvp-env-lining,
@@ -254,7 +300,7 @@
   justify-items: center;
   gap: 0.32rem;
   width: min(100%, 13.5rem);
-  margin-top: 0.15rem;
+  margin-top: 0.45rem;
 }
 
 .rsvp-pill-btn {

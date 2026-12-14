@@ -25,7 +25,8 @@ html, body {
     scroll-snap-type: y mandatory;
   }
 
-  .invitation-app-root > section {
+  .invitation-app-root > section,
+  .invitation-app-root > footer {
     scroll-snap-align: start;
   }
 

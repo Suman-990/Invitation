@@ -3,12 +3,12 @@
 .thankyou-section {
   position: relative;
   width: 100%;
-  min-height: 80vh;
+  min-height: 100svh;
   background: var(--invitation-pattern), radial-gradient(ellipse at 50% 40%, #162f3a 0%, #0d1e26 55%, #081015 90%);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 120px 24px 80px 24px;
+  padding: clamp(56px, 8svh, 96px) 24px clamp(44px, 6svh, 68px) 24px;
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -181,7 +181,7 @@
 
 /* Ornate Gold Footer Border from ending footer gold border.png */
 .thankyou-footer-border-wrapper {
-  margin: 12px auto 34px auto;
+  margin: 8px auto 24px auto;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -189,7 +189,7 @@
 }
 
 .thankyou-gold-footer-border {
-  width: clamp(260px, 46vw, 420px);
+  width: clamp(240px, 42vw, 380px);
   height: auto;
   object-fit: contain;
   pointer-events: none;
@@ -250,7 +250,7 @@
 /* Responsive adjustments */
 @media (max-width: 600px) {
   .thankyou-section {
-    padding: 80px 18px 60px 18px;
+    padding: 64px 18px 48px 18px;
   }
   .thankyou-title {
     font-size: 52px;
