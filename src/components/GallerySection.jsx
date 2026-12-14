@@ -34,49 +34,42 @@ const galleryMoments = [
   {
     id: 'first-trip',
     title: 'First Trip',
-    caption: 'Our very first getaway together, where adventures and memories began.',
     photo: galleryPhoto1,
     photoAlt: 'Couple embracing while overlooking a golden mountain sunset',
   },
   {
     id: 'the-promise',
     title: 'The Promise',
-    caption: 'A simple promise to always be there, through every chapter of life.',
     photo: galleryPhoto2,
     photoAlt: 'Couple holding hands in warm afternoon sunlight',
   },
   {
     id: 'together',
     title: 'Together',
-    caption: 'Sharing everyday moments, finding happiness in the little things.',
     photo: galleryPhoto3,
     photoAlt: 'Couple gazing up together at a starry twilight sky',
   },
   {
     id: 'golden-hour',
     title: 'Golden Hour',
-    caption: 'Laughter echoing down quiet lantern-lit paths as evening softened around us.',
     photo: galleryPhoto4,
     photoAlt: 'Couple walking hand in hand down a lantern-lit cobblestone lane',
   },
   {
     id: 'the-engagement',
     title: 'The Engagement',
-    caption: 'The day we said yes to a forever together.',
     photo: galleryPhoto5,
     photoAlt: 'Diamond engagement ring in a deep burgundy velvet box',
   },
   {
     id: 'under-the-lanterns',
     title: 'Under the Lanterns',
-    caption: 'Dancing beneath warm glowing lights, celebrating love in every step.',
     photo: galleryPhoto6,
     photoAlt: 'Couple dancing closely beneath warm garden lanterns',
   },
   {
     id: 'our-today',
     title: 'Our Today',
-    caption: 'A beautiful journey that continues, hand in hand.',
     photo: galleryPhoto7,
     photoAlt: 'Couple sitting side by side overlooking a pastel sunrise',
   },
@@ -102,12 +95,11 @@ function GalleryPhotoFrame({ photo, alt }) {
   );
 }
 
-function GalleryCaption({ title, caption }) {
+function GalleryCaption({ title }) {
   return (
     <div className="gallery-caption">
       <h3>{title}</h3>
       <img className="gallery-caption-divider" src={dividerDiamond} alt="" width="198" height="23" />
-      <p>{caption}</p>
     </div>
   );
 }
@@ -327,7 +319,7 @@ export default function GallerySection({ isActive }) {
                     {isPhotoTop ? (
                       <GalleryPhotoFrame photo={moment.photo} alt={moment.photoAlt} />
                     ) : (
-                      <GalleryCaption title={moment.title} caption={moment.caption} />
+                      <GalleryCaption title={moment.title} />
                     )}
                   </div>
 
@@ -365,7 +357,7 @@ export default function GallerySection({ isActive }) {
 
                   <div className="gallery-slot gallery-slot--bottom">
                     {isPhotoTop ? (
-                      <GalleryCaption title={moment.title} caption={moment.caption} />
+                      <GalleryCaption title={moment.title} />
                     ) : (
                       <GalleryPhotoFrame photo={moment.photo} alt={moment.photoAlt} />
                     )}

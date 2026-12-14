@@ -18,7 +18,6 @@ const families = [
     alt: 'Illustrated portrait of the bride’s family',
     introduction: 'The family whose love helped shape her journey.',
     memberNames: { father: '', mother: '', siblings: '' },
-    description: 'With gentle encouragement and a home full of warmth, they’ve cheered her on through every new beginning.',
   },
   {
     id: 'groom',
@@ -27,7 +26,6 @@ const families = [
     alt: 'Illustrated portrait of the groom’s family',
     introduction: 'The family that’s stood by him through every season.',
     memberNames: { father: '', mother: '', siblings: '' },
-    description: 'Through shared laughter, steady support, and countless little acts of love, they’ve been by his side at every step.',
   },
 ];
 
@@ -181,7 +179,6 @@ export default function FamiliesSection() {
                     <div className="families-card-text">
                       <span className="families-card-bar" aria-hidden="true" />
                       <h3 id={`family-title-${family.id}`}><RevealedText text={family.title} delay={family.id === 'bride' ? 350 : 500} /></h3>
-                      <p><RevealedText text={family.description} delay={family.id === 'bride' ? 590 : 740} /></p>
                       <span className="families-card-bar families-card-bar--bottom" aria-hidden="true" />
                     </div>
                     <span className="families-card-cta" aria-hidden="true">
