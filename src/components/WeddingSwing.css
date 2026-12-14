@@ -37,7 +37,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .wedding-swing-seat {
-    animation: wedding-swing-sway 4.8s ease-in-out infinite alternate;
+    animation: wedding-swing-sway 2.4s ease-in-out infinite alternate;
   }
 }
 
@@ -59,6 +59,9 @@
 }
 
 .wedding-swing-section .wedding-swing {
+  position: relative;
+  z-index: 1;
   grid-row: 2;
   align-self: end;
+  margin-bottom: clamp(1rem, 2.8svh, 2rem);
 }

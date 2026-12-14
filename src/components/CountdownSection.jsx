@@ -24,6 +24,7 @@ const units = [
 ];
 
 const lightTiles = [-3, -2, -1, 0, 1, 2, 3];
+const flowerBedTiles = [-3, -2, -1, 0, 1, 2, 3];
 
 export default function CountdownSection({ isActive }) {
   const sectionRef = useRef(null);
@@ -162,6 +163,14 @@ export default function CountdownSection({ isActive }) {
         <h2 id="countdown-title">Forever Begins In</h2>
       </div>
       <WeddingSwing />
+      <div className="wedding-flower-bed" aria-hidden="true">
+        {flowerBedTiles.map(offset => (
+          <span
+            key={offset}
+            className={`wedding-flower-bed-tile${Math.abs(offset) % 2 === 1 ? ' wedding-flower-bed-tile--mirrored' : ''}`}
+          />
+        ))}
+      </div>
     </section>
   );
 }
