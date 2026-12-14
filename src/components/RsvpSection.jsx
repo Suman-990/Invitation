@@ -78,9 +78,14 @@ export default function RsvpSection({ isActive = true }) {
   const pocketClipRef = useRef(null);
   const cardSlotRef = useRef(null);
   const headerRef = useRef(null);
+  const returnStageRef = useRef(null);
+  const returnCardRef = useRef(null);
+  const returnDoveRef = useRef(null);
   const hasEnteredRef = useRef(false);
   const timelineRef = useRef(null);
   const sendTimelineRef = useRef(null);
+  const returnTimelineRef = useRef(null);
+  const shouldDeliverReturnRef = useRef(false);
 
   const [envPhase, setEnvPhase] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -88,6 +93,7 @@ export default function RsvpSection({ isActive = true }) {
       : 'closed'
   );
   const [viewMode, setViewMode] = useState('invite'); // 'invite' | 'accepted' | 'sending' | 'submitted'
+  const [deliveredByDove, setDeliveredByDove] = useState(false);
   const viewModeRef = useRef(viewMode);
   viewModeRef.current = viewMode;
   const [guestCount, setGuestCount] = useState('2');
@@ -226,6 +232,7 @@ export default function RsvpSection({ isActive = true }) {
       observer.disconnect();
       timelineRef.current?.kill();
       sendTimelineRef.current?.kill();
+      returnTimelineRef.current?.kill();
     };
   }, [isActive]);
 
@@ -236,6 +243,8 @@ export default function RsvpSection({ isActive = true }) {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) {
+      shouldDeliverReturnRef.current = false;
+      setDeliveredByDove(false);
       setViewMode('submitted');
       return undefined;
     }
@@ -249,12 +258,15 @@ export default function RsvpSection({ isActive = true }) {
     const pocketClip = pocketClipRef.current;
     const cardSlot = cardSlotRef.current;
     if (!flightRig || !envelope || !dove || !flapClosed || !flapOpen || !pocketClip || !cardSlot) {
+      shouldDeliverReturnRef.current = false;
+      setDeliveredByDove(false);
       setViewMode('submitted');
       return undefined;
     }
 
     timelineRef.current?.kill();
     sendTimelineRef.current?.kill();
+    returnTimelineRef.current?.kill();
 
     // Start in the exact opened state (reverse target of playEnvelopeOpening)
     gsap.set(flightRig, { x: 0, y: 0, rotation: 0, opacity: 1 });
@@ -268,6 +280,8 @@ export default function RsvpSection({ isActive = true }) {
 
     const tl = gsap.timeline({
       onComplete: () => {
+        shouldDeliverReturnRef.current = true;
+        setDeliveredByDove(true);
         setViewMode('submitted');
       },
     });
@@ -430,19 +444,120 @@ export default function RsvpSection({ isActive = true }) {
     };
   }, [viewMode]);
 
+  useLayoutEffect(() => {
+    if (viewMode !== 'submitted' || !shouldDeliverReturnRef.current) return undefined;
+    shouldDeliverReturnRef.current = false;
+
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stage = returnStageRef.current;
+    const card = returnCardRef.current;
+    const dove = returnDoveRef.current;
+
+    if (reducedMotion || !stage || !card || !dove) {
+      return undefined;
+    }
+
+    returnTimelineRef.current?.kill();
+
+    // Dove flies back in from the right holding the small Thank You card in the middle
+    gsap.set(stage, { x: '64vw', y: '-12vh', rotation: 5, opacity: 0 });
+    gsap.set(card, { scale: 0.34, rotation: 5, transformOrigin: '50% 50%', pointerEvents: 'none' });
+    gsap.set(dove, { x: 0, y: 0, scale: 1, rotation: -3, autoAlpha: 1 });
+
+    const tl = gsap.timeline();
+    returnTimelineRef.current = tl;
+
+    // 1. Swoop in from the right toward the middle while the card stays small
+    tl.to(
+      stage,
+      {
+        opacity: 1,
+        duration: 0.22,
+        ease: 'power1.out',
+      },
+      0,
+    );
+    tl.to(
+      stage,
+      {
+        x: 0,
+        y: 0,
+        rotation: 0,
+        duration: 1.0,
+        ease: 'power2.out',
+      },
+      0,
+    );
+    tl.to(
+      card,
+      {
+        rotation: 0,
+        duration: 0.62,
+        ease: 'power2.out',
+      },
+      0.38,
+    );
+
+    // 2. Dove releases the small card in the middle and flies completely off to the left
+    tl.to(
+      dove,
+      {
+        x: '-68vw',
+        y: '-22vh',
+        scale: 0.85,
+        rotation: 6,
+        duration: 0.95,
+        ease: 'power2.in',
+      },
+      1.02,
+    );
+    tl.to(
+      dove,
+      {
+        autoAlpha: 0,
+        duration: 0.22,
+        ease: 'power1.in',
+      },
+      1.75,
+    );
+
+    // 3. Only after the dove has cleared the card and exited left, zoom the card up to full size
+    tl.to(
+      card,
+      {
+        scale: 1,
+        duration: 0.68,
+        ease: 'power3.out',
+      },
+      1.95,
+    );
+    tl.set(card, { pointerEvents: 'auto' }, 2.55);
+
+    return () => {
+      tl.kill();
+    };
+  }, [viewMode]);
+
   function handleAccept() {
+    setDeliveredByDove(false);
     setViewMode('accepted');
     setEnvPhase('opened');
   }
 
   function handleSubmitDetails(event) {
     event.preventDefault();
+    setDeliveredByDove(false);
     setEnvPhase('opened');
     setViewMode('sending');
   }
 
   function handleResetToInvite() {
     sendTimelineRef.current?.kill();
+    returnTimelineRef.current?.kill();
+    shouldDeliverReturnRef.current = false;
+    setDeliveredByDove(false);
     hasEnteredRef.current = true;
     setViewMode('invite');
     setEnvPhase('opened');
@@ -677,44 +792,67 @@ export default function RsvpSection({ isActive = true }) {
         )}
 
         {viewMode === 'submitted' && (
-          <div className="rsvp-card rsvp-card--accepted" role="status">
-            <img className="rsvp-card-art" src={cardAcceptedBg} alt="" width="331" height="469" aria-hidden="true" />
-            <div className="rsvp-accepted-content rsvp-status-content">
-              <h2 className="rsvp-accepted-title">Thank You So Much!</h2>
-              <span className="rsvp-diamond-sep" aria-hidden="true" />
-              <p className="rsvp-accepted-copy">
-                Your RSVP details have been noted. We cannot wait to celebrate with you at <strong>Red Barn Ranch</strong>!
-              </p>
-              <span className="rsvp-confirmed-pill">✓ {guestCount || 1} {Number(guestCount) === 1 ? 'Guest' : 'Guests'} Confirmed</span>
+          <div ref={returnStageRef} className="rsvp-submitted-stage">
+            {deliveredByDove && (
+              <div ref={returnDoveRef} className="rsvp-dove-actor rsvp-dove-actor--return" aria-hidden="true">
+                <picture>
+                  <source media="(prefers-reduced-motion: no-preference)" srcSet={doveMotion} />
+                  <img className="rsvp-dove-img rsvp-dove-img--return" src={doveStill} alt="" width="480" height="512" />
+                </picture>
+              </div>
+            )}
 
-              <dl className="rsvp-summary">
-                {foodPreference && (
-                  <div>
-                    <dt>Food Preference</dt>
-                    <dd>{foodPreference}</dd>
-                  </div>
-                )}
-                {arrivalTime && (
-                  <div>
-                    <dt>Arrival</dt>
-                    <dd>{arrivalTime}</dd>
-                  </div>
-                )}
-                {wishes.trim() && (
-                  <div>
-                    <dt>Your Wishes</dt>
-                    <dd>“{wishes.trim()}”</dd>
-                  </div>
-                )}
-              </dl>
+            <div
+              ref={returnCardRef}
+              className="rsvp-card rsvp-card--accepted"
+              data-delivering={deliveredByDove}
+              role="status"
+            >
+              <img className="rsvp-card-art" src={cardAcceptedBg} alt="" width="331" height="469" aria-hidden="true" />
+              <div className="rsvp-accepted-content rsvp-status-content">
+                <h2 className="rsvp-accepted-title">Thank You So Much!</h2>
+                <span className="rsvp-diamond-sep" aria-hidden="true" />
+                <p className="rsvp-accepted-copy">
+                  Your RSVP details have been noted. We cannot wait to celebrate with you at <strong>Red Barn Ranch</strong>!
+                </p>
+                <span className="rsvp-confirmed-pill">✓ {guestCount || 1} {Number(guestCount) === 1 ? 'Guest' : 'Guests'} Confirmed</span>
 
-              <div className="rsvp-form-actions">
-                <button type="button" className="rsvp-pill-btn rsvp-pill-btn--gold" onClick={() => setViewMode('accepted')}>
-                  <span>Edit Details</span>
-                </button>
-                <button type="button" className="rsvp-pill-btn rsvp-pill-btn--cream" onClick={handleResetToInvite}>
-                  <span>Back to Invitation</span>
-                </button>
+                <dl className="rsvp-summary">
+                  {foodPreference && (
+                    <div>
+                      <dt>Food Preference</dt>
+                      <dd>{foodPreference}</dd>
+                    </div>
+                  )}
+                  {arrivalTime && (
+                    <div>
+                      <dt>Arrival</dt>
+                      <dd>{arrivalTime}</dd>
+                    </div>
+                  )}
+                  {wishes.trim() && (
+                    <div>
+                      <dt>Your Wishes</dt>
+                      <dd>“{wishes.trim()}”</dd>
+                    </div>
+                  )}
+                </dl>
+
+                <div className="rsvp-form-actions">
+                  <button
+                    type="button"
+                    className="rsvp-pill-btn rsvp-pill-btn--gold"
+                    onClick={() => {
+                      setDeliveredByDove(false);
+                      setViewMode('accepted');
+                    }}
+                  >
+                    <span>Edit Details</span>
+                  </button>
+                  <button type="button" className="rsvp-pill-btn rsvp-pill-btn--cream" onClick={handleResetToInvite}>
+                    <span>Back to Invitation</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>

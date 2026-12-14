@@ -1,7 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import brideFamily from '../assets/families/Minimal Family portrait; gift idea Custom family portrait; illustrated portrait ORDER NOW.jpeg';
 import groomFamily from '../assets/families/_ (2).jpeg';
 import crest from '../assets/families/crest.webp';
+import familySeparator from '../assets/families/family-separator.webp';
 import detailFrame from '../assets/families/detail-frame.webp';
 import fatherIcon from '../assets/families/detail-father.webp';
 import motherIcon from '../assets/families/detail-mother.webp';
@@ -169,26 +170,44 @@ export default function FamiliesSection() {
           </header>
 
           <div className="families-list">
-            {families.map((family) => (
-              <article className={`families-card families-card--${family.id}`} key={family.id}>
-                <div className="families-portrait">
-                  <img src={family.photo} alt={family.alt} loading="lazy" width="736" height="736" />
-                  <span className="families-frame-blooms" aria-hidden="true" />
-                </div>
-                <div className="families-card-copy">
-                  <div className="families-card-text">
-                    <h3 id={`family-title-${family.id}`}><RevealedText text={family.title} delay={family.id === 'bride' ? 350 : 500} /></h3>
-                    <p><RevealedText text={family.description} delay={family.id === 'bride' ? 590 : 740} /></p>
+            {families.map((family, index) => (
+              <Fragment key={family.id}>
+                <article className={`families-card families-card--${family.id}`}>
+                  <div className="families-portrait">
+                    <img src={family.photo} alt={family.alt} loading="lazy" width="736" height="736" />
+                    <span className="families-frame-blooms" aria-hidden="true" />
                   </div>
-                </div>
-                <button
-                  id={`open-${family.id}-family`}
-                  type="button"
-                  className="families-open"
-                  aria-labelledby={`family-title-${family.id}`}
-                  onClick={(event) => openFamily(family, event)}
-                />
-              </article>
+                  <div className="families-card-copy">
+                    <div className="families-card-text">
+                      <span className="families-card-bar" aria-hidden="true" />
+                      <h3 id={`family-title-${family.id}`}><RevealedText text={family.title} delay={family.id === 'bride' ? 350 : 500} /></h3>
+                      <p><RevealedText text={family.description} delay={family.id === 'bride' ? 590 : 740} /></p>
+                      <span className="families-card-bar families-card-bar--bottom" aria-hidden="true" />
+                    </div>
+                    <span className="families-card-cta" aria-hidden="true">
+                      <span className="families-card-cta-label">Tap to view</span>
+                      <span className="families-card-cta-arrow">→</span>
+                    </span>
+                  </div>
+                  <button
+                    id={`open-${family.id}-family`}
+                    type="button"
+                    className="families-open"
+                    aria-labelledby={`family-title-${family.id}`}
+                    onClick={(event) => openFamily(family, event)}
+                  />
+                </article>
+                {index === 0 && (
+                  <img
+                    className="families-separator"
+                    src={familySeparator}
+                    alt=""
+                    width="602"
+                    height="81"
+                    aria-hidden="true"
+                  />
+                )}
+              </Fragment>
             ))}
           </div>
 

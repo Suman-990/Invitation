@@ -124,6 +124,28 @@
   filter: drop-shadow(0 12px 22px rgba(4, 9, 13, 0.45));
 }
 
+.rsvp-submitted-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(94vw, 66svh, 31.5rem);
+  will-change: transform, opacity;
+}
+
+.rsvp-dove-actor--return {
+  left: 50%;
+  /* Top crest of the 0.34-scaled card centered at 50% (50% - 0.34*50% = 33%) */
+  top: 33.5%;
+  z-index: 8;
+  width: clamp(9.5rem, 22vw, 13.5rem);
+}
+
+.rsvp-dove-img--return {
+  translate: none;
+  transform-origin: 0 0;
+  transform: scaleX(-1) translate(-59.7%, -77.8%);
+}
+
 .rsvp-seal-glow {
   position: absolute;
   left: 50%;
@@ -376,6 +398,11 @@
   width: min(94vw, 66svh, 31.5rem);
   aspect-ratio: 331 / 469;
   animation: rsvp-card-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rsvp-card--accepted[data-delivering='true'] {
+  animation: none;
+  will-change: transform;
 }
 
 @keyframes rsvp-card-enter {

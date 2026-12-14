@@ -107,9 +107,22 @@
 
 .families-list {
   display: grid;
-  gap: clamp(0.35rem, 1.7svh, 1rem);
+  gap: clamp(0.45rem, 1.5svh, 0.9rem);
   width: min(100%, 44rem, 115svh);
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+}
+
+.families-separator {
+  display: block;
+  justify-self: center;
+  width: min(62%, 23rem);
+  height: auto;
+  opacity: 0.92;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 8px rgba(4, 10, 14, 0.5));
 }
 
 .families-card {
@@ -175,13 +188,17 @@
   position: relative;
   display: grid;
   container-type: size;
-  grid-template-rows: 46% minmax(0, 37%) 17%;
+  grid-template-rows: 26% minmax(0, 62%) 12%;
   align-items: center;
   min-height: 0;
   padding-inline: 9%;
   background: var(--family-panel) center / 100% 100% no-repeat;
   width: 100%;
   height: min(100%, 15rem);
+}
+
+.families-card--groom .families-card-copy {
+  grid-template-rows: 30% minmax(0, 58%) 12%;
 }
 
 .families-card-copy::before,
@@ -213,18 +230,90 @@
   grid-row: 2;
   display: grid;
   justify-items: center;
-  gap: min(2cqh, 0.35rem);
+  align-content: center;
+  gap: min(2.4cqh, 0.34rem);
+  width: 100%;
+}
+
+.families-card-bar {
+  position: relative;
+  display: block;
+  width: min(74%, 15rem);
+  height: 1px;
+  margin-bottom: min(1.4cqh, 0.16rem);
+  background: linear-gradient(to right, transparent, rgba(221, 191, 135, 0.72) 38%, rgba(221, 191, 135, 0.72) 62%, transparent);
+}
+
+.families-card-bar::after {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(2.4cqw, 4.2cqh, 0.44rem);
+  height: min(2.4cqw, 4.2cqh, 0.44rem);
+  background: var(--families-gold);
+  translate: -50% -50%;
+  rotate: 45deg;
+  content: '';
+}
+
+.families-card-bar--bottom {
+  width: min(62%, 12.5rem);
+  margin-top: min(1.6cqh, 0.2rem);
+  margin-bottom: 0;
 }
 
 .families-card h3 {
-  font-size: min(9.4cqw, 13.5cqh, 2.55rem);
-  line-height: 1;
+  font-size: min(8.6cqw, 12.2cqh, 2.35rem);
+  line-height: 1.02;
 }
 
 .families-card p {
   max-width: 38ch;
-  font-size: min(5.7cqw, 6.6cqh, 1.2rem);
+  font-size: min(5.2cqw, 6.2cqh, 1.12rem);
   line-height: 1.2;
+}
+
+/* Interactive Click / Tap Hint Pill */
+.families-card-cta {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  transform: translate(-50%, 50%);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.72rem;
+  border: 1px solid rgba(221, 191, 135, 0.72);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(20, 38, 46, 0.96), rgba(11, 22, 29, 0.98));
+  box-shadow:
+    0 4px 12px rgba(4, 10, 14, 0.55),
+    0 0 10px rgba(221, 191, 135, 0.16);
+  color: #f3dfb8;
+  font: 500 clamp(0.56rem, 1.4vw, 0.66rem)/1 'Montserrat', sans-serif;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease, color 180ms ease;
+}
+
+.families-card-cta-arrow {
+  display: inline-block;
+  color: var(--families-gold);
+  transition: transform 180ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .families-card-cta-arrow {
+    animation: families-cta-nudge 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes families-cta-nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
 }
 
 .families-crest {
@@ -236,6 +325,10 @@
   .families-list {
     width: min(100%, 65rem);
     grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+  }
+
+  .families-separator {
+    display: none;
   }
 
   .families-portrait {
@@ -266,6 +359,152 @@
 @media (hover: hover) {
   .families-card:hover .families-card-copy {
     filter: brightness(1.07);
+  }
+
+  .families-card:hover .families-card-cta {
+    border-color: #f5d89a;
+    color: #fff6e0;
+    box-shadow:
+      0 6px 16px rgba(4, 10, 14, 0.65),
+      0 0 14px rgba(221, 191, 135, 0.34);
+    transform: translate(-50%, 18%);
+  }
+
+  .families-card:hover .families-card-cta-arrow {
+    transform: translateX(4px);
+    animation: none;
+  }
+}
+
+/* Mobile Portrait Responsive Layout: Image on Top, Family Card on Bottom within 100svh */
+@media (max-width: 44rem) {
+  .families-section {
+    height: 100svh;
+    min-height: 100svh;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-content: stretch;
+    gap: clamp(0.25rem, 0.8svh, 0.55rem);
+    padding: clamp(0.65rem, 1.8svh, 1.25rem) 0.75rem clamp(0.65rem, 1.8svh, 1.25rem);
+  }
+
+  .families-heading {
+    padding-inline: clamp(2.1rem, 11vw, 3.2rem);
+  }
+
+  .families-heading h2 {
+    font-size: clamp(1.35rem, min(6.6vw, 3.9svh), 2.15rem);
+    line-height: 0.96;
+  }
+
+  .families-heading p {
+    margin-top: 0.15rem;
+    font-size: clamp(0.75rem, min(3.2vw, 1.9svh), 0.96rem);
+  }
+
+  .families-list {
+    width: min(100%, 24rem);
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: clamp(0.18rem, 0.65svh, 0.45rem);
+  }
+
+  .families-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    justify-items: center;
+    align-content: center;
+    height: 100%;
+    min-height: 0;
+    gap: clamp(0.25rem, 0.85svh, 0.5rem);
+  }
+
+  .families-portrait {
+    justify-self: center;
+    width: min(44vw, 17.5svh, 10.5rem);
+  }
+
+  .families-card-copy {
+    --family-medallion-size: clamp(1.35rem, 3.8svh, 2rem);
+    width: min(92vw, 41svh, 21rem);
+    height: clamp(9rem, 20svh, 11.75rem);
+    grid-template-rows: 27% minmax(0, 61%) 12%;
+    padding-inline: 8%;
+  }
+
+  .families-card--bride .families-card-copy {
+    --family-medallion-top: 16%;
+  }
+
+  .families-card--groom .families-card-copy {
+    --family-medallion-top: 21%;
+    grid-template-rows: 31% minmax(0, 57%) 12%;
+  }
+
+  .families-card-text {
+    padding-top: 0.15rem;
+    gap: min(1.6cqh, 0.18rem);
+  }
+
+  .families-card-bar {
+    margin-bottom: min(2.2cqh, 0.24rem);
+  }
+
+  .families-card-bar::after {
+    width: 0.34rem;
+    height: 0.34rem;
+  }
+
+  .families-card-bar--bottom {
+    margin-top: min(1.4cqh, 0.16rem);
+    margin-bottom: 0;
+  }
+
+  .families-card h3 {
+    font-size: min(7.2cqw, 12.6cqh, 1.48rem);
+  }
+
+  .families-card p {
+    max-width: 36ch;
+    font-size: min(4.5cqw, 8.2cqh, 0.84rem);
+    line-height: 1.18;
+  }
+
+  .families-card-cta {
+    bottom: 5%;
+    transform: translate(-50%, 50%);
+    padding: 0.18rem 0.62rem;
+    font-size: clamp(0.46rem, 1.1svh, 0.56rem);
+  }
+
+  .families-separator {
+    width: min(64%, 15rem);
+    height: clamp(0.9rem, 2.3svh, 1.45rem);
+    object-fit: contain;
+    margin-block: 0;
+  }
+
+  .families-crest {
+    height: clamp(1rem, 2.8svh, 1.75rem);
+  }
+
+  .families-detail {
+    height: 100%;
+    min-height: 0;
+    gap: clamp(0.3rem, 1svh, 0.65rem);
+  }
+
+  .families-detail-stage {
+    container-type: normal;
+    width: min(82vw, 42svh, 21rem);
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 235 / 142;
+    margin-top: 0.25rem;
+  }
+
+  .families-detail-portrait {
+    width: 100%;
   }
 }
 
