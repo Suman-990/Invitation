@@ -12,6 +12,7 @@ import cornerLeft from '../assets/rsvp/rsvp-corner-left.webp';
 import cornerRight from '../assets/rsvp/rsvp-corner-right.webp';
 import doveMotion from '../assets/blessings/dove-motion.webp';
 import doveStill from '../assets/blessings/dove-still.webp';
+import RsvpAcceptCelebration from './RsvpAcceptCelebration';
 import './RsvpSection.css';
 
 function GuestsIcon() {
@@ -83,16 +84,19 @@ export default function RsvpSection({ isActive = true }) {
   const returnDoveRef = useRef(null);
   const hasEnteredRef = useRef(false);
   const timelineRef = useRef(null);
+  const acceptTimelineRef = useRef(null);
+  const formOpenTimelineRef = useRef(null);
   const sendTimelineRef = useRef(null);
   const returnTimelineRef = useRef(null);
   const shouldDeliverReturnRef = useRef(false);
+  const shouldOpenFormFromEnvelopeRef = useRef(false);
 
   const [envPhase, setEnvPhase] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ? 'opened'
       : 'closed'
   );
-  const [viewMode, setViewMode] = useState('invite'); // 'invite' | 'accepted' | 'sending' | 'submitted'
+  const [viewMode, setViewMode] = useState('invite'); // 'invite' | 'accepting' | 'celebrating' | 'accepted' | 'sending' | 'submitted'
   const [deliveredByDove, setDeliveredByDove] = useState(false);
   const viewModeRef = useRef(viewMode);
   viewModeRef.current = viewMode;
@@ -231,10 +235,196 @@ export default function RsvpSection({ isActive = true }) {
     return () => {
       observer.disconnect();
       timelineRef.current?.kill();
+      acceptTimelineRef.current?.kill();
+      formOpenTimelineRef.current?.kill();
       sendTimelineRef.current?.kill();
       returnTimelineRef.current?.kill();
     };
   }, [isActive]);
+
+  // Step A after Accept: tuck invitation card back into envelope, close flap, and fade out top header text
+  useLayoutEffect(() => {
+    if (viewMode !== 'accepting') return undefined;
+
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const flapClosed = flapClosedRef.current;
+    const flapOpen = flapOpenRef.current;
+    const pocketClip = pocketClipRef.current;
+    const cardSlot = cardSlotRef.current;
+    const header = headerRef.current;
+    const sealGlow = sealGlowRef.current;
+
+    if (reducedMotion || !flapClosed || !flapOpen || !pocketClip || !cardSlot) {
+      shouldOpenFormFromEnvelopeRef.current = false;
+      setEnvPhase('opened');
+      setViewMode('accepted');
+      return undefined;
+    }
+
+    timelineRef.current?.kill();
+    acceptTimelineRef.current?.kill();
+    formOpenTimelineRef.current?.kill();
+
+    gsap.set(flapClosed, { transformPerspective: 1100, rotateX: 90, opacity: 0, transformOrigin: 'center top' });
+    gsap.set(flapOpen, { transformPerspective: 1100, rotateX: 0, opacity: 1, transformOrigin: 'center bottom' });
+    gsap.set(pocketClip, { zIndex: 5, overflow: 'visible', pointerEvents: 'none' });
+    gsap.set(cardSlot, { yPercent: 0, scale: 1, opacity: 1 });
+    if (sealGlow) gsap.set(sealGlow, { opacity: 0, scale: 0.7 });
+    if (header) gsap.set(header, { opacity: 1, y: 0 });
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        setEnvPhase('closed');
+        setViewMode('celebrating');
+      },
+    });
+    acceptTimelineRef.current = tl;
+
+    // 1. Lift the invitation card back to the pocket mouth
+    tl.to(cardSlot, {
+      yPercent: -72,
+      scale: 0.86,
+      duration: 0.46,
+      ease: 'power2.inOut',
+    }, 0.02);
+
+    // 2. Tuck card behind the front pocket and slide down inside
+    tl.set(pocketClip, { zIndex: 2, overflow: 'hidden' }, 0.48);
+    tl.to(cardSlot, {
+      yPercent: 36,
+      scale: 0.7,
+      duration: 0.48,
+      ease: 'power2.in',
+    }, 0.48);
+    tl.to(cardSlot, {
+      opacity: 0,
+      duration: 0.2,
+      ease: 'power1.in',
+    }, 0.76);
+
+    // 3. Fold the envelope flap closed and softly shimmer the wax seal
+    tl.to(flapOpen, {
+      rotateX: -90,
+      duration: 0.28,
+      ease: 'power2.in',
+    }, 0.84);
+    tl.set(flapOpen, { opacity: 0 }, 1.12);
+    tl.set(flapClosed, { opacity: 1 }, 1.1);
+    tl.to(flapClosed, {
+      rotateX: 0,
+      duration: 0.3,
+      ease: 'power2.out',
+    }, 1.1);
+
+    // 4. Fade away the text above the envelope so it clears right as the flap closes
+    if (header) {
+      tl.to(header, {
+        opacity: 0,
+        y: -14,
+        duration: 0.52,
+        ease: 'power2.inOut',
+      }, 0.74);
+    }
+
+    if (sealGlow) {
+      tl.to(sealGlow, {
+        opacity: 0.85,
+        scale: 1.3,
+        duration: 0.14,
+        ease: 'power2.out',
+      }, 1.2);
+      tl.to(sealGlow, {
+        opacity: 0,
+        scale: 1.6,
+        duration: 0.14,
+        ease: 'power2.out',
+      }, 1.32);
+    }
+
+    return () => {
+      tl.kill();
+    };
+  }, [viewMode]);
+
+  // Step C after Celebration: reopen the closed envelope and emerge the RSVP form card the same way
+  useLayoutEffect(() => {
+    if (viewMode !== 'accepted') return undefined;
+
+    const flapClosed = flapClosedRef.current;
+    const flapOpen = flapOpenRef.current;
+    const pocketClip = pocketClipRef.current;
+    const cardSlot = cardSlotRef.current;
+    if (!flapClosed || !flapOpen || !pocketClip || !cardSlot) return undefined;
+
+    const shouldAnimateFromEnvelope = shouldOpenFormFromEnvelopeRef.current;
+    shouldOpenFormFromEnvelopeRef.current = false;
+
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    formOpenTimelineRef.current?.kill();
+
+    if (!shouldAnimateFromEnvelope || reducedMotion) {
+      setEnvPhase('opened');
+      gsap.set(flapClosed, { transformPerspective: 1100, rotateX: 90, opacity: 0 });
+      gsap.set(flapOpen, { transformPerspective: 1100, rotateX: 0, opacity: 1 });
+      gsap.set(pocketClip, { zIndex: 5, overflow: 'visible', pointerEvents: 'auto' });
+      gsap.set(cardSlot, { yPercent: 0, scale: 1, opacity: 1 });
+      return undefined;
+    }
+
+    setEnvPhase('opening');
+    gsap.set(flapClosed, { transformPerspective: 1100, rotateX: 0, opacity: 1, transformOrigin: 'center top' });
+    gsap.set(flapOpen, { transformPerspective: 1100, rotateX: -90, opacity: 0, transformOrigin: 'center bottom' });
+    gsap.set(pocketClip, { zIndex: 2, overflow: 'hidden', pointerEvents: 'none' });
+    gsap.set(cardSlot, { yPercent: 28, scale: 0.45, opacity: 0 });
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        setEnvPhase('opened');
+      },
+    });
+    formOpenTimelineRef.current = tl;
+
+    // 1. Open the sealed envelope flap
+    tl.to(flapClosed, {
+      rotateX: 90,
+      duration: 0.36,
+      ease: 'power2.in',
+    }, 0.08);
+    tl.set(flapClosed, { opacity: 0 }, 0.44);
+    tl.set(flapOpen, { opacity: 1 }, 0.42);
+    tl.to(flapOpen, {
+      rotateX: 0,
+      duration: 0.38,
+      ease: 'power2.out',
+    }, 0.42);
+
+    // 2. Reveal the RSVP form card inside the pocket and slide it UP out of the pocket
+    tl.set(cardSlot, { opacity: 1 }, 0.44);
+    tl.to(cardSlot, {
+      yPercent: -52,
+      scale: 0.68,
+      duration: 0.68,
+      ease: 'power2.out',
+    }, 0.72);
+
+    // 3. Elevate above the front pocket and settle at full readable scale
+    tl.set(pocketClip, { zIndex: 5, overflow: 'visible', pointerEvents: 'auto' }, 1.4);
+    tl.to(cardSlot, {
+      yPercent: 0,
+      scale: 1,
+      duration: 0.62,
+      ease: 'power3.out',
+    }, 1.4);
+
+    return () => {
+      tl.kill();
+    };
+  }, [viewMode]);
 
   useLayoutEffect(() => {
     if (viewMode !== 'sending') return undefined;
@@ -541,22 +731,40 @@ export default function RsvpSection({ isActive = true }) {
   }, [viewMode]);
 
   function handleAccept() {
+    if (viewModeRef.current !== 'invite') return;
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setDeliveredByDove(false);
-    setViewMode('accepted');
-    setEnvPhase('opened');
+    shouldOpenFormFromEnvelopeRef.current = false;
+    if (reducedMotion) {
+      setEnvPhase('opened');
+      setViewMode('accepted');
+      return;
+    }
+    setViewMode('accepting');
+  }
+
+  function handleCelebrationComplete() {
+    shouldOpenFormFromEnvelopeRef.current = true;
+    setViewMode((current) => (current === 'celebrating' ? 'accepted' : current));
   }
 
   function handleSubmitDetails(event) {
     event.preventDefault();
+    shouldOpenFormFromEnvelopeRef.current = false;
     setDeliveredByDove(false);
     setEnvPhase('opened');
     setViewMode('sending');
   }
 
   function handleResetToInvite() {
+    acceptTimelineRef.current?.kill();
+    formOpenTimelineRef.current?.kill();
     sendTimelineRef.current?.kill();
     returnTimelineRef.current?.kill();
     shouldDeliverReturnRef.current = false;
+    shouldOpenFormFromEnvelopeRef.current = false;
     setDeliveredByDove(false);
     hasEnteredRef.current = true;
     setViewMode('invite');
@@ -586,6 +794,10 @@ export default function RsvpSection({ isActive = true }) {
     });
   }
 
+  const showEnvelopeStage = viewMode !== 'submitted';
+  const keepHeaderPlaceholder = showEnvelopeStage;
+  const isHeaderHidden = viewMode === 'celebrating' || viewMode === 'accepted' || viewMode === 'sending';
+
   return (
     <section
       ref={sectionRef}
@@ -601,8 +813,12 @@ export default function RsvpSection({ isActive = true }) {
       <img className="rsvp-corner rsvp-corner--br" src={cornerRight} alt="" aria-hidden="true" />
 
       <div className="rsvp-container">
-        {viewMode === 'invite' && (
-          <header className="rsvp-header" ref={headerRef}>
+        {keepHeaderPlaceholder && (
+          <header
+            className={`rsvp-header${isHeaderHidden ? ' rsvp-header--hidden' : ''}`}
+            ref={headerRef}
+            aria-hidden={isHeaderHidden || undefined}
+          >
             <img className="rsvp-header-ornament" src={dividerTop} alt="" width="302" height="46" aria-hidden="true" />
             <p className="rsvp-eyebrow">Kindly Respond</p>
             <h2 className="rsvp-title" id="rsvp-title">RSVP</h2>
@@ -613,7 +829,13 @@ export default function RsvpSection({ isActive = true }) {
           </header>
         )}
 
-        {(viewMode === 'invite' || viewMode === 'sending') && (
+        {viewMode === 'celebrating' && (
+          <div className="rsvp-celebration-overlay">
+            <RsvpAcceptCelebration onComplete={handleCelebrationComplete} />
+          </div>
+        )}
+
+        {showEnvelopeStage && (
           <div className="rsvp-envelope-stage">
             <div ref={flightRigRef} className="rsvp-flight-rig">
               {viewMode === 'sending' && (
@@ -630,9 +852,10 @@ export default function RsvpSection({ isActive = true }) {
                 <img ref={flapOpenRef} className="rsvp-env-flap-open" src={envFlapOpen} alt="" width="318" height="140" aria-hidden="true" />
 
                 <div ref={pocketClipRef} className="rsvp-pocket-clip">
-                  <div ref={cardSlotRef} className="rsvp-card-slot">
-                    {viewMode === 'invite' ? (
-                      <div className="rsvp-card rsvp-card--invite">
+                  <div className={`rsvp-card-center${viewMode === 'accepted' ? ' rsvp-card-center--accepted' : ''}`}>
+                    <div ref={cardSlotRef} className="rsvp-card-slot">
+                    {(viewMode === 'invite' || viewMode === 'accepting' || viewMode === 'celebrating') && (
+                      <div className="rsvp-card rsvp-card--invite" aria-hidden={viewMode !== 'invite' || undefined}>
                         <img className="rsvp-card-art" src={cardInviteBg} alt="" width="326" height="427" aria-hidden="true" />
 
                         <div className="rsvp-card-content">
@@ -643,7 +866,12 @@ export default function RsvpSection({ isActive = true }) {
                           </p>
 
                           <div className="rsvp-card-actions">
-                            <button type="button" className="rsvp-pill-btn rsvp-pill-btn--gold" onClick={handleAccept}>
+                            <button
+                              type="button"
+                              className="rsvp-pill-btn rsvp-pill-btn--gold"
+                              onClick={handleAccept}
+                              disabled={viewMode !== 'invite'}
+                            >
                               <HeartIcon />
                               <span>Joyfully Accept</span>
                             </button>
@@ -655,7 +883,113 @@ export default function RsvpSection({ isActive = true }) {
                           <span className="rsvp-signoff-names">Jenifer &amp; Stephen</span>
                         </div>
                       </div>
-                    ) : (
+                    )}
+
+                    {viewMode === 'accepted' && (
+                      <div className="rsvp-card rsvp-card--accepted" role="region" aria-labelledby="rsvp-accepted-title">
+                        <img className="rsvp-card-art" src={cardAcceptedBg} alt="" width="331" height="469" aria-hidden="true" />
+                        <div className="rsvp-accepted-content">
+                          <h2 className="rsvp-accepted-title" id="rsvp-accepted-title">Your Presence Is Our Gift</h2>
+                          <span className="rsvp-diamond-sep" aria-hidden="true" />
+                          <p className="rsvp-accepted-copy">
+                            Dear <strong>Family &amp; Friends</strong>, thank you for accepting our invitation. We look forward to celebrating this joyful occasion with you!
+                          </p>
+                          <span className="rsvp-confirmed-pill">✓ Confirmed Guest</span>
+
+                          <div className="rsvp-form-divider">
+                            <span aria-hidden="true" />
+                            <span id="rsvp-form-heading">A Few Details For The Hosts</span>
+                            <span aria-hidden="true" />
+                          </div>
+
+                          <form className="rsvp-form" onSubmit={handleSubmitDetails}>
+                            <div
+                              className="rsvp-form-fields"
+                              role="group"
+                              aria-labelledby="rsvp-form-heading"
+                              tabIndex={0}
+                            >
+                              <label className="rsvp-field">
+                                <span className="rsvp-field-icon-wrap"><GuestsIcon /></span>
+                                <span className="rsvp-field-main">
+                                  <span className="rsvp-field-label">How many guests are you coming with?</span>
+                                  <input
+                                    className="rsvp-input"
+                                    type="number"
+                                    min="1"
+                                    max="12"
+                                    value={guestCount}
+                                    onChange={e => setGuestCount(e.target.value)}
+                                    required
+                                  />
+                                </span>
+                              </label>
+
+                              <label className="rsvp-field">
+                                <span className="rsvp-field-icon-wrap"><FoodIcon /></span>
+                                <span className="rsvp-field-main">
+                                  <span className="rsvp-field-label">Food preference</span>
+                                  <select
+                                    className="rsvp-select"
+                                    value={foodPreference}
+                                    onChange={e => setFoodPreference(e.target.value)}
+                                  >
+                                    <option value="">Select an option</option>
+                                    <option value="Vegetarian">Vegetarian</option>
+                                    <option value="Non-Vegetarian">Non-Vegetarian</option>
+                                    <option value="Vegan">Vegan</option>
+                                    <option value="Gluten-Free">Gluten-Free</option>
+                                  </select>
+                                </span>
+                              </label>
+
+                              <label className="rsvp-field">
+                                <span className="rsvp-field-icon-wrap"><ArrivalIcon /></span>
+                                <span className="rsvp-field-main">
+                                  <span className="rsvp-field-label">When will you arrive?</span>
+                                  <select
+                                    className="rsvp-select"
+                                    value={arrivalTime}
+                                    onChange={e => setArrivalTime(e.target.value)}
+                                  >
+                                    <option value="">Select an option</option>
+                                    <option value="July 23 Evening">Monday, 23 July (Evening)</option>
+                                    <option value="July 24 Morning">Tuesday, 24 July (Morning)</option>
+                                    <option value="July 24 Afternoon">Tuesday, 24 July (Afternoon — Before Ceremony)</option>
+                                  </select>
+                                </span>
+                              </label>
+
+                              <label className="rsvp-field rsvp-field--textarea">
+                                <span className="rsvp-field-icon-wrap"><MessageIcon /></span>
+                                <span className="rsvp-field-main">
+                                  <span className="rsvp-field-label">A message for the couple</span>
+                                  <textarea
+                                    className="rsvp-textarea"
+                                    rows="3"
+                                    placeholder="Your wishes..."
+                                    value={wishes}
+                                    onChange={e => setWishes(e.target.value)}
+                                  />
+                                </span>
+                              </label>
+                            </div>
+
+                            <div className="rsvp-form-actions">
+                              <button type="submit" className="rsvp-pill-btn rsvp-pill-btn--gold">
+                                <SendIcon />
+                                <span>Submit RSVP Details</span>
+                              </button>
+                              <button type="button" className="rsvp-pill-btn rsvp-pill-btn--cream" onClick={handleResetToInvite}>
+                                <span>Cancel</span>
+                              </button>
+                            </div>
+                          </form>
+                        </div>
+                      </div>
+                    )}
+
+                    {viewMode === 'sending' && (
                       <div className="rsvp-card rsvp-card--invite rsvp-card--sending-letter" aria-hidden="true">
                         <img className="rsvp-card-art" src={cardInviteBg} alt="" width="326" height="427" />
                         <div className="rsvp-card-content">
@@ -674,6 +1008,7 @@ export default function RsvpSection({ isActive = true }) {
                         </div>
                       </div>
                     )}
+                    </div>
                   </div>
                 </div>
 
@@ -684,109 +1019,6 @@ export default function RsvpSection({ isActive = true }) {
                   <span ref={sealGlowRef} className="rsvp-seal-glow" />
                 </div>
               </div>
-            </div>
-
-            {viewMode === 'sending' && (
-              <p className="rsvp-sending-caption" role="status" aria-live="polite">
-                Sealing &amp; sending your RSVP…
-              </p>
-            )}
-          </div>
-        )}
-
-        {viewMode === 'accepted' && (
-          <div className="rsvp-card rsvp-card--accepted" role="region" aria-labelledby="rsvp-accepted-title">
-            <img className="rsvp-card-art" src={cardAcceptedBg} alt="" width="331" height="469" aria-hidden="true" />
-            <div className="rsvp-accepted-content">
-              <h2 className="rsvp-accepted-title" id="rsvp-accepted-title">Your Presence Is Our Gift</h2>
-              <span className="rsvp-diamond-sep" aria-hidden="true" />
-              <p className="rsvp-accepted-copy">
-                Dear <strong>Family &amp; Friends</strong>, thank you for accepting our invitation. We look forward to celebrating this joyful occasion with you!
-              </p>
-              <span className="rsvp-confirmed-pill">✓ Confirmed Guest</span>
-
-              <div className="rsvp-form-divider">
-                <span aria-hidden="true" />
-                <span>A Few Details For The Hosts</span>
-                <span aria-hidden="true" />
-              </div>
-
-              <form className="rsvp-form" onSubmit={handleSubmitDetails}>
-                <label className="rsvp-field">
-                  <span className="rsvp-field-icon-wrap"><GuestsIcon /></span>
-                  <span className="rsvp-field-main">
-                    <span className="rsvp-field-label">How many guests are you coming with?</span>
-                    <input
-                      className="rsvp-input"
-                      type="number"
-                      min="1"
-                      max="12"
-                      value={guestCount}
-                      onChange={e => setGuestCount(e.target.value)}
-                      required
-                    />
-                  </span>
-                </label>
-
-                <label className="rsvp-field">
-                  <span className="rsvp-field-icon-wrap"><FoodIcon /></span>
-                  <span className="rsvp-field-main">
-                    <span className="rsvp-field-label">Food preference</span>
-                    <select
-                      className="rsvp-select"
-                      value={foodPreference}
-                      onChange={e => setFoodPreference(e.target.value)}
-                    >
-                      <option value="">Select an option</option>
-                      <option value="Vegetarian">Vegetarian</option>
-                      <option value="Non-Vegetarian">Non-Vegetarian</option>
-                      <option value="Vegan">Vegan</option>
-                      <option value="Gluten-Free">Gluten-Free</option>
-                    </select>
-                  </span>
-                </label>
-
-                <label className="rsvp-field">
-                  <span className="rsvp-field-icon-wrap"><ArrivalIcon /></span>
-                  <span className="rsvp-field-main">
-                    <span className="rsvp-field-label">When will you arrive?</span>
-                    <select
-                      className="rsvp-select"
-                      value={arrivalTime}
-                      onChange={e => setArrivalTime(e.target.value)}
-                    >
-                      <option value="">Select an option</option>
-                      <option value="July 23 Evening">Monday, 23 July (Evening)</option>
-                      <option value="July 24 Morning">Tuesday, 24 July (Morning)</option>
-                      <option value="July 24 Afternoon">Tuesday, 24 July (Afternoon — Before Ceremony)</option>
-                    </select>
-                  </span>
-                </label>
-
-                <label className="rsvp-field rsvp-field--textarea">
-                  <span className="rsvp-field-icon-wrap"><MessageIcon /></span>
-                  <span className="rsvp-field-main">
-                    <span className="rsvp-field-label">A message for the couple</span>
-                    <textarea
-                      className="rsvp-textarea"
-                      rows="3"
-                      placeholder="Your wishes..."
-                      value={wishes}
-                      onChange={e => setWishes(e.target.value)}
-                    />
-                  </span>
-                </label>
-
-                <div className="rsvp-form-actions">
-                  <button type="submit" className="rsvp-pill-btn rsvp-pill-btn--gold">
-                    <SendIcon />
-                    <span>Submit RSVP Details</span>
-                  </button>
-                  <button type="button" className="rsvp-pill-btn rsvp-pill-btn--cream" onClick={handleResetToInvite}>
-                    <span>Cancel</span>
-                  </button>
-                </div>
-              </form>
             </div>
           </div>
         )}
@@ -843,6 +1075,7 @@ export default function RsvpSection({ isActive = true }) {
                     type="button"
                     className="rsvp-pill-btn rsvp-pill-btn--gold"
                     onClick={() => {
+                      shouldOpenFormFromEnvelopeRef.current = false;
                       setDeliveredByDove(false);
                       setViewMode('accepted');
                     }}

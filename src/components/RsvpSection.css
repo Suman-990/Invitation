@@ -1,4 +1,5 @@
 .rsvp-section {
+  --rsvp-env-w: min(92vw, 54svh, 29rem);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -58,6 +59,13 @@
   justify-items: center;
   text-align: center;
   gap: 0.28rem;
+  will-change: transform, opacity;
+}
+
+.rsvp-header--hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .rsvp-header-ornament {
@@ -96,7 +104,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: min(92vw, 54svh, 29rem);
+  width: var(--rsvp-env-w);
   margin-top: clamp(0.35rem, 1.5svh, 0.85rem);
 }
 
@@ -157,14 +165,6 @@
   background: radial-gradient(circle, rgba(255, 240, 188, 0.92) 0%, rgba(235, 190, 96, 0.45) 45%, transparent 72%);
   pointer-events: none;
   opacity: 0;
-}
-
-.rsvp-sending-caption {
-  margin-top: 0.75rem;
-  color: #ddbf87;
-  font: italic 500 clamp(0.95rem, 1.5vw, 1.12rem)/1.2 'Cormorant Garamond', Georgia, serif;
-  letter-spacing: 0.04em;
-  text-shadow: 0 2px 10px rgba(4, 9, 13, 0.55);
 }
 
 .rsvp-envelope {
@@ -257,12 +257,21 @@
   pointer-events: auto;
 }
 
-.rsvp-card-slot {
+.rsvp-card-center {
   position: absolute;
   left: 50%;
   bottom: 0;
   width: 82%;
   translate: -50% 0;
+}
+
+.rsvp-card-center--accepted {
+  width: min(94vw, max(19rem, 60svh), 30.5rem);
+}
+
+.rsvp-card-slot {
+  position: relative;
+  width: 100%;
 }
 
 .rsvp-card {
@@ -393,11 +402,133 @@
   font: 400 clamp(0.95rem, 1.95vw, 1.24rem)/1.05 'Alex Brush', cursive;
 }
 
+/* Accept Floral Heart Celebration positioned above the closed envelope */
+.rsvp-celebration-overlay {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 0;
+  bottom: calc(0.7295 * var(--rsvp-env-w));
+  translate: -50% 0;
+  width: min(96vw, 44rem);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.rsvp-celebration-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  will-change: transform, opacity;
+}
+
+.rsvp-celebration-heart-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(94vw, 60svh, 32rem);
+  aspect-ratio: 760 / 455;
+}
+
+.rsvp-celebration-halo {
+  position: absolute;
+  inset: 0 10%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 232, 166, 0.24) 0%,
+    rgba(221, 179, 98, 0.11) 42%,
+    rgba(16, 30, 38, 0) 72%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.rsvp-celebration-svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.rsvp-celebration-message-anchor {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 44%;
+  translate: -50% -50%;
+  width: 48%;
+  pointer-events: none;
+}
+
+.rsvp-celebration-message {
+  position: relative;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.24rem, 0.65svh, 0.4rem);
+  text-align: center;
+  will-change: transform, opacity, filter;
+}
+
+.rsvp-celebration-message::before {
+  position: absolute;
+  inset: -26% -14%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(9, 19, 25, 0.56) 0%, rgba(9, 19, 25, 0.22) 55%, transparent 78%);
+  pointer-events: none;
+  content: '';
+}
+
+.rsvp-celebration-ornament {
+  position: relative;
+  display: block;
+  width: min(72%, 9rem);
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(245, 210, 143, 0.85), transparent);
+}
+
+.rsvp-celebration-ornament::after {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.34rem;
+  height: 0.34rem;
+  background: #f5d28f;
+  box-shadow: 0 0 8px rgba(245, 210, 143, 0.75);
+  translate: -50% -50%;
+  rotate: 45deg;
+  content: '';
+}
+
+.rsvp-celebration-text {
+  margin: 0;
+  font: 400 clamp(1.26rem, min(4.8vw, 4.1svh), 2.35rem)/1.12 'Alex Brush', cursive;
+  background: linear-gradient(180deg, #fff6d6 0%, #f1cc7e 56%, #cf9d42 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 12px rgba(4, 10, 14, 0.92));
+  text-wrap: balance;
+}
+
 /* After Accept / Details Card */
 .rsvp-card--accepted {
-  width: min(94vw, 66svh, 31.5rem);
+  width: min(94vw, 60svh, 30.5rem);
   aspect-ratio: 331 / 469;
   animation: rsvp-card-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rsvp-card-center--accepted .rsvp-card--accepted {
+  width: 100%;
+  animation: none;
 }
 
 .rsvp-card--accepted[data-delivering='true'] {
@@ -419,6 +550,11 @@
   align-content: start;
   text-align: center;
   gap: clamp(0.22rem, 0.68svh, 0.42rem);
+}
+
+.rsvp-card-center--accepted .rsvp-accepted-content {
+  grid-template-rows: repeat(5, auto) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .rsvp-status-content {
@@ -494,10 +630,59 @@
 
 .rsvp-form {
   display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   gap: clamp(0.32rem, 0.9svh, 0.55rem);
   width: 100%;
   margin-top: 0.1rem;
   text-align: left;
+}
+
+.rsvp-form-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: inherit;
+  padding: 0.2rem;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-padding-block: 0.2rem;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #8f632e #efe2ca;
+}
+
+.rsvp-form-fields:focus-visible {
+  outline: 2px solid #9b6c26;
+  outline-offset: 1px;
+  border-radius: 0.4rem;
+}
+
+@media (forced-colors: none) {
+  @supports selector(::-webkit-scrollbar) {
+    .rsvp-form-fields {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+
+    .rsvp-form-fields::-webkit-scrollbar {
+      width: 0.65rem;
+    }
+
+    .rsvp-form-fields::-webkit-scrollbar-track {
+      border-radius: 999px;
+      background: #efe2ca;
+    }
+
+    .rsvp-form-fields::-webkit-scrollbar-thumb {
+      border: 2px solid #efe2ca;
+      border-radius: 999px;
+      background: linear-gradient(#b0803d, #8f632e);
+    }
+
+    .rsvp-form-fields::-webkit-scrollbar-thumb:hover {
+      background: #805526;
+    }
+  }
 }
 
 .rsvp-field {
@@ -589,15 +774,31 @@
   font: 500 0.88rem/1.3 'Cormorant Garamond', Georgia, serif;
 }
 
+@media (max-height: 30rem) {
+  .rsvp-form-fields {
+    overscroll-behavior-y: auto;
+  }
+}
+
 @media (max-width: 40rem) {
   .rsvp-section {
+    --rsvp-env-w: min(92vw, 23.5rem);
     padding: 1.5rem 0.75rem 2.25rem;
   }
 
-  .rsvp-envelope-stage {
-    width: min(92vw, 23.5rem);
+  .rsvp-celebration-heart-wrap {
+    width: min(94vw, 27rem);
   }
 
+  .rsvp-celebration-message-anchor {
+    width: 50%;
+  }
+
+  .rsvp-celebration-text {
+    font-size: clamp(1.18rem, 4.9vw, 1.7rem);
+  }
+
+  .rsvp-card-center--accepted,
   .rsvp-card--accepted {
     width: min(95vw, 25rem);
   }

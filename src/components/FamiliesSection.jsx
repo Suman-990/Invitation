@@ -163,7 +163,7 @@ export default function FamiliesSection() {
       ) : (
         <>
           <header className="families-heading">
-            <h2 id="families-title"><RevealedText text="Meet the Bride &amp; Groom’s Family" delay={120} /></h2>
+            <h2 id="families-title"><RevealedText text="Meet the Families" delay={120} /></h2>
             <p><RevealedText text="Meet the people whose love brought us here." delay={370} /></p>
           </header>
 

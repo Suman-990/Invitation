@@ -63,6 +63,13 @@ export default function CountdownSection({ isActive }) {
     <section className="wedding-swing-section" id="countdown" aria-labelledby="countdown-title" ref={sectionRef}>
       <CurtainReveal isOpen={curtainsOpen} />
       <div className="wedding-garden-accents" aria-hidden="true">
+        {curtainsOpen && (
+          <div className="wedding-sky-streaks">
+            <span />
+            <span />
+            <span />
+          </div>
+        )}
         <div className="wedding-garden-lights-bar">
           {lightTiles.map(offset => (
             <span
