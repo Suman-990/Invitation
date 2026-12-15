@@ -1,6 +1,5 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { getInvitationAnchor } from './InvitationLayer';
 import frame from '../assets/memories/photo-frame.webp';
 import frameFlowers from '../assets/memories/photo-frame-flowers.webp';
@@ -27,9 +26,9 @@ import galleryPhoto4 from '../assets/gallery/photos/gallery-4.jpg';
 import galleryPhoto5 from '../assets/gallery/photos/gallery-5.jpg';
 import galleryPhoto6 from '../assets/gallery/photos/gallery-6.jpg';
 import galleryPhoto7 from '../assets/gallery/photos/gallery-7.jpg';
+import doveMotion from '../assets/blessings/dove-motion.webp';
+import doveStill from '../assets/blessings/dove-still.webp';
 import './GallerySection.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const galleryMoments = [
   {
@@ -105,167 +104,205 @@ function GalleryCaption({ title }) {
   );
 }
 
+const flightStart = 0.10;
+const firstFlightPosition = -0.72;
+const lastFlightPosition = galleryMoments.length - 1 + 0.70;
+const clampProgress = gsap.utils.clamp(0, 1);
+const easeOut = gsap.parseEase('power2.out');
+
+function flightProgressAt(position) {
+  return flightStart + (1 - flightStart) *
+    (position - firstFlightPosition) / (lastFlightPosition - firstFlightPosition);
+}
+
+function GalleryVine() {
+  return (
+    <div className="gallery-vine" aria-hidden="true">
+      {galleryMoments.map(({ id }, index) => {
+        const isLast = index === galleryMoments.length - 1;
+        const segment = index % 2 === 0 ? chainUnitA : chainUnitB;
+        const wideSegment = index % 2 === 0 ? chainUnitAWide : chainUnitBWide;
+
+        return (
+          <div className="gallery-chain-node" key={id}>
+            {index === 0 && (
+              <img className="gallery-chain-start" src={chainStart} alt="" width="260" height="132" />
+            )}
+            {isLast ? (
+              <img className="gallery-chain-tail" src={chainEnd} alt="" width="270" height="132" />
+            ) : (
+              <picture className="gallery-chain-bridge-picture">
+                <source media="(min-width: 48.0625rem)" srcSet={wideSegment} />
+                <img className="gallery-chain-bridge" src={segment} alt="" width="345" height="132" />
+              </picture>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function GallerySection({ isActive }) {
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isInView, setIsInView] = useState(false);
-
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!isActive || !stage || !('IntersectionObserver' in window)) {
-      setIsInView(Boolean(isActive));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsInView(entry.isIntersecting),
-      { threshold: 0.05 },
-    );
-
-    observer.observe(getInvitationAnchor(sectionRef.current));
-    return () => observer.disconnect();
-  }, [isActive]);
+  const birdRef = useRef(null);
+  const scrollDistanceRef = useRef(0);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const [isComplete, setIsComplete] = useState(false);
 
   useLayoutEffect(() => {
+    if (!isActive) return;
+
     const section = sectionRef.current;
     const stage = stageRef.current;
     const viewport = viewportRef.current;
     const track = trackRef.current;
-    if (!section || !stage || !viewport || !track) return undefined;
+    const bird = birdRef.current;
     const anchor = getInvitationAnchor(section);
+    const media = gsap.matchMedia();
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      section.style.setProperty('--gallery-scroll-distance', '0px');
-      gsap.set(track, { clearProps: 'transform' });
-      return undefined;
-    }
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      section.dataset.flight = 'true';
+      viewport.tabIndex = -1;
+      const items = Array.from(track.querySelectorAll('.gallery-item'));
+      const playhead = { progress: 0 };
+      let width;
+      let height;
+      let stride;
+      let cameraSetback;
+      let maxShift;
+      let vineY;
+      let scrollFrame = 0;
+      let targetProgress = 0;
+      let previousMoment = -1;
+      let previousComplete = false;
 
-    let ctx;
-    let resizeObserver;
-    let rafId = null;
+      function measure() {
+        width = viewport.clientWidth;
+        height = stage.clientHeight;
+        stride = items[0].getBoundingClientRect().width;
+        cameraSetback = gsap.utils.clamp(0, width * 0.32, (width - stride * 2.2) * 0.48);
+        maxShift = (items.length - 1) * stride - cameraSetback;
+        vineY = height * 0.54;
+        track.style.setProperty('--gallery-track-gutter', `${Math.max(0, (width - stride) / 2)}px`);
+        scrollDistanceRef.current = Math.round(Math.max(height * 2.65, stride * 12));
+        section.style.setProperty('--gallery-scroll-distance', `${scrollDistanceRef.current}px`);
+      }
 
-    function computeDistance() {
-      const trackWidth = track.scrollWidth;
-      const viewportWidth = viewport.clientWidth;
-      const maxShift = Math.max(0, trackWidth - viewportWidth);
-      const scrollDistance = Math.max(stage.offsetHeight * 2.1, maxShift * 1.65);
-      section.style.setProperty('--gallery-scroll-distance', `${Math.round(scrollDistance)}px`);
-      return maxShift;
-    }
+      function render() {
+        const progress = playhead.progress;
+        const intro = easeOut(clampProgress(progress / flightStart));
+        const flight = clampProgress((progress - flightStart) / (1 - flightStart));
+        const position = gsap.utils.interpolate(firstFlightPosition, lastFlightPosition, flight);
+        const birdWorldX = width / 2 + position * stride;
+        const phase = position * Math.PI;
+        const cameraLead = Math.sin(phase * 0.5) * stride * 0.18;
+        const cameraX = gsap.utils.clamp(0, maxShift, position * stride - cameraSetback - cameraLead);
+        const wave = Math.min(stride * 0.21, height * 0.09);
+        const birdScreenX = gsap.utils.interpolate(width / 2, birdWorldX - cameraX, intro);
+        const birdY = gsap.utils.interpolate(height * 0.64, vineY + Math.cos(phase) * wave, intro);
 
-    function syncFreeScroll(isInside) {
-      document.documentElement.classList.toggle('gallery-free-scroll', isInside);
-    }
+        track.style.transform = `translate3d(${-cameraX}px, 0, 0)`;
+        bird.style.transform = `translate3d(${birdScreenX}px, ${birdY}px, 0) rotate(${Math.sin(phase) * -13 * intro}deg)`;
+        stage.style.setProperty('--gallery-intro', intro);
+        stage.style.setProperty('--gallery-scene', clampProgress((progress - 0.045) / 0.085));
+        stage.style.setProperty('--gallery-progress', flight);
+        stage.toggleAttribute('data-journey', progress >= flightStart);
+        track.style.setProperty('--gallery-vine-reveal', `${birdWorldX + 11}px`);
 
-    function setupAnimation() {
-      if (ctx) ctx.revert();
-
-      computeDistance();
-
-      ctx = gsap.context(() => {
-        gsap.set(track, { x: 0 });
-
-        const items = gsap.utils.toArray('.gallery-item', track);
-        const petals = gsap.utils.toArray('.gallery-petal', stage);
-
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: anchor,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: 1.15,
-            invalidateOnRefresh: true,
-            onEnter: () => syncFreeScroll(true),
-            onEnterBack: () => syncFreeScroll(true),
-            onLeave: () => syncFreeScroll(false),
-            onLeaveBack: () => syncFreeScroll(false),
-            onUpdate: (self) => {
-              const p = self.progress;
-              setScrollProgress(p);
-              const nextIdx = Math.min(
-                galleryMoments.length - 1,
-                Math.max(0, Math.round(p * (galleryMoments.length - 1))),
-              );
-              setActiveIndex((prev) => (prev === nextIdx ? prev : nextIdx));
-            },
-          },
-        });
-
-        tl.to(track, {
-          x: () => -Math.max(0, track.scrollWidth - viewport.clientWidth),
-          ease: 'none',
-          duration: 1,
-        }, 0);
-
-        // Subtle cinematic parallax drift on petals while scrolling through the gallery
-        petals.forEach((petal, idx) => {
-          const dir = idx % 2 === 0 ? -1 : 1;
-          tl.to(petal, {
-            x: dir * (36 + idx * 12),
-            y: (idx % 3 - 1) * 28,
-            rotation: dir * (18 + idx * 7),
-            ease: 'none',
-            duration: 1,
-          }, 0);
-        });
-
-        // Subtle settle as trailing items glide onto the stage (staying crisp & legible)
         items.forEach((item, index) => {
-          if (index <= 3) return;
-          const itemRevealStart = Math.max(0, (index - 4) / galleryMoments.length);
-          const itemRevealSpan = Math.min(0.22, 1 - itemRevealStart);
-          tl.fromTo(
-            item.querySelectorAll('.gallery-frame, .gallery-caption'),
-            { opacity: 0.82, scale: 0.94 },
-            { opacity: 1, scale: 1, ease: 'power2.out', duration: itemRevealSpan },
-            itemRevealStart,
-          );
+          const photoReveal = easeOut(clampProgress((position - index + 0.12) / 0.56));
+          const captionReveal = easeOut(clampProgress((position - index - 0.15) / 0.34));
+          item.style.setProperty('--gallery-photo-reveal', photoReveal);
+          item.style.setProperty('--gallery-caption-reveal', captionReveal);
         });
-      }, section);
 
-      ScrollTrigger.refresh();
-    }
+        const moment = Math.min(items.length - 1, Math.max(-1, Math.floor(position + 0.12)));
+        if (moment !== previousMoment) {
+          previousMoment = moment;
+          setActiveIndex(moment);
+        }
+        const complete = progress > 0.985;
+        if (complete !== previousComplete) {
+          previousComplete = complete;
+          setIsComplete(complete);
+        }
+      }
 
-    setupAnimation();
-
-    resizeObserver = new ResizeObserver(() => {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        computeDistance();
-        ScrollTrigger.refresh();
+      const scrub = gsap.quickTo(playhead, 'progress', {
+        duration: 0.42,
+        ease: 'power2.out',
+        onUpdate: render,
       });
+
+      function updateProgress(immediate = false) {
+        const offset = -anchor.getBoundingClientRect().top;
+        const distance = scrollDistanceRef.current;
+        const progress = clampProgress(offset / distance);
+        document.documentElement.classList.toggle('gallery-free-scroll', offset >= -1 && offset < distance);
+
+        if (immediate) {
+          targetProgress = progress;
+          scrub.tween.pause();
+          playhead.progress = progress;
+          render();
+        } else if (progress !== targetProgress) {
+          targetProgress = progress;
+          scrub(progress, playhead.progress);
+        }
+      }
+
+      function onScroll() {
+        if (scrollFrame) return;
+        scrollFrame = requestAnimationFrame(() => {
+          scrollFrame = 0;
+          updateProgress();
+        });
+      }
+
+      measure();
+      updateProgress(true);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      const resizeObserver = new ResizeObserver(() => {
+        if (viewport.clientWidth === width && stage.clientHeight === height) return;
+        measure();
+        updateProgress(true);
+      });
+      resizeObserver.observe(viewport);
+
+      return () => {
+        window.removeEventListener('scroll', onScroll);
+        resizeObserver.disconnect();
+        cancelAnimationFrame(scrollFrame);
+        document.documentElement.classList.remove('gallery-free-scroll');
+        scrollDistanceRef.current = 0;
+        delete section.dataset.flight;
+        stage.removeAttribute('data-journey');
+        stage.style.removeProperty('--gallery-scene');
+        stage.style.removeProperty('--gallery-progress');
+        viewport.tabIndex = 0;
+        section.style.removeProperty('--gallery-scroll-distance');
+        track.style.removeProperty('transform');
+        track.style.removeProperty('--gallery-track-gutter');
+        bird.style.removeProperty('transform');
+        setActiveIndex(-1);
+        setIsComplete(false);
+      };
     });
 
-    resizeObserver.observe(viewport);
-    resizeObserver.observe(track);
+    return () => media.revert();
+  }, [isActive]);
 
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      if (resizeObserver) resizeObserver.disconnect();
-      if (ctx) ctx.revert();
-      syncFreeScroll(false);
-    };
-  }, []);
-
-  function jumpToMoment(index) {
-    const section = sectionRef.current;
-    const stage = stageRef.current;
-    if (!section || !stage) return;
-
-    const scrollable = section.offsetHeight - stage.offsetHeight;
-    if (scrollable <= 0) return;
-
-    const sectionTop = getInvitationAnchor(section).getBoundingClientRect().top + window.scrollY;
-    const ratio = galleryMoments.length > 1 ? index / (galleryMoments.length - 1) : 0;
-
+  function jumpToProgress(progress) {
+    const distance = scrollDistanceRef.current;
+    if (!distance) return;
+    const anchor = getInvitationAnchor(sectionRef.current);
     window.scrollTo({
-      top: sectionTop + scrollable * ratio,
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      top: window.scrollY + anchor.getBoundingClientRect().top + distance * progress,
+      behavior: 'smooth',
     });
   }
 
@@ -274,7 +311,6 @@ export default function GallerySection({ isActive }) {
       className="gallery-section"
       ref={sectionRef}
       aria-labelledby="gallery-title"
-      data-in-view={isInView}
     >
       <div className="gallery-stage" ref={stageRef}>
         <div className="gallery-corners" aria-hidden="true">
@@ -303,72 +339,35 @@ export default function GallerySection({ isActive }) {
           </p>
         </header>
 
-        <div className="gallery-viewport" ref={viewportRef}>
+        <div className="gallery-viewport" ref={viewportRef} tabIndex={0} role="region" aria-label="Gallery photos">
           <div className="gallery-track" ref={trackRef}>
+            <GalleryVine />
             {galleryMoments.map((moment, index) => {
+              const photo = <GalleryPhotoFrame photo={moment.photo} alt={moment.photoAlt} />;
+              const caption = <GalleryCaption title={moment.title} />;
               const isPhotoTop = index % 2 === 0;
-              const isFirst = index === 0;
-              const isLast = index === galleryMoments.length - 1;
-              const segmentSrc = index % 2 === 0 ? chainUnitA : chainUnitB;
-              const wideSegmentSrc = index % 2 === 0 ? chainUnitAWide : chainUnitBWide;
 
               return (
-                <article
-                  key={moment.id}
-                  className={`gallery-item ${isPhotoTop ? 'gallery-item--photo-top' : 'gallery-item--photo-bottom'}`}
-                >
-                  <div className="gallery-slot gallery-slot--top">
-                    {isPhotoTop ? (
-                      <GalleryPhotoFrame photo={moment.photo} alt={moment.photoAlt} />
-                    ) : (
-                      <GalleryCaption title={moment.title} />
-                    )}
-                  </div>
-
-                  <div className="gallery-chain-node" aria-hidden="true">
-                    {isFirst && (
-                      <img
-                        className="gallery-chain-start"
-                        src={chainStart}
-                        alt=""
-                        width="260"
-                        height="132"
-                      />
-                    )}
-                    {!isLast ? (
-                      <picture className="gallery-chain-bridge-picture">
-                        <source media="(min-width: 48.0625rem)" srcSet={wideSegmentSrc} />
-                        <img
-                          className="gallery-chain-bridge"
-                          src={segmentSrc}
-                          alt=""
-                          width="345"
-                          height="132"
-                        />
-                      </picture>
-                    ) : (
-                      <img
-                        className="gallery-chain-tail"
-                        src={chainEnd}
-                        alt=""
-                        width="270"
-                        height="132"
-                      />
-                    )}
-                  </div>
-
-                  <div className="gallery-slot gallery-slot--bottom">
-                    {isPhotoTop ? (
-                      <GalleryCaption title={moment.title} />
-                    ) : (
-                      <GalleryPhotoFrame photo={moment.photo} alt={moment.photoAlt} />
-                    )}
-                  </div>
+                <article key={moment.id} className="gallery-item">
+                  <div className="gallery-slot gallery-slot--top">{isPhotoTop ? photo : caption}</div>
+                  <div className="gallery-slot gallery-slot--bottom">{isPhotoTop ? caption : photo}</div>
                 </article>
               );
             })}
           </div>
         </div>
+
+        <div className="gallery-bird" ref={birdRef} aria-hidden="true">
+          <picture>
+            <source media="(prefers-reduced-motion: no-preference)" srcSet={isActive ? doveMotion : undefined} />
+            <img src={doveStill} alt="" width="480" height="512" />
+          </picture>
+        </div>
+
+        <button type="button" className="gallery-scroll-cue gallery-explore" onClick={() => jumpToProgress(flightProgressAt(0.51))}>
+          <span>SCROLL TO EXPLORE</span>
+          <span className="gallery-chevrons" aria-hidden="true"><span /><span /></span>
+        </button>
 
         <footer className="gallery-footer">
           <div className="gallery-progress-nav" role="navigation" aria-label="Gallery moments">
@@ -379,18 +378,15 @@ export default function GallerySection({ isActive }) {
                 className="gallery-progress-dot"
                 aria-label={`Jump to ${moment.title}`}
                 aria-current={index === activeIndex ? 'step' : undefined}
-                onClick={() => jumpToMoment(index)}
+                onClick={() => jumpToProgress(flightProgressAt(index + 0.51))}
               />
             ))}
           </div>
           <div className="gallery-progress-bar" aria-hidden="true">
-            <span
-              className="gallery-progress-fill"
-              style={{ transform: `scaleX(${scrollProgress})` }}
-            />
+            <span className="gallery-progress-fill" />
           </div>
           <p className="gallery-scroll-cue">
-            <span>{scrollProgress > 0.96 ? 'JOURNEY COMPLETE' : 'SCROLL TO EXPLORE'}</span>
+            <span>{isComplete ? 'JOURNEY COMPLETE' : 'SCROLL TO EXPLORE'}</span>
             <span className="gallery-chevrons" aria-hidden="true">
               <span />
               <span />

@@ -2,13 +2,12 @@
   --gallery-gold: #ddbf87;
   --gallery-gold-bright: #f5d28f;
   --gallery-cream: #f5e5c7;
-  --gallery-scroll-distance: 220svh;
-  --gallery-stride: clamp(15.5rem, min(23vw, 33svh), 20.5rem);
-  --gallery-chain-h: calc(var(--gallery-stride) * 132 / 330);
+  --gallery-stage-height: max(25rem, 100svh);
+  --gallery-base-stride: clamp(15.5rem, min(23vw, 33svh), 20.5rem);
+  --gallery-stride: var(--gallery-base-stride);
+  --gallery-chain-h: calc(var(--gallery-base-stride) * 132 / 330);
   --gallery-frame-w: clamp(6.75rem, min(14vw, calc(24.5svh - 3.25rem)), 11.5rem);
   position: relative;
-  overflow: clip;
-  height: calc(100svh + var(--gallery-scroll-distance));
   color: var(--gallery-cream);
 }
 
@@ -17,8 +16,7 @@ html.gallery-free-scroll {
 }
 
 .gallery-stage {
-  position: sticky;
-  top: 0;
+  position: relative;
   isolation: isolate;
   overflow: hidden;
   display: grid;
@@ -27,13 +25,31 @@ html.gallery-free-scroll {
   justify-items: center;
   align-items: center;
   width: 100%;
-  height: 100svh;
-  min-height: 33rem;
+  min-height: var(--gallery-stage-height);
+  gap: 1.1rem;
   padding: clamp(0.6rem, 1.8svh, 1.35rem) 0 clamp(0.55rem, 1.5svh, 1.1rem);
   background:
     linear-gradient(to bottom, #081015, transparent 8rem, transparent calc(100% - 7rem), #081015),
     var(--invitation-pattern),
     radial-gradient(ellipse at 50% 48%, #20343a, #111d24 56%, #081015);
+}
+
+.gallery-section[data-flight] {
+  height: calc(var(--gallery-stage-height) + var(--gallery-scroll-distance, 260svh));
+  overflow: clip;
+}
+
+.gallery-section[data-flight] .gallery-stage {
+  position: sticky;
+  top: 0;
+  display: block;
+  height: var(--gallery-stage-height);
+  background-position: center, calc(50% - var(--gallery-progress, 0) * 5rem) top, center;
+}
+
+.gallery-section[data-flight] .gallery-corners,
+.gallery-section[data-flight] .gallery-petals {
+  opacity: var(--gallery-scene, 0);
 }
 
 /* Corner Florals */
@@ -87,6 +103,7 @@ html.gallery-free-scroll {
   width: clamp(0.85rem, 1.5vw, 1.35rem);
   height: auto;
   opacity: 0.72;
+  translate: calc(var(--gallery-progress, 0) * -2.5rem) calc(var(--gallery-progress, 0) * 1.5rem);
   filter: drop-shadow(0 0.15rem 0.35rem #00000066);
 }
 
@@ -149,20 +166,23 @@ html.gallery-free-scroll {
   letter-spacing: 0.05em;
 }
 
-/* Horizontal Chain Viewport & Track */
+/* The camera moves the whole scene, including the vine and frames. */
+.gallery-section[data-flight] .gallery-header {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(44% - var(--gallery-intro, 0) * 42%);
+  translate: 0 calc((var(--gallery-intro, 0) - 1) * 50%);
+  scale: calc(1 - var(--gallery-intro, 0) * 0.18);
+  transform-origin: center top;
+  pointer-events: none;
+}
+
 .gallery-viewport {
   position: relative;
   z-index: 3;
   width: 100%;
   min-width: 0;
-  max-width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  overflow-x: clip;
-  overflow-y: visible;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+  overflow-x: auto;
 }
 
 .gallery-track {
@@ -170,8 +190,25 @@ html.gallery-free-scroll {
   display: flex;
   align-items: center;
   width: max-content;
-  padding-inline-start: clamp(3.5rem, 11vw, 10rem);
-  padding-inline-end: clamp(3.5rem, 11vw, 10rem);
+  padding-inline: clamp(2rem, 9vw, 7rem);
+}
+
+.gallery-section[data-flight] .gallery-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: var(--gallery-scene, 0);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  pointer-events: none;
+}
+
+.gallery-section[data-flight] .gallery-track {
+  position: absolute;
+  top: 54%;
+  left: 0;
+  translate: 0 -50%;
+  /* Center the opening photo before the camera begins following the dove. */
+  padding-inline: var(--gallery-track-gutter, 0px);
   will-change: transform;
 }
 
@@ -203,18 +240,36 @@ html.gallery-free-scroll {
 }
 
 .gallery-slot--bottom {
+  grid-row: 3;
   align-self: start;
   justify-content: flex-start;
   margin-top: clamp(0.25rem, 0.7svh, 0.5rem);
 }
 
-/* Chain Node + Bridge Segment */
+/* The feathered edge of the vine follows the dove. */
+.gallery-vine {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-inline: inherit;
+  pointer-events: none;
+}
+
+.gallery-section[data-flight] .gallery-vine {
+  mask-image: linear-gradient(
+    to right,
+    #000 0,
+    #000 max(0px, calc(var(--gallery-vine-reveal, 0px) - 2.1rem)),
+    transparent var(--gallery-vine-reveal, 0px)
+  );
+}
+
 .gallery-chain-node {
   position: relative;
   z-index: 1;
-  width: 100%;
+  flex: 0 0 var(--gallery-stride);
   height: var(--gallery-chain-h);
-  pointer-events: none;
 }
 
 .gallery-chain-start {
@@ -326,11 +381,68 @@ html.gallery-free-scroll {
   opacity: 0.9;
 }
 
-/* Footer Cue & Progress */
+.gallery-section[data-flight] .gallery-frame {
+  opacity: var(--gallery-photo-reveal, 0);
+  transform: translateY(calc((1 - var(--gallery-photo-reveal, 0)) * var(--gallery-reveal-offset)))
+    scale(calc(0.88 + var(--gallery-photo-reveal, 0) * 0.12));
+}
+
+.gallery-slot--top { --gallery-reveal-offset: 1.25rem; }
+.gallery-slot--bottom { --gallery-reveal-offset: -1.25rem; }
+
+.gallery-section[data-flight] .gallery-caption {
+  opacity: var(--gallery-caption-reveal, 0);
+  transform: translateY(calc((1 - var(--gallery-caption-reveal, 0)) * var(--gallery-reveal-offset)));
+}
+
+.gallery-bird,
+.gallery-explore,
 .gallery-footer {
-  position: relative;
-  z-index: 3;
+  display: none;
+}
+
+.gallery-section[data-flight] .gallery-bird {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  display: block;
+  width: clamp(3.75rem, min(10vw, 12svh), 7rem);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.gallery-bird img {
+  display: block;
+  width: 100%;
+  height: auto;
+  translate: -50% -50%;
+}
+
+.gallery-section[data-flight] .gallery-explore {
+  position: absolute;
+  z-index: 5;
+  top: 77%;
+  left: 50%;
+  translate: -50% -50%;
+  padding: 0.75rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  opacity: calc(1 - var(--gallery-intro, 0));
+}
+
+.gallery-stage[data-journey] .gallery-explore {
+  visibility: hidden;
+}
+
+/* Footer Cue & Progress */
+.gallery-section[data-flight] .gallery-stage[data-journey] .gallery-footer {
+  position: absolute;
+  z-index: 5;
+  inset: auto 0 clamp(0.65rem, 2svh, 1.2rem);
   display: grid;
+  opacity: var(--gallery-scene, 0);
   justify-items: center;
   gap: 0.38rem;
 }
@@ -338,21 +450,31 @@ html.gallery-free-scroll {
 .gallery-progress-nav {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.1rem;
 }
 
 .gallery-progress-dot {
-  width: 0.45rem;
-  height: 0.45rem;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
   padding: 0;
-  border: 1px solid #ddbf8788;
-  border-radius: 50%;
+  border: 0;
   background: transparent;
   cursor: pointer;
   transition: transform 220ms ease, background-color 220ms ease, border-color 220ms ease;
 }
 
-.gallery-progress-dot[aria-current='step'] {
+.gallery-progress-dot::before {
+  content: '';
+  width: 0.42rem;
+  aspect-ratio: 1;
+  border: 1px solid #ddbf8788;
+  border-radius: 50%;
+}
+
+.gallery-progress-dot[aria-current='step']::before {
   background: var(--gallery-gold-bright);
   border-color: var(--gallery-gold-bright);
   transform: scale(1.3);
@@ -373,10 +495,10 @@ html.gallery-free-scroll {
   height: 100%;
   background: linear-gradient(90deg, #c89d4e, #f8e5b6);
   transform-origin: left center;
-  transform: scaleX(0);
+  transform: scaleX(var(--gallery-progress, 0));
 }
 
-.gallery-scroll-cue {
+.gallery-section[data-flight] .gallery-scroll-cue {
   display: grid;
   justify-items: center;
   gap: 0.2rem;
@@ -402,12 +524,11 @@ html.gallery-free-scroll {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .gallery-stage[data-in-view='true'] .gallery-chevrons span,
-  .gallery-section[data-in-view='true'] .gallery-chevrons span {
+  .gallery-section[data-flight] .gallery-chevrons span {
     animation: gallery-chevron-bob 1.8s ease-in-out infinite;
   }
 
-  .gallery-section[data-in-view='true'] .gallery-chevrons span:last-child {
+  .gallery-section[data-flight] .gallery-chevrons span:last-child {
     animation-delay: 220ms;
   }
 }
@@ -423,26 +544,6 @@ html.gallery-free-scroll {
   }
 }
 
-/* Reduced Motion Fallback: horizontally scrollable gallery strip */
-@media (prefers-reduced-motion: reduce) {
-  .gallery-section {
-    height: auto;
-  }
-
-  .gallery-stage {
-    position: relative;
-    height: auto;
-    min-height: 100svh;
-    gap: 1.5rem;
-  }
-
-  .gallery-viewport {
-    overflow-x: auto;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-}
-
 /* Compact / Mobile adjustments */
 @media (max-width: 48rem) {
   .gallery-section {
@@ -454,10 +555,6 @@ html.gallery-free-scroll {
   .gallery-chain-bridge {
     left: calc(50% - var(--gallery-stride) * 15 / 260);
     width: calc(var(--gallery-stride) * 275 / 260);
-  }
-
-  .gallery-viewport {
-    overflow: hidden;
   }
 
   .gallery-slot--top {
@@ -479,21 +576,22 @@ html.gallery-free-scroll {
   .gallery-header {
     padding-inline: 2.5rem;
   }
+}
 
-  .gallery-track {
-    padding-inline-start: clamp(2rem, 12vw, 4.5rem);
-    padding-inline-end: clamp(2rem, 12vw, 4.5rem);
+@media (min-width: 60rem) and (height > 36rem) {
+  .gallery-section[data-flight] {
+    --gallery-stride: max(var(--gallery-base-stride), min(21vw, 26rem));
   }
 }
 
 @media (max-height: 36rem) {
   .gallery-section {
-    --gallery-stride: clamp(10.5rem, 24svh, 13.5rem);
+    --gallery-base-stride: clamp(10.5rem, 24svh, 13.5rem);
+    --gallery-stride: var(--gallery-base-stride);
     --gallery-frame-w: clamp(5.2rem, 15.5svh, 7.2rem);
   }
 
   .gallery-stage {
-    min-height: 25rem;
     padding-block: 0.5rem;
   }
 
