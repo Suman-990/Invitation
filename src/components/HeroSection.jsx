@@ -11,7 +11,6 @@ export default function HeroSection({ isActive }) {
     <section className="hero-section" aria-labelledby="hero-title" inert={!isActive}>
       <div className="hero-art hero-garland hanging-garland" aria-hidden="true" />
       <div className="hero-art hero-canopy" aria-hidden="true" />
-      <div className="hero-art hero-wall" aria-hidden="true" />
 
       <div className="hero-invitation">
         <div className="hero-monogram" aria-hidden="true">

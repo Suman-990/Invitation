@@ -18,7 +18,7 @@
   z-index: -1;
   width: var(--corner-flower-size);
   aspect-ratio: 1;
-  background: #000;
+  background: var(--corner-flower-fill, #000);
   mask: url('../assets/rsvp/flower-motif.webp') center / contain no-repeat;
   opacity: var(--corner-flower-opacity, 0.106);
   pointer-events: none;

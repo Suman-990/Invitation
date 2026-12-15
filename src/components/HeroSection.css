@@ -6,12 +6,20 @@
   overflow: clip;
   min-height: 100svh;
   padding: clamp(5rem, 13svh, 10rem) 1rem clamp(5rem, 12svh, 9rem);
-  background:
-    linear-gradient(#111d248c, #111d244d),
-    var(--invitation-pattern),
-    radial-gradient(ellipse at center, #20343a, #111d24 56%, #081015);
+  background: radial-gradient(ellipse at 50% 45%, #082832, #03161d 74%);
   color: #f2e4cf;
   text-align: center;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(to bottom, transparent 65%, #03161d55),
+    url('../assets/hero/terrace-background.webp') center bottom / cover no-repeat;
+  pointer-events: none;
 }
 
 .hero-art {
@@ -52,15 +60,12 @@
   to { transform: skewX(2deg); }
 }
 
-.hero-wall {
-  bottom: 0;
-}
-
 .hero-invitation {
   display: grid;
   justify-items: center;
   gap: clamp(0.35rem, 1.3svh, 0.85rem);
   width: min(100%, 35rem);
+  text-shadow: 0 1px 6px #03161d;
 }
 
 .hero-monogram {
@@ -219,16 +224,6 @@
     mask-image: linear-gradient(to left, #000 97%, transparent);
   }
 
-  .hero-wall {
-    --wall-side: min(37vw, 43svh);
-    height: calc(var(--wall-side) * 371 / 680);
-    background:
-      url('../assets/hero/wall-left.webp') left bottom / var(--wall-side) 100% no-repeat,
-      url('../assets/hero/wall-right.webp') right bottom / var(--wall-side) 100% no-repeat,
-      url('../assets/hero/wall-center.webp') center bottom / calc(var(--wall-side) * 312 / 680) 100% no-repeat,
-      url('../assets/hero/wall-molding.webp') center bottom / calc(100% - 2 * var(--wall-side) + 4px) 100% no-repeat;
-  }
-
   .hero-invitation {
     gap: clamp(0.25rem, 1svh, 0.65rem);
   }
@@ -244,10 +239,14 @@
     height: min(68vw, 31svh);
     background: url('../assets/hero/canopy-mobile.webp') center / 100% 100% no-repeat;
   }
+}
 
-  .hero-wall {
-    height: min(48vw, 23svh);
-    background: url('../assets/hero/lantern-wall-mobile.webp') center / 100% 100% no-repeat;
+@media (max-width: 40rem) and (orientation: portrait) {
+  .hero-section::before {
+    background-size: auto, 148% auto;
+    mask-image: linear-gradient(to bottom, transparent, #000 28%);
+    inset-block-start: auto;
+    height: 73vw;
   }
 }
 

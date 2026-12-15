@@ -27,7 +27,8 @@
 }
 
 .thankyou-corner-flowers {
-  --corner-flower-opacity: 0.18;
+  --corner-flower-fill: linear-gradient(135deg, #b78138, #edce88 40%, #bc8b45 68%, #e2bb6f);
+  --corner-flower-opacity: 0.25;
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -305,6 +306,10 @@
 }
 
 @media (max-width: 600px) {
+  .thankyou-corner-flowers {
+    --corner-flower-size: clamp(13.5rem, 60vw, 20rem);
+  }
+
   .thankyou-title {
     font-size: 52px;
   }
