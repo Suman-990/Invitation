@@ -7,10 +7,7 @@
   justify-items: center;
   min-height: 100svh;
   padding: clamp(2.25rem, 4.5svh, 3.75rem) clamp(1rem, 3vw, 2.5rem) clamp(3rem, 5svh, 4.25rem);
-  background:
-    linear-gradient(to bottom, #081015, transparent 14%, transparent 86%, #081015),
-    var(--invitation-pattern),
-    radial-gradient(ellipse at 50% 44%, #20343a, #111d24 56%, #081015);
+  background: #081015 url('../assets/venue/venue-background.webp') 78% center / cover no-repeat;
   color: #f5e5c7;
 }
 
@@ -285,12 +282,19 @@
   text-transform: uppercase;
 }
 
+.venue-eyebrow span,
+.venue-title {
+  text-shadow:
+    0 0 2px #061019,
+    0 1px 3px #061019,
+    0 0 8px rgba(6, 16, 25, 0.8);
+}
+
 .venue-title {
   margin: 0.1rem 0 0;
   color: #f6e7ca;
   font: 600 clamp(1.95rem, 3.6vw, 3.25rem)/1.06 'Cormorant Garamond', Georgia, serif;
   letter-spacing: 0.01em;
-  text-shadow: 0 2px 16px rgba(6, 12, 16, 0.5);
 }
 
 .venue-tagline {
