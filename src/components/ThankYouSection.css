@@ -75,15 +75,15 @@
   filter: drop-shadow(0 0 0.7rem #d4a74722);
 }
 
-.thankyou-peacock--bottom-left {
-  bottom: clamp(0.75rem, 2.5svh, 1.75rem);
+.thankyou-peacock--top-left {
+  top: clamp(0.75rem, 2.5svh, 1.75rem);
   left: 0;
   width: min(29vw, 45svh, 29rem);
   mask-image: linear-gradient(to bottom, transparent, #000 7%);
 }
 
-.thankyou-peacock--top-right {
-  top: clamp(1rem, 3svh, 2.5rem);
+.thankyou-peacock--bottom-right {
+  bottom: clamp(1rem, 3svh, 2.5rem);
   right: clamp(0.5rem, 2vw, 2.5rem);
   width: min(27vw, 43svh, 28rem);
 }
@@ -281,8 +281,8 @@
     opacity: 0.67;
   }
 
-  .thankyou-peacock--bottom-left,
-  .thankyou-peacock--top-right {
+  .thankyou-peacock--top-left,
+  .thankyou-peacock--bottom-right {
     width: min(25vw, 40svh);
   }
 }
@@ -294,20 +294,19 @@
   .thankyou-message {
     font-size: 16px;
   }
-  .thankyou-peacock--bottom-left {
-    bottom: 0.75rem;
+  .thankyou-peacock--top-left {
+    top: 0.5rem;
     width: min(38vw, 15svh, 9rem);
   }
-  .thankyou-peacock--top-right {
-    top: 0.5rem;
+  .thankyou-peacock--bottom-right {
+    bottom: 0.75rem;
     right: 0.35rem;
     width: min(40vw, 14svh, 9.5rem);
   }
 }
 
 @media (max-width: 600px) and (max-height: 740px) {
-  .thankyou-peacock--top-right {
-    right: 0.25rem;
-    width: min(19vw, 5.5rem);
+  .thankyou-peacock--top-left {
+    width: min(20vw, 12svh, 5.5rem);
   }
 }

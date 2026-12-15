@@ -146,7 +146,7 @@ export default function CountdownSection({ isActive }) {
         <span className="wedding-garden-lanterns" />
       </div>
       <div className="wedding-countdown">
-        <p className="wedding-countdown-welcome">We await your arrival</p>
+        <h2 id="countdown-title">Counting the days</h2>
         <div className="wedding-countdown-clockwork">
           <div className="wedding-clock" aria-hidden="true">
             <img src={clock} alt="" width="777" height="1497" />
@@ -155,20 +155,22 @@ export default function CountdownSection({ isActive }) {
             <img className="wedding-clock-hand wedding-clock-second" src={minuteHand} alt="" style={{ rotate: `${seconds * 6}deg` }} />
             <span className="wedding-clock-pin" />
           </div>
-          <dl className="wedding-countdown-frame" role="timer">
-            {units.map(({ label, limit, seconds: unitSeconds }) => {
-              const total = Math.floor(remaining / unitSeconds);
-              const value = limit ? total % limit : total;
-              return (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{String(value).padStart(2, '0')}</dd>
-                </div>
-              );
-            })}
-          </dl>
+          <div className="wedding-countdown-frame">
+            <dl className="wedding-countdown-units" role="timer">
+              {units.map(({ label, limit, seconds: unitSeconds }) => {
+                const total = Math.floor(remaining / unitSeconds);
+                const value = limit ? total % limit : total;
+                return (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{String(value).padStart(2, '0')}</dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </div>
         </div>
-        <h2 id="countdown-title">Forever Begins In</h2>
+        <p className="wedding-countdown-welcome">We await your arrival</p>
       </div>
       <WeddingSwing />
       <div className="wedding-flower-bed" aria-hidden="true">

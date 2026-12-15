@@ -1,6 +1,6 @@
 import React, { useId, useLayoutEffect, useRef } from 'react';
-import bottomLeftPeacock from '../assets/thankyou/peacock-bottom-left.json';
-import topRightPeacock from '../assets/thankyou/peacock-top-right.json';
+import floralPeacock from '../assets/thankyou/peacock-bottom-left.json';
+import perchedPeacock from '../assets/thankyou/peacock-top-right.json';
 import { getInvitationAnchor } from './InvitationLayer';
 import './ThankYouSection.css';
 
@@ -80,8 +80,8 @@ export default function ThankYouSection() {
         <span className="star star-3" />
         <span className="star star-4" />
       </div>
-      <PeacockArt position="bottom-left" height={1192} paths={bottomLeftPeacock} />
-      <PeacockArt position="top-right" height={962} paths={topRightPeacock} />
+      <PeacockArt position="top-left" height={1192} paths={floralPeacock} />
+      <PeacockArt position="bottom-right" height={962} paths={perchedPeacock} />
 
       <div className="thankyou-content-card">
         {/* Pre-title */}

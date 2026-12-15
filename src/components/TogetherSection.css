@@ -209,7 +209,7 @@
     outline-offset: -4px;
   }
 
-  .together-section[data-reveal='pending'] > :not(.together-replay, .together-flower-bed) {
+  .together-section[data-reveal='pending'] > :is(h2, .together-portrait, .together-date) {
     opacity: 0;
   }
 
