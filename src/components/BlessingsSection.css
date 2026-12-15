@@ -291,20 +291,25 @@
 /* Flanking Image Sprite Popup Buttons */
 .blessings-stage-btn {
   --btn-base-width: clamp(14rem, 21vw, 20.5rem);
+  --gold-sweep-inset: 19% 11% 20%;
   position: relative;
   display: block;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
-  transition: transform 220ms ease, filter 220ms ease;
+  transition: transform 220ms ease;
 }
 
 .blessings-stage-btn:hover,
 .blessings-stage-btn:focus-visible {
   transform: translateY(-2px);
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 18px rgba(245, 210, 143, 0.42));
-  outline: none;
+}
+
+.blessings-stage-btn:focus-visible {
+  border-radius: 1rem;
+  outline: 2px solid #ffe6a7;
+  outline-offset: 3px;
 }
 
 .blessings-stage-btn:active {
@@ -317,6 +322,7 @@
 }
 
 .blessings-stage-btn--wall {
+  --gold-sweep-delay: 3.4s;
   grid-column: 3;
   width: calc(var(--btn-base-width) * 461 / 471);
 }
@@ -325,7 +331,20 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 0 0.42rem #ffcf7899) drop-shadow(0 0.25rem 0.9rem #d08b3a59);
+  transition: filter 220ms ease;
+}
+
+.blessings-stage-btn:is(:hover, :focus-visible) .blessings-stage-btn-img {
+  filter: drop-shadow(0 0 0.55rem #ffda89c7) drop-shadow(0 0.25rem 1.1rem #e5a34c85);
+}
+
+.blessings-stage-btn.gold-light-sweep::after {
+  border-radius: 999px;
+}
+
+.blessings-section[data-in-view='true'] .blessings-stage-btn.gold-light-sweep::after {
+  animation-play-state: running;
 }
 
 .blessings-panel-inner {

@@ -121,6 +121,88 @@ function CheckIcon() {
   );
 }
 
+function PhoneIcon() {
+  return (
+    <svg className="venue-contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="m8 3.8 2.3 4.3-2 2a13 13 0 0 0 5.6 5.6l2-2 4.3 2.3v2.4a2 2 0 0 1-2.2 2C10 19.8 4.2 14 3.6 6a2 2 0 0 1 2-2.2H8Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ChatIcon() {
+  return (
+    <svg className="venue-contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L4 20l1-3.8a8.5 8.5 0 1 1 15.5-4.7ZM9.5 7.8l1.3 2.3-.9.9a5.8 5.8 0 0 0 2.8 2.8l.9-.9 2.3 1.3v1a1.1 1.1 0 0 1-1.2 1.1 8.5 8.5 0 0 1-7-7 1.1 1.1 0 0 1 1-1.5Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function VenueContactsDialog({ dialogRef }) {
+  return (
+    <dialog
+      id="venue-contacts-dialog"
+      className="venue-contacts-dialog"
+      ref={dialogRef}
+      aria-label="More Contacts"
+      onClick={event => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      }}
+    >
+      <div className="venue-contacts-panel">
+        <button
+          type="button"
+          className="venue-contacts-close"
+          aria-label="Close contacts"
+          onClick={() => dialogRef.current.close()}
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          </svg>
+        </button>
+        <img className="venue-contacts-ornament" src={dividerLg} alt="" width="232" height="45" />
+        <ul className="venue-contact-list">
+          {CONTACTS.map(contact => (
+            <li className="venue-contact-entry" key={contact.id}>
+              <div className="venue-contact-details">
+                <h3>{contact.name}</h3>
+                <p className="venue-card-role">{contact.role}</p>
+                <p className="venue-contact-number">{contact.phone}</p>
+              </div>
+              <div className="venue-contact-links">
+                <a className="venue-contact-link" href={`tel:${contact.tel}`} aria-label={`Call ${contact.name}`}>
+                  <PhoneIcon />
+                  <span>Call</span>
+                </a>
+                <a
+                  className="venue-contact-link venue-contact-link--whatsapp"
+                  href={`https://wa.me/${contact.tel.replace(/\D/g, '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`WhatsApp ${contact.name}`}
+                >
+                  <ChatIcon />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </dialog>
+  );
+}
+
 function downloadCalendarInvite() {
   const ics = [
     'BEGIN:VCALENDAR',
@@ -151,6 +233,7 @@ function downloadCalendarInvite() {
 
 export default function VenueSection({ isActive = true }) {
   const sectionRef = useRef(null);
+  const contactsDialogRef = useRef(null);
   const inViewRef = useRef(false);
   const [copiedId, setCopiedId] = useState(null);
   const [showcaseMode, setShowcaseMode] = useState('photo');
@@ -448,8 +531,25 @@ export default function VenueSection({ isActive = true }) {
               );
             })}
           </div>
+          <button
+            type="button"
+            className="venue-more-contacts"
+            aria-haspopup="dialog"
+            aria-controls="venue-contacts-dialog"
+            onClick={event => {
+              event.currentTarget.focus({ preventScroll: true });
+              contactsDialogRef.current.showModal();
+            }}
+          >
+            <PhoneIcon />
+            <span>More Contacts</span>
+            <svg className="venue-more-contacts-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2.5 8h10m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
         </div>
       </div>
+      <VenueContactsDialog dialogRef={contactsDialogRef} />
     </section>
   );
 }

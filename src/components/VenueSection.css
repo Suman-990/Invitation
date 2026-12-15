@@ -625,6 +625,210 @@
   height: 0.8rem;
 }
 
+.venue-more-contacts {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid #e8c685;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #ead09a, #f4e1b7 52%, #cfa66a);
+  box-shadow: inset 0 0 0 2px #fff0c75c, 0 0.35rem 1.3rem #050c11b0;
+  color: #2e2518;
+  font: 650 0.7rem/1.15 'Montserrat', sans-serif;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.venue-more-contacts:hover {
+  background: linear-gradient(120deg, #f0d8a6, #fff0cf 52%, #dfbb80);
+}
+
+.venue-contact-icon,
+.venue-more-contacts-arrow {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+html:has(.venue-contacts-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.venue-contacts-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(36rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 1.15rem;
+  background: #0b1922;
+  box-shadow: 0 1.5rem 4rem #020608d9, 0 0 2rem #d8aa5f1f;
+  color: #f5e5c7;
+}
+
+.venue-contacts-dialog::backdrop {
+  background: #060d13ba;
+  backdrop-filter: blur(7px);
+}
+
+.venue-contacts-panel {
+  position: relative;
+  padding: 0.95rem clamp(1.15rem, 4vw, 2.1rem) clamp(1.3rem, 4vw, 2.1rem);
+  border: 1px solid #e6c58bb5;
+  border-radius: inherit;
+  background:
+    url('../assets/gallery/corner-top-left.png') left top / clamp(4rem, 16vw, 7rem) auto no-repeat,
+    url('../assets/gallery/corner-bottom-right.png') right bottom / clamp(3rem, 10vw, 5rem) auto no-repeat,
+    radial-gradient(ellipse at 50% 0, #23434b, transparent 70%),
+    var(--invitation-pattern),
+    #0b1922;
+}
+
+.venue-contacts-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0.35rem;
+  border: 1px solid #dbb47750;
+  border-radius: 0.85rem;
+  pointer-events: none;
+}
+
+.venue-contacts-close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #ddb77d52;
+  border-radius: 50%;
+  background: #0b171ebf;
+  color: #f2d8a8;
+  cursor: pointer;
+}
+
+.venue-contacts-close:hover {
+  border-color: #ddb77d;
+}
+
+.venue-contacts-close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.venue-contacts-ornament {
+  display: block;
+  width: min(46%, 11rem);
+  height: auto;
+  margin: 0.15rem auto 1.15rem;
+  filter: drop-shadow(0 0 0.45rem #e3b65c50);
+}
+
+.venue-contact-list {
+  display: grid;
+  gap: 0.8rem;
+  list-style: none;
+}
+
+.venue-contact-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #ddbf874d;
+  border-radius: 0.8rem;
+  background: linear-gradient(135deg, #20353e, #0c1820 78%);
+  box-shadow: inset 0 1px #f7deae19, 0 0.35rem 1rem #02081066;
+}
+
+.venue-contact-details {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.venue-contact-details h3 {
+  color: #ffe5b5;
+  font: 700 clamp(1.48rem, 4.5vw, 1.75rem)/1.05 'Cormorant Garamond', Georgia, serif;
+}
+
+.venue-contact-number {
+  margin-top: 0.28rem;
+  color: #f2e0be;
+  font: 500 0.77rem/1.25 'Montserrat', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.venue-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.venue-contact-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.32rem 0.7rem;
+  border: 1px solid #d9ac60;
+  border-radius: 999px;
+  background: linear-gradient(155deg, #ffedb8, #e0b36b 67%, #cc9450);
+  box-shadow: inset 0 0 0 1px #fff6cf6e, inset 0 -2px #8b562737, 0 3px 8px #03090e85;
+  color: #35210d;
+  font: 700 0.72rem/1.2 'Montserrat', sans-serif;
+  text-decoration: none;
+}
+
+.venue-contact-link .venue-contact-icon {
+  width: 1.55rem;
+  height: 1.55rem;
+  padding: 0.23rem;
+  border-radius: 50%;
+  background: #68441c21;
+}
+
+.venue-contact-link--whatsapp {
+  border-color: #75bf99;
+  background: linear-gradient(155deg, #36765d, #20523f 67%, #164031);
+  box-shadow: inset 0 0 0 1px #bcf3cd37, inset 0 -2px #0c2a1f65, 0 3px 8px #03090e85;
+  color: #edfff2;
+}
+
+.venue-contact-link--whatsapp .venue-contact-icon {
+  background: #d7ffe328;
+}
+
+.venue-contact-link:is(:hover, :focus-visible) {
+  filter: brightness(1.12);
+}
+
+:is(.venue-more-contacts, .venue-contacts-close, .venue-contact-link):focus-visible {
+  outline: 2px solid #fff0ce;
+  outline-offset: 3px;
+}
+
+@media (max-width: 31rem) {
+  .venue-contact-entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .venue-contact-link {
+    flex: 1 1 auto;
+  }
+}
+
 @media (max-width: 60rem) {
   .venue-section {
     align-items: start;

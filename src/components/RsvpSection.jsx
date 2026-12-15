@@ -15,6 +15,7 @@ import doveStill from '../assets/blessings/dove-still.webp';
 import RsvpAcceptCelebration from './RsvpAcceptCelebration';
 import { getInvitationAnchor } from './InvitationLayer';
 import './CornerFlowerMotifs.css';
+import './GoldLightSweep.css';
 import './RsvpSection.css';
 
 function GuestsIcon() {
@@ -870,7 +871,7 @@ export default function RsvpSection({ isActive = true }) {
                           <div className="rsvp-card-actions">
                             <button
                               type="button"
-                              className="rsvp-pill-btn rsvp-pill-btn--gold"
+                              className="rsvp-pill-btn rsvp-pill-btn--gold rsvp-pill-btn--accept gold-light-sweep"
                               onClick={handleAccept}
                               disabled={viewMode !== 'invite'}
                             >

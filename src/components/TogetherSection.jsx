@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import illustration from '../assets/together-and-forever.webp';
+import couplePhoto from '../assets/together-couple.webp';
 import { getInvitationAnchor } from './InvitationLayer';
 import './TogetherSection.css';
 
@@ -60,7 +60,7 @@ export default function TogetherSection({ isActive }) {
 
       <div className="together-portrait">
         <p className="together-name together-name-bride">Jenifer Smith</p>
-        <div className="together-artwork" role="img" aria-label="A bride and groom surrounded by flowering branches and waves">
+        <div className="together-artwork">
           {['stems', 'upper-left', 'upper-right', 'lower-right'].map((part) => (
             <img
               className={`together-artwork-frame together-frame-${part}`}
@@ -71,11 +71,14 @@ export default function TogetherSection({ isActive }) {
               key={part}
             />
           ))}
-          {['couple', 'left-branch', 'right-branch', 'waves'].map((layer) => (
-            <div className={`together-artwork-layer together-artwork-${layer}`} key={layer}>
-              <img src={illustration} alt="" width="736" height="736" />
-            </div>
-          ))}
+          <div className="together-artwork-photo">
+            <img
+              src={couplePhoto}
+              alt="Jenifer Smith and Stephen Marthin smiling together in a rose garden"
+              width="800"
+              height="800"
+            />
+          </div>
         </div>
         <p className="together-name together-name-groom">Stephen Marthin</p>
       </div>

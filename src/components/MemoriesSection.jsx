@@ -72,7 +72,7 @@ const memories = [
   },
 ];
 
-export default function MemoriesSection({ isActive }) {
+export default function MemoriesSection({ isActive, isInteractionHeld }) {
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
   const touchStartRef = useRef(null);
@@ -86,7 +86,7 @@ export default function MemoriesSection({ isActive }) {
   const memory = memories[scene.index];
   const previous = memories[scene.previous];
   const hasNextScene = scene.index < memories.length - 1;
-  const isPlaying = isActive && canAutoplay && isPageVisible && !isPaused;
+  const isPlaying = isActive && canAutoplay && isPageVisible && !isPaused && !isInteractionHeld;
 
   useEffect(() => {
     function updatePageVisibility() {
@@ -101,10 +101,23 @@ export default function MemoriesSection({ isActive }) {
     const section = sectionRef.current;
     const stage = stageRef.current;
     const anchor = getInvitationAnchor(section);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let doorProgress;
     setScrollAnchor(anchor);
 
     function updateScene() {
       const { top } = anchor.getBoundingClientRect();
+      if (!reducedMotion.matches) {
+        // Let the scroll part the doors, then finish the reveal once the story settles at the top.
+        const hasArrived = top <= 1;
+        const approach = Math.min(1, Math.max(0, 1 - top / (window.innerHeight * 0.36)));
+        const progress = hasArrived ? 1 : 0.55 * approach * approach * (3 - 2 * approach);
+        if (progress !== doorProgress) {
+          doorProgress = progress;
+          stage.toggleAttribute('data-doors-arrived', hasArrived);
+          stage.style.setProperty('--memories-door-open', progress);
+        }
+      }
       const next = Math.min(memories.length - 1, Math.max(0, Math.round(-top / stage.offsetHeight)));
       if (pendingSwipeRef.current?.index === next) {
         pendingSwipeRef.current = null;
@@ -122,10 +135,12 @@ export default function MemoriesSection({ isActive }) {
     const resizeObserver = new ResizeObserver(measureStage);
     resizeObserver.observe(stage);
     window.addEventListener('scroll', updateScene, { passive: true });
+    reducedMotion.addEventListener('change', updateScene);
     measureStage();
     return () => {
       resizeObserver.disconnect();
       window.removeEventListener('scroll', updateScene);
+      reducedMotion.removeEventListener('change', updateScene);
     };
   }, []);
 
@@ -262,6 +277,7 @@ export default function MemoriesSection({ isActive }) {
         onPointerUp={handlePointerUp}
         onPointerCancel={clearTouch}
       >
+        <div className="memories-doors" aria-hidden="true" />
         <h2 id="memories-title">The Story of Us</h2>
         <div className="memories-scene-indicator" data-playing={isPlaying}>
           <ol aria-label="Story scenes">

@@ -17,6 +17,7 @@ import doveStill from '../assets/blessings/dove-still.webp';
 import fountainMotion from '../assets/blessings/fountain-motion.webp';
 import fountainStill from '../assets/blessings/fountain-still.webp';
 import { getInvitationAnchor } from './InvitationLayer';
+import './GoldLightSweep.css';
 import './BlessingsSection.css';
 
 const INITIAL_BLESSINGS = [
@@ -518,7 +519,7 @@ export default function BlessingsSection({ isActive }) {
       <div className="blessings-stage-grid">
         <button
           type="button"
-          className="blessings-stage-btn blessings-stage-btn--send"
+          className="blessings-stage-btn blessings-stage-btn--send gold-light-sweep"
           aria-label="Send your Blessings"
           onClick={handleOpenSend}
         >
@@ -533,7 +534,7 @@ export default function BlessingsSection({ isActive }) {
 
         <button
           type="button"
-          className="blessings-stage-btn blessings-stage-btn--wall"
+          className="blessings-stage-btn blessings-stage-btn--wall gold-light-sweep"
           aria-label={`All Blessings (${blessings.length} wishes)`}
           onClick={() => setIsWallOpen(true)}
         >

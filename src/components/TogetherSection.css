@@ -87,34 +87,21 @@
   transform-origin: var(--bloom-center);
 }
 
-.together-artwork-layer {
+.together-artwork-photo {
   position: absolute;
-  inset: 15% 22% 19% 12%;
+  inset: 10% 13% 12% 7%;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: inset 0 0 24px rgba(8, 16, 21, 0.25);
 }
 
-.together-artwork-layer img {
+.together-artwork-photo img {
   display: block;
   width: 100%;
-  height: auto;
-}
-
-/* The adjoining clips let the branches and waves reveal independently. */
-.together-artwork-couple img {
-  clip-path: polygon(26% 0, 72% 0, 72% 55%, 100% 55%, 100% 76%, 0 76%, 0 73%, 26% 73%);
-}
-
-.together-artwork-left-branch img {
-  clip-path: polygon(0 0, 26% 0, 26% 73%, 0 73%);
-  transform-origin: 26% 73%;
-}
-
-.together-artwork-right-branch img {
-  clip-path: inset(0 0 45% 72%);
-  transform-origin: 90% 55%;
-}
-
-.together-artwork-waves img {
-  clip-path: inset(76% 0 0);
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  filter: saturate(0.95) brightness(0.98);
 }
 
 .together-date {
@@ -195,7 +182,7 @@
   }
 
   .together-section[data-reveal='visible'] h2 {
-    animation: together-write-title 1500ms 4300ms linear both;
+    animation: together-write-title 1500ms 2750ms linear both;
   }
 
   .together-section[data-reveal='visible'] .together-frame-stems {
@@ -206,33 +193,13 @@
     animation: together-wreath-bloom 500ms var(--bloom-delay) ease-out both;
   }
 
-  /* Finish the wreath before revealing the illustration inside it. */
-  .together-section[data-reveal='visible'] .together-artwork-couple {
-    animation: together-rise 550ms 1950ms ease-out both;
-  }
-
-  .together-artwork-left-branch {
-    --branch-delay: 3150ms;
-  }
-
-  .together-artwork-right-branch {
-    --branch-delay: 3250ms;
-  }
-
-  .together-section[data-reveal='visible'] :is(.together-artwork-left-branch, .together-artwork-right-branch) {
-    animation: together-branch-reveal 550ms var(--branch-delay) ease-out both;
-  }
-
-  .together-section[data-reveal='visible'] :is(.together-artwork-left-branch, .together-artwork-right-branch) img {
-    animation: together-branch-grow 550ms var(--branch-delay) ease-out both;
-  }
-
-  .together-section[data-reveal='visible'] .together-artwork-waves {
-    animation: together-wave-reveal 650ms 2500ms ease-in-out both;
+  /* Finish the wreath before revealing the couple portrait inside it. */
+  .together-section[data-reveal='visible'] .together-artwork-photo {
+    animation: together-photo-reveal 700ms 1750ms ease-out both;
   }
 
   .together-section[data-reveal='visible'] .together-date {
-    animation: together-rise 500ms 3800ms ease-out both;
+    animation: together-rise 500ms 2400ms ease-out both;
   }
 }
 
@@ -241,19 +208,9 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes together-branch-reveal {
-  from { opacity: 0; clip-path: inset(75% 0 0); }
-  to { opacity: 1; clip-path: inset(0); }
-}
-
-@keyframes together-branch-grow {
-  from { transform: scale(0.8) rotate(-3deg); }
-  to { transform: scale(1) rotate(0); }
-}
-
-@keyframes together-wave-reveal {
-  from { opacity: 0; clip-path: inset(0 100% 0 0); }
-  to { opacity: 1; clip-path: inset(0); }
+@keyframes together-photo-reveal {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 @keyframes together-wreath-grow {

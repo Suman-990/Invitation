@@ -376,6 +376,38 @@
   box-shadow: 0 4px 14px rgba(105, 67, 17, 0.28);
 }
 
+.rsvp-pill-btn--accept {
+  --gold-sweep-delay: 1.35s;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #a87335;
+  background:
+    linear-gradient(to bottom, #fff6d57a, transparent 46%, #ad6a241f),
+    linear-gradient(115deg, #d49c4f, #ffe8ae 38%, #f3cb7c 67%, #c78c3d);
+  color: #301c08;
+  text-shadow: none;
+  font-weight: 750;
+  box-shadow: inset 0 0 0 2px #ffefbd9c, inset 0 -2px #94551b63, 0 3px 10px #80501970, 0 0 0.75rem #e3a44065;
+}
+
+.rsvp-pill-btn--accept > :is(svg, span) {
+  position: relative;
+  z-index: 1;
+}
+
+.rsvp-section[data-env-phase='opened'] .rsvp-pill-btn--accept:enabled::after {
+  animation-play-state: running;
+}
+
+.rsvp-pill-btn--accept:is(:hover, :focus-visible) {
+  box-shadow: inset 0 0 0 2px #fff4ccb5, inset 0 -2px #94551b63, 0 3px 12px #80501980, 0 0 1rem #e3a4409c;
+}
+
+.rsvp-pill-btn--accept:focus-visible {
+  outline: 2px solid #653f1b;
+  outline-offset: 2px;
+}
+
 .rsvp-pill-btn--cream {
   background: url('../assets/rsvp/rsvp-btn-cream.webp') center / 100% 100% no-repeat;
   color: #573d27;

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import IntroScreen from './components/IntroScreen';
 import HeroSection from './components/HeroSection';
 import FallingLeaves from './components/FallingLeaves';
@@ -12,6 +12,7 @@ import RsvpSection from './components/RsvpSection';
 import BlessingsSection from './components/BlessingsSection';
 import ThankYouSection from './components/ThankYouSection';
 import InvitationLayer from './components/InvitationLayer';
+import useIdleSectionScroll from './components/useIdleSectionScroll';
 import './App.css';
 
 const sections = [
@@ -29,6 +30,8 @@ const sections = [
 
 export default function App() {
   const [isIntroOpen, setIsIntroOpen] = useState(true);
+  const layersRef = useRef(null);
+  const isInteractionHeld = useIdleSectionScroll(layersRef, !isIntroOpen);
 
   return (
     <main className="invitation-app-root">
@@ -41,10 +44,10 @@ export default function App() {
       {/* Falling leaves / sakura petals atmospheric background */}
       <FallingLeaves active={!isIntroOpen} />
 
-      <div className="invitation-layers">
+      <div className="invitation-layers" ref={layersRef}>
         {sections.map(({ id, View, snap, uncover }, index) => (
           <InvitationLayer key={id} id={id} order={sections.length - index} snap={snap} uncover={uncover}>
-            <View isActive={!isIntroOpen} />
+            <View isActive={!isIntroOpen} isInteractionHeld={isInteractionHeld} />
           </InvitationLayer>
         ))}
       </div>
