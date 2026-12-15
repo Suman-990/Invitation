@@ -225,7 +225,6 @@ export default function IntroScreen({ isOpen, onOpen }) {
       {/* Warm twilight atmosphere behind the door */}
       <div className="intro-ambient-backdrop" aria-hidden="true" />
 
-      <div className="intro-garden-path" aria-hidden="true" />
       <div className="intro-garden-border" aria-hidden="true">
         {['top-left', 'top-right', 'bottom-left', 'bottom-right'].map(corner => (
           <span key={corner} className={`intro-garden-corner intro-garden-${corner}`} />

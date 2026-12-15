@@ -1,6 +1,7 @@
 /* Fullscreen Intro Door Entrance Overlay */
 
 .intro-screen-overlay {
+  --entrance-height: min(63dvh, 99vw);
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -11,8 +12,7 @@
   align-content: center;
   justify-items: center;
   gap: clamp(0.3rem, 1.15dvh, 0.8rem);
-  background: var(--invitation-pattern),
-    radial-gradient(ellipse at 50% 45%, #104150 0%, #082833 47%, #041319 85%);
+  background: #082833 url('../assets/intro/garden-backdrop.webp') center bottom / cover no-repeat;
   overflow: hidden;
   user-select: none;
   touch-action: none;
@@ -324,7 +324,6 @@
 
 .intro-garden-entrance {
   position: relative;
-  --entrance-height: min(63dvh, 99vw);
 }
 
 .intro-garden-scenery {
@@ -378,18 +377,6 @@
   filter: drop-shadow(0 0 0.8rem #efac588c);
 }
 
-.intro-garden-path {
-  position: absolute;
-  inset: auto 0 0;
-  height: clamp(7rem, 23dvh, 17rem);
-  background:
-    radial-gradient(ellipse at 50% 28%, #fac7772e, transparent 57%),
-    radial-gradient(ellipse at 50% 15%, transparent 15%, #041319ab 100%),
-    url('../assets/intro/garden-path.webp') center bottom / auto 100% repeat-x;
-  mask-image: linear-gradient(transparent, #000 37%);
-  pointer-events: none;
-}
-
 .intro-garden-enter {
   z-index: 5;
   width: clamp(11rem, 31dvh, 18.5rem);
@@ -416,8 +403,26 @@
 }
 
 @media (max-width: 36rem) and (orientation: portrait) {
-  .intro-garden-entrance {
+  .intro-screen-overlay {
     --entrance-height: min(62dvh, 107vw);
+    grid-template-rows: minmax(max-content, calc(84dvh - var(--entrance-height))) var(--entrance-height) minmax(0, 1fr);
+    align-content: start;
+    row-gap: 0;
+  }
+
+  .intro-garden-heading {
+    align-self: center;
+  }
+
+  .intro-floor-shadow {
+    bottom: -1%;
+    width: 92%;
+    height: 5%;
+  }
+
+  .intro-garden-enter {
+    align-self: start;
+    margin-top: clamp(0.45rem, 1.4dvh, 0.85rem);
   }
 }
 
@@ -428,7 +433,7 @@
 }
 
 @media (max-height: 32rem) {
-  .intro-garden-entrance {
+  .intro-screen-overlay {
     --entrance-height: min(52dvh, 92vw);
   }
 
@@ -450,20 +455,6 @@
 }
 
 @media (min-width: 60rem) {
-  .intro-garden-path {
-    width: min(100%, 62rem);
-    margin-inline: auto;
-    height: clamp(7rem, 23dvh, 15rem);
-    background:
-      radial-gradient(ellipse at 50% 35%, #efb96b30, transparent 58%),
-      linear-gradient(to bottom, #07192025, #0719208c),
-      url('../assets/intro/garden-path.webp') center bottom / 100% auto no-repeat;
-    mask-image:
-      linear-gradient(transparent, #000 45%),
-      radial-gradient(ellipse 50% 92% at 50% 75%, #000 55%, transparent 100%);
-    mask-composite: intersect;
-  }
-
   .intro-garden-entrance::before {
     content: '';
     position: absolute;

@@ -31,7 +31,7 @@ const CONTACTS = [
   {
     id: 'bride',
     name: 'Robert Smith',
-    role: "Bride's family",
+    role: "Bride's father",
     phone: '+1 707 555 0148',
     tel: '+17075550148',
     frame: cardLeftFrame,
@@ -39,7 +39,7 @@ const CONTACTS = [
   {
     id: 'groom',
     name: 'Thomas Marthin',
-    role: "Groom's family",
+    role: "Groom's father",
     phone: '+1 707 555 0192',
     tel: '+17075550192',
     frame: cardRightFrame,

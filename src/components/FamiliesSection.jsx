@@ -4,9 +4,12 @@ import groomFamily from '../assets/families/_ (2).jpeg';
 import crest from '../assets/families/crest.webp';
 import familySeparator from '../assets/families/family-separator.webp';
 import detailFrame from '../assets/families/detail-frame.webp';
-import fatherIcon from '../assets/families/detail-father.webp';
-import motherIcon from '../assets/families/detail-mother.webp';
-import siblingsIcon from '../assets/families/detail-siblings.webp';
+import brideFatherPhoto from '../assets/families/bride-father.webp';
+import brideMotherPhoto from '../assets/families/bride-mother.webp';
+import brideSiblingsPhoto from '../assets/families/bride-siblings.webp';
+import groomFatherPhoto from '../assets/families/groom-father.webp';
+import groomMotherPhoto from '../assets/families/groom-mother.webp';
+import groomSiblingsPhoto from '../assets/families/groom-siblings.webp';
 import detailFlourish from '../assets/families/detail-flourish.webp';
 import { getInvitationAnchor } from './InvitationLayer';
 import './FamiliesSection.css';
@@ -18,7 +21,11 @@ const families = [
     photo: brideFamily,
     alt: 'Illustrated portrait of the bride’s family',
     introduction: 'The family whose love helped shape her journey.',
-    memberNames: { father: '', mother: '', siblings: '' },
+    members: {
+      father: { name: 'Robert Smith', photo: brideFatherPhoto },
+      mother: { name: 'Claire Smith', photo: brideMotherPhoto },
+      siblings: { name: 'Hannah & Luke Smith', photo: brideSiblingsPhoto },
+    },
   },
   {
     id: 'groom',
@@ -26,14 +33,18 @@ const families = [
     photo: groomFamily,
     alt: 'Illustrated portrait of the groom’s family',
     introduction: 'The family that’s stood by him through every season.',
-    memberNames: { father: '', mother: '', siblings: '' },
+    members: {
+      father: { name: 'Thomas Marthin', photo: groomFatherPhoto },
+      mother: { name: 'Laura Marthin', photo: groomMotherPhoto },
+      siblings: { name: 'Olivia & Ethan Marthin', photo: groomSiblingsPhoto },
+    },
   },
 ];
 
 const familyRoles = [
-  { id: 'father', label: 'Father', icon: fatherIcon },
-  { id: 'mother', label: 'Mother', icon: motherIcon },
-  { id: 'siblings', label: 'Siblings', icon: siblingsIcon },
+  { id: 'father', label: 'Father' },
+  { id: 'mother', label: 'Mother' },
+  { id: 'siblings', label: 'Siblings' },
 ];
 
 function RevealedText({ text, delay = 0 }) {
@@ -102,7 +113,7 @@ export default function FamiliesSection() {
   return (
     <section
       ref={section}
-      className={`families-section${hasEntered ? ' families-entered' : ''}`}
+      className={`families-section${hasEntered ? ' families-entered' : ''}${selectedFamily ? ' families-section--details' : ''}`}
       aria-labelledby="families-title"
       onKeyDown={(event) => {
         if (selectedFamily && event.key === 'Escape') {
@@ -125,28 +136,39 @@ export default function FamiliesSection() {
           </header>
 
           <div className="families-detail">
-            <div className="families-detail-stage">
-              <div className="families-detail-portrait">
-                <div className={`families-detail-photo families-detail-photo--${selectedFamily.id}`}>
-                  <img src={selectedFamily.photo} alt={selectedFamily.alt} width="736" height="736" />
+            <div className="families-detail-scroll" role="region" aria-label="Family details" tabIndex={0}>
+              <div className="families-detail-stage">
+                <div className="families-detail-portrait">
+                  <div className={`families-detail-photo families-detail-photo--${selectedFamily.id}`}>
+                    <img src={selectedFamily.photo} alt={selectedFamily.alt} width="736" height="736" />
+                  </div>
+                  <img className="families-detail-frame" src={detailFrame} alt="" width="694" height="419" />
+                  <span className="families-frame-blooms" aria-hidden="true" />
                 </div>
-                <img className="families-detail-frame" src={detailFrame} alt="" width="694" height="419" />
-                <span className="families-frame-blooms" aria-hidden="true" />
               </div>
+
+              <section className="families-members" aria-labelledby="families-members-title">
+                <h3 id="families-members-title">Family Members</h3>
+                <ul>
+                  {familyRoles.flatMap(({ id, label }) => {
+                    const entries = [selectedFamily.members[id]].flat().filter(Boolean);
+                    return entries.map((member, index) => (
+                      <li key={`${id}-${index}`}>
+                        <img
+                          src={member.photo}
+                          alt={`Portrait of ${member.name}`}
+                          width="512"
+                          height="512"
+                        />
+                        <span>{label}</span>
+                        <span className="families-member-name">{member.name}</span>
+                      </li>
+                    ));
+                  })}
+                </ul>
+              </section>
             </div>
 
-            <section className="families-members" aria-labelledby="families-members-title">
-              <h3 id="families-members-title">Family Members</h3>
-              <ul>
-                {familyRoles.map(({ id, label, icon }) => (
-                  <li key={id}>
-                    <img src={icon} alt="" />
-                    <span>{label}</span>
-                    <span className="families-member-name">{selectedFamily.memberNames[id] || 'Name to be added'}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
             <footer className="families-detail-footer">
               <img src={detailFlourish} alt="" />
               <button

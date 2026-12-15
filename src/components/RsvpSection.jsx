@@ -807,6 +807,7 @@ export default function RsvpSection({ isActive = true }) {
       data-env-phase={envPhase}
       data-view={viewMode}
     >
+      <div className="rsvp-background-pattern" aria-hidden="true" />
       <img className="rsvp-corner rsvp-corner--tl" src={cornerLeft} alt="" aria-hidden="true" />
       <img className="rsvp-corner rsvp-corner--tr" src={cornerRight} alt="" aria-hidden="true" />
       <img className="rsvp-corner rsvp-corner--bl" src={cornerLeft} alt="" aria-hidden="true" />
