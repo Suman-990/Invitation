@@ -317,10 +317,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .invitation-app-root > .memories-section {
-    scroll-snap-align: none;
-  }
-
   .memories-scroll-stop {
     scroll-snap-align: start;
     scroll-snap-stop: always;

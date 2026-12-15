@@ -160,18 +160,31 @@
   top: var(--wing-clearance);
   left: 0;
   width: clamp(11rem, 17vw, 18rem);
+  padding: 0;
+  border: 0;
+  background: none;
   pointer-events: auto;
-  cursor: default;
+  cursor: pointer;
   transition: filter 250ms ease;
 }
 
-.blessing-carrier:hover {
+.blessing-carrier:hover,
+.blessing-carrier:focus-visible {
   z-index: 20;
   filter: drop-shadow(0 0 18px #f5d28f55);
 }
 
+.blessing-carrier:focus-visible {
+  left: 50%;
+  /* The moving carrier can be offscreen when reached by Tab. */
+  transform: translate(-50%, 2rem) !important;
+  outline: 2px solid var(--blessings-gold-bright);
+  outline-offset: 4px;
+}
+
 .blessing-plaque-wrap {
   position: relative;
+  display: block;
   width: 100%;
   aspect-ratio: 307 / 210;
   transform-origin: 29.7% 1.9%;
@@ -204,9 +217,14 @@
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .blessing-plaque-author {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font: 600 clamp(0.54rem, min(0.9vw, 1.5svh), 0.78rem)/1.1 'Cormorant Garamond', Georgia, serif;
   color: var(--blessings-muted);
   letter-spacing: 0.03em;
@@ -220,7 +238,6 @@
   width: 52%;
   aspect-ratio: 480 / 512;
   transform: translate(-94.167%, -55.664%);
-  pointer-events: none;
 }
 
 .blessing-dove-img {
@@ -400,6 +417,11 @@
   font-style: italic;
 }
 
+.blessings-word-limit-error {
+  color: #8a3027;
+  font: 500 0.7rem/1.3 'Montserrat', sans-serif;
+}
+
 .blessings-submit-btn {
   position: relative;
   display: grid;
@@ -417,12 +439,17 @@
   transition: transform 180ms ease, filter 180ms ease;
 }
 
-.blessings-submit-btn:hover {
+.blessings-submit-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.blessings-submit-btn:enabled:hover {
   transform: translateY(-1px);
   filter: brightness(1.06);
 }
 
-.blessings-submit-btn:active {
+.blessings-submit-btn:enabled:active {
   transform: translateY(0);
 }
 
@@ -534,6 +561,7 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .blessings-wall-author {
@@ -603,6 +631,11 @@
   backdrop-filter: blur(4px);
 }
 
+.blessings-modal-backdrop:has(> .blessings-modal-panel--form) {
+  align-items: safe center;
+  overflow-y: auto;
+}
+
 .blessings-modal-panel {
   width: min(92vw, 27.5rem);
   animation: blessings-modal-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -612,6 +645,74 @@
   width: min(94vw, 34rem);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
+}
+
+.blessings-reader {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1.25rem;
+  border: 0;
+  background: transparent;
+}
+
+.blessings-reader[open] {
+  display: grid;
+  place-items: center;
+}
+
+.blessings-reader::backdrop {
+  background: #060b0fa8;
+  backdrop-filter: blur(3px);
+}
+
+.blessings-reader-letter {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.65rem;
+  width: min(100%, 31rem);
+  max-height: min(38rem, calc(100svh - 2.5rem));
+  padding: clamp(1.6rem, 5vw, 2.25rem);
+  text-align: center;
+  animation-name: blessings-letter-open;
+}
+
+.blessings-reader-letter .blessings-panel-title {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.blessings-reader-letter :is(.blessings-modal-close, .blessings-reader-message):focus-visible {
+  outline: 2px solid #92531a;
+  outline-offset: 2px;
+}
+
+.blessings-reader-message {
+  width: 100%;
+  margin: 0.25rem 0 0;
+  overflow: auto;
+  scrollbar-gutter: stable both-edges;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font: italic 500 clamp(1.2rem, 4.5vw, 1.65rem)/1.4 'Cormorant Garamond', Georgia, serif;
+}
+
+@keyframes blessings-letter-open {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96, 0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes blessings-modal-enter {
@@ -678,8 +779,42 @@
   max-height: 60svh;
   list-style: none;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
   display: grid;
   gap: 0.75rem;
+}
+
+:is(.blessings-reader-message, .blessings-modal-list) {
+  scrollbar-width: thin;
+  scrollbar-color: #96672d #ead3ad;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  @media (forced-colors: none) {
+    :is(.blessings-reader-message, .blessings-modal-list) {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+
+    :is(.blessings-reader-message, .blessings-modal-list)::-webkit-scrollbar {
+      width: 0.7rem;
+    }
+
+    :is(.blessings-reader-message, .blessings-modal-list)::-webkit-scrollbar-track {
+      border-radius: 999px;
+      background: #ead3ad;
+    }
+
+    :is(.blessings-reader-message, .blessings-modal-list)::-webkit-scrollbar-thumb {
+      border: 2px solid #ead3ad;
+      border-radius: 999px;
+      background: linear-gradient(to right, #96672d, #b0803e);
+    }
+
+    :is(.blessings-reader-message, .blessings-modal-list)::-webkit-scrollbar-thumb:hover {
+      background: #835522;
+    }
+  }
 }
 
 .blessings-modal-item {
@@ -691,6 +826,7 @@
   display: block;
   overflow: visible;
   -webkit-line-clamp: unset;
+  white-space: pre-wrap;
 }
 
 /* Send Blessings Dove Flight */

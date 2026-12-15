@@ -11,7 +11,21 @@ import VenueSection from './components/VenueSection';
 import RsvpSection from './components/RsvpSection';
 import BlessingsSection from './components/BlessingsSection';
 import ThankYouSection from './components/ThankYouSection';
+import InvitationLayer from './components/InvitationLayer';
 import './App.css';
+
+const sections = [
+  { id: 'hero', View: HeroSection },
+  { id: 'together', View: TogetherSection, snap: 'always', uncover: true },
+  { id: 'memories', View: MemoriesSection, snap: 'none', uncover: true },
+  { id: 'gallery', View: GallerySection, uncover: true },
+  { id: 'families', View: FamiliesSection },
+  { id: 'countdown', View: CountdownSection, snap: 'always', uncover: true },
+  { id: 'venue', View: VenueSection },
+  { id: 'rsvp', View: RsvpSection },
+  { id: 'blessings', View: BlessingsSection },
+  { id: 'thankyou', View: ThankYouSection, uncover: true },
+];
 
 export default function App() {
   const [isIntroOpen, setIsIntroOpen] = useState(true);
@@ -27,22 +41,13 @@ export default function App() {
       {/* Falling leaves / sakura petals atmospheric background */}
       <FallingLeaves active={!isIntroOpen} />
 
-      <HeroSection isActive={!isIntroOpen} />
-
-      <TogetherSection isActive={!isIntroOpen} />
-      <MemoriesSection isActive={!isIntroOpen} />
-      <GallerySection isActive={!isIntroOpen} />
-      <FamiliesSection />
-      <CountdownSection isActive={!isIntroOpen} />
-
-      <VenueSection isActive={!isIntroOpen} />
-
-      <RsvpSection isActive={!isIntroOpen} />
-
-      <BlessingsSection isActive={!isIntroOpen} />
-
-      {/* THANK YOU */}
-      <ThankYouSection />
+      <div className="invitation-layers">
+        {sections.map(({ id, View, snap, uncover }, index) => (
+          <InvitationLayer key={id} id={id} order={sections.length - index} snap={snap} uncover={uncover}>
+            <View isActive={!isIntroOpen} />
+          </InvitationLayer>
+        ))}
+      </div>
     </main>
   );
 }

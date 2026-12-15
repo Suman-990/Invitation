@@ -402,10 +402,6 @@ html.gallery-free-scroll {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .invitation-app-root > .gallery-section {
-    scroll-snap-align: start;
-  }
-
   .gallery-stage[data-in-view='true'] .gallery-chevrons span,
   .gallery-section[data-in-view='true'] .gallery-chevrons span {
     animation: gallery-chevron-bob 1.8s ease-in-out infinite;

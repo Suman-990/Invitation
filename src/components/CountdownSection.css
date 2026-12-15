@@ -188,12 +188,6 @@
   mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 95%, transparent);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .wedding-swing-section {
-    scroll-snap-stop: always;
-  }
-}
-
 .wedding-swing-section::before,
 .wedding-swing-section::after {
   position: absolute;

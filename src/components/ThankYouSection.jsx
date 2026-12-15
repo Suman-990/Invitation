@@ -1,13 +1,77 @@
-import React from 'react';
+import React, { useId, useLayoutEffect, useRef } from 'react';
+import bottomLeftPeacock from '../assets/thankyou/peacock-bottom-left.json';
+import topRightPeacock from '../assets/thankyou/peacock-top-right.json';
+import { getInvitationAnchor } from './InvitationLayer';
 import './ThankYouSection.css';
 
+function PeacockArt({ position, height, paths }) {
+  const goldId = useId();
+  const gold = `url(#${goldId})`;
+
+  return (
+    <svg
+      className={`thankyou-peacock thankyou-peacock--${position}`}
+      viewBox={`0 0 736 ${height}`}
+      width="736"
+      height={height}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <linearGradient id={goldId} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="736" y2={height}>
+          <stop stopColor="#b78138" />
+          <stop offset="0.34" stopColor="#edce88" />
+          <stop offset="0.56" stopColor="#bc8b45" />
+          <stop offset="0.75" stopColor="#e2bb6f" />
+          <stop offset="1" stopColor="#98642d" />
+        </linearGradient>
+      </defs>
+      <g fill={gold} fillRule="evenodd" stroke={gold} strokeWidth="2.4" strokeLinejoin="round">
+        {paths.map(([delay, duration, outline], index) => (
+          <path
+            key={index}
+            d={outline}
+            pathLength="1"
+            style={{ '--peacock-draw-delay': `${delay}ms`, '--peacock-draw-duration': `${duration}ms` }}
+          />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
 export default function ThankYouSection() {
+  const sectionRef = useRef(null);
+
+  useLayoutEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+
+    const section = sectionRef.current;
+    const anchor = getInvitationAnchor(section);
+    const viewportRatio = Math.min(1, window.innerHeight / anchor.offsetHeight);
+    const enterThreshold = viewportRatio * 0.35;
+    const exitThreshold = viewportRatio * 0.05;
+    section.dataset.peacockReveal = 'pending';
+
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      if (!entry.isIntersecting || entry.intersectionRatio <= exitThreshold) {
+        section.dataset.peacockReveal = 'pending';
+      } else if (entry.intersectionRatio >= enterThreshold) {
+        section.dataset.peacockReveal = 'visible';
+      }
+    }, { threshold: [0, exitThreshold, enterThreshold] });
+
+    observer.observe(anchor);
+    return () => observer.disconnect();
+  }, []);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="thankyou-section" id="thankyou" aria-label="Thank You and Blessings">
+    <footer className="thankyou-section" ref={sectionRef} aria-label="Thank You and Blessings">
       {/* Ambient background glow and stardust */}
       <div className="thankyou-ambient-glow" aria-hidden="true" />
       <div className="thankyou-stardust" aria-hidden="true">
@@ -16,6 +80,8 @@ export default function ThankYouSection() {
         <span className="star star-3" />
         <span className="star star-4" />
       </div>
+      <PeacockArt position="bottom-left" height={1192} paths={bottomLeftPeacock} />
+      <PeacockArt position="top-right" height={962} paths={topRightPeacock} />
 
       <div className="thankyou-content-card">
         {/* Pre-title */}
@@ -48,15 +114,6 @@ export default function ThankYouSection() {
 
         {/* Wedding Monogram / Hashtag */}
         <div className="thankyou-hashtag">#JeniferAndStephen2029</div>
-
-        {/* Ornate Gold Footer Border from ending footer gold border.png */}
-        <div className="thankyou-footer-border-wrapper">
-          <img
-            src="/footer-gold-border.png"
-            alt="Golden Ornate Border"
-            className="thankyou-gold-footer-border"
-          />
-        </div>
 
         {/* Back to Top Navigation Action */}
         <button

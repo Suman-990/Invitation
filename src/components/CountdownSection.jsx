@@ -13,6 +13,7 @@ import rightLanterns from '../assets/families/right-lanterns.webp';
 import butterflyFlourish from '../assets/countdown/garden-butterfly-flourish.webp';
 import WeddingSwing from './WeddingSwing';
 import CurtainReveal from './CurtainReveal';
+import { getInvitationAnchor } from './InvitationLayer';
 import './CountdownSection.css';
 
 // The main invitation lists July 24, 2029 at 5 p.m. in Hopland, California.
@@ -50,7 +51,7 @@ export default function CountdownSection({ isActive }) {
         : entry.intersectionRatio >= 0.92);
     }, { threshold: [0.86, 0.92] });
 
-    observer.observe(sectionRef.current);
+    observer.observe(getInvitationAnchor(sectionRef.current));
     return () => observer.disconnect();
   }, [isActive]);
 
@@ -60,7 +61,7 @@ export default function CountdownSection({ isActive }) {
   const hourAngle = (now.getHours() % 12) * 30 + minutes / 2;
 
   return (
-    <section className="wedding-swing-section" id="countdown" aria-labelledby="countdown-title" ref={sectionRef}>
+    <section className="wedding-swing-section" aria-labelledby="countdown-title" ref={sectionRef}>
       <CurtainReveal isOpen={curtainsOpen} />
       <div className="wedding-garden-accents" aria-hidden="true">
         {curtainsOpen && (

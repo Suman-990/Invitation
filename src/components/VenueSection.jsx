@@ -10,6 +10,7 @@ import lanternsLeft from '../assets/venue/venue-lanterns-left.webp';
 import lanternsRight from '../assets/venue/venue-lanterns-right.webp';
 import VenueFlightAnimation from './VenueFlightAnimation';
 import VenueDirectionsFlight from './VenueDirectionsFlight';
+import { getInvitationAnchor } from './InvitationLayer';
 import './VenueSection.css';
 
 const VENUE_DETAILS = {
@@ -194,7 +195,7 @@ export default function VenueSection({ isActive = true }) {
       { threshold: [0.05, 0.35] },
     );
 
-    observer.observe(section);
+    observer.observe(getInvitationAnchor(section));
     return () => observer.disconnect();
   }, [isActive]);
 
@@ -250,7 +251,6 @@ export default function VenueSection({ isActive = true }) {
     <section
       ref={sectionRef}
       className="venue-section"
-      id="venue"
       aria-labelledby="venue-title"
       data-phase={phase}
     >

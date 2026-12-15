@@ -13,6 +13,7 @@ import cornerRight from '../assets/rsvp/rsvp-corner-right.webp';
 import doveMotion from '../assets/blessings/dove-motion.webp';
 import doveStill from '../assets/blessings/dove-still.webp';
 import RsvpAcceptCelebration from './RsvpAcceptCelebration';
+import { getInvitationAnchor } from './InvitationLayer';
 import './RsvpSection.css';
 
 function GuestsIcon() {
@@ -231,7 +232,7 @@ export default function RsvpSection({ isActive = true }) {
       { threshold: [0.05, 0.35] },
     );
 
-    observer.observe(section);
+    observer.observe(getInvitationAnchor(section));
     return () => {
       observer.disconnect();
       timelineRef.current?.kill();
@@ -802,7 +803,6 @@ export default function RsvpSection({ isActive = true }) {
     <section
       ref={sectionRef}
       className="rsvp-section"
-      id="rsvp"
       aria-labelledby="rsvp-title"
       data-env-phase={envPhase}
       data-view={viewMode}

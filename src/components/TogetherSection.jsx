@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import illustration from '../assets/together-and-forever.webp';
+import { getInvitationAnchor } from './InvitationLayer';
 import './TogetherSection.css';
 
 export default function TogetherSection({ isActive }) {
@@ -34,7 +35,7 @@ export default function TogetherSection({ isActive }) {
     }, { threshold });
 
     window.addEventListener('scroll', scheduleReveal, { passive: true });
-    observer.observe(section);
+    observer.observe(getInvitationAnchor(section));
     return () => {
       observer.disconnect();
       window.removeEventListener('scroll', scheduleReveal);
@@ -54,7 +55,7 @@ export default function TogetherSection({ isActive }) {
   }
 
   return (
-    <section id="together" className="together-section" ref={sectionRef} aria-labelledby="together-title">
+    <section className="together-section" ref={sectionRef} aria-labelledby="together-title">
       <div className="together-garland" aria-hidden="true">
         {[1, 0.76, 0.56, 0.4, 0.3, 0.25, 0.3, 0.4, 0.56, 0.76, 1].map((scale, index) => (
           <span

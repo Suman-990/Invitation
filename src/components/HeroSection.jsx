@@ -8,7 +8,7 @@ export default function HeroSection({ isActive }) {
   const [butterflyReplay, setButterflyReplay] = useState(0);
 
   return (
-    <section className="hero-section" id="hero" aria-labelledby="hero-title" inert={!isActive}>
+    <section className="hero-section" aria-labelledby="hero-title" inert={!isActive}>
       <div className="hero-art hero-garland hanging-garland" aria-hidden="true" />
       <div className="hero-art hero-canopy" aria-hidden="true" />
       <div className="hero-art hero-wall" aria-hidden="true" />

@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { getInvitationAnchor } from './InvitationLayer';
 import lanterns from '../assets/memories/lanterns.webp';
 import frame from '../assets/memories/photo-frame.webp';
 import frameFlowers from '../assets/memories/photo-frame-flowers.webp';
@@ -76,6 +78,7 @@ export default function MemoriesSection({ isActive }) {
   const touchStartRef = useRef(null);
   const pendingSwipeRef = useRef(null);
   const [isInView, setIsInView] = useState(false);
+  const [scrollAnchor, setScrollAnchor] = useState(null);
   const [canAutoplay, setCanAutoplay] = useState(false);
   const [isPaused, setIsPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [isPageVisible, setIsPageVisible] = useState(() => !document.hidden);
@@ -97,9 +100,11 @@ export default function MemoriesSection({ isActive }) {
   useEffect(() => {
     const section = sectionRef.current;
     const stage = stageRef.current;
+    const anchor = getInvitationAnchor(section);
+    setScrollAnchor(anchor);
 
     function updateScene() {
-      const { top } = section.getBoundingClientRect();
+      const { top } = anchor.getBoundingClientRect();
       const next = Math.min(memories.length - 1, Math.max(0, Math.round(-top / stage.offsetHeight)));
       if (pendingSwipeRef.current?.index === next) {
         pendingSwipeRef.current = null;
@@ -108,7 +113,9 @@ export default function MemoriesSection({ isActive }) {
     }
 
     function measureStage() {
-      section.style.setProperty('--memory-step', `${stage.offsetHeight}px`);
+      const step = `${stage.offsetHeight}px`;
+      section.style.setProperty('--memory-step', step);
+      anchor.style.setProperty('--memory-step', step);
       updateScene();
     }
 
@@ -129,15 +136,16 @@ export default function MemoriesSection({ isActive }) {
       return;
     }
 
+    const autoplayThreshold = 0.65 / memories.length;
     const observer = new IntersectionObserver(([entry]) => {
       setIsInView(entry.isIntersecting);
-      setCanAutoplay(entry.intersectionRatio >= 0.65);
+      setCanAutoplay(entry.intersectionRatio >= autoplayThreshold);
       if (!entry.isIntersecting) {
         setScene(current => current.previous === null ? current : { ...current, previous: null });
       }
-    }, { threshold: [0, 0.65] });
+    }, { threshold: [0, autoplayThreshold] });
 
-    observer.observe(stageRef.current);
+    observer.observe(getInvitationAnchor(sectionRef.current));
     return () => observer.disconnect();
   }, [isActive]);
 
@@ -146,7 +154,7 @@ export default function MemoriesSection({ isActive }) {
     const stage = stageRef.current;
     if (!section || !stage || !stage.offsetHeight) return;
 
-    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+    const sectionTop = getInvitationAnchor(section).getBoundingClientRect().top + window.scrollY;
     window.scrollTo({
       top: sectionTop + targetIndex * stage.offsetHeight,
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
@@ -329,9 +337,12 @@ export default function MemoriesSection({ isActive }) {
         </div>
       </div>
 
-      <div className="memories-scroll-track" aria-hidden="true">
-        {memories.map(memory => <div className="memories-scroll-stop" key={memory.dateTime} />)}
-      </div>
+      {scrollAnchor && createPortal(
+        <div className="memories-scroll-track" aria-hidden="true">
+          {memories.map(memory => <div className="memories-scroll-stop" key={memory.dateTime} />)}
+        </div>,
+        scrollAnchor,
+      )}
     </section>
   );
 }

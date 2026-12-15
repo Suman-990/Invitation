@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { getInvitationAnchor } from './InvitationLayer';
 import frame from '../assets/memories/photo-frame.webp';
 import frameFlowers from '../assets/memories/photo-frame-flowers.webp';
 import frameLeaves from '../assets/memories/photo-frame-leaves.webp';
@@ -125,7 +126,7 @@ export default function GallerySection({ isActive }) {
       { threshold: 0.05 },
     );
 
-    observer.observe(stage);
+    observer.observe(getInvitationAnchor(sectionRef.current));
     return () => observer.disconnect();
   }, [isActive]);
 
@@ -135,6 +136,7 @@ export default function GallerySection({ isActive }) {
     const viewport = viewportRef.current;
     const track = trackRef.current;
     if (!section || !stage || !viewport || !track) return undefined;
+    const anchor = getInvitationAnchor(section);
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
@@ -173,7 +175,7 @@ export default function GallerySection({ isActive }) {
 
         const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: section,
+            trigger: anchor,
             start: 'top top',
             end: 'bottom bottom',
             scrub: 1.15,
@@ -258,7 +260,7 @@ export default function GallerySection({ isActive }) {
     const scrollable = section.offsetHeight - stage.offsetHeight;
     if (scrollable <= 0) return;
 
-    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+    const sectionTop = getInvitationAnchor(section).getBoundingClientRect().top + window.scrollY;
     const ratio = galleryMoments.length > 1 ? index / (galleryMoments.length - 1) : 0;
 
     window.scrollTo({

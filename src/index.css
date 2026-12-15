@@ -24,13 +24,4 @@ html, body {
   html {
     scroll-snap-type: y mandatory;
   }
-
-  .invitation-app-root > section,
-  .invitation-app-root > footer {
-    scroll-snap-align: start;
-  }
-
-  .together-section {
-    scroll-snap-stop: always;
-  }
 }

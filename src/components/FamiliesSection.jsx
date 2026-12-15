@@ -8,6 +8,7 @@ import fatherIcon from '../assets/families/detail-father.webp';
 import motherIcon from '../assets/families/detail-mother.webp';
 import siblingsIcon from '../assets/families/detail-siblings.webp';
 import detailFlourish from '../assets/families/detail-flourish.webp';
+import { getInvitationAnchor } from './InvitationLayer';
 import './FamiliesSection.css';
 
 const families = [
@@ -80,7 +81,7 @@ export default function FamiliesSection() {
         observer.disconnect();
       }
     }, { threshold: 0.25 });
-    observer.observe(section.current);
+    observer.observe(getInvitationAnchor(section.current));
     return () => observer.disconnect();
   }, []);
 
@@ -102,7 +103,6 @@ export default function FamiliesSection() {
     <section
       ref={section}
       className={`families-section${hasEntered ? ' families-entered' : ''}`}
-      id="families"
       aria-labelledby="families-title"
       onKeyDown={(event) => {
         if (selectedFamily && event.key === 'Escape') {

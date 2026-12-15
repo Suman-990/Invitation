@@ -16,6 +16,7 @@ import doveMotion from '../assets/blessings/dove-motion.webp';
 import doveStill from '../assets/blessings/dove-still.webp';
 import fountainMotion from '../assets/blessings/fountain-motion.webp';
 import fountainStill from '../assets/blessings/fountain-still.webp';
+import { getInvitationAnchor } from './InvitationLayer';
 import './BlessingsSection.css';
 
 const INITIAL_BLESSINGS = [
@@ -72,6 +73,7 @@ const INITIAL_BLESSINGS = [
 ];
 
 const FLIGHT_LANES = [0, 1, 2];
+const BLESSING_WORD_LIMIT = 500;
 
 const AMBIENT_PETALS = [
   { id: 'bp1', src: petal1, className: 'blessings-petal blessings-petal--1' },
@@ -102,13 +104,19 @@ export default function BlessingsSection({ isActive }) {
   const [sendMode, setSendMode] = useState('form'); // 'form' | 'sending'
   const [lastSubmitted, setLastSubmitted] = useState(null);
   const [isWallOpen, setIsWallOpen] = useState(false);
+  const [openBlessing, setOpenBlessing] = useState(null);
+  const [keyboardCarrierFocused, setKeyboardCarrierFocused] = useState(false);
   const [isInView, setIsInView] = useState(false);
 
+  const readerRef = useRef(null);
   const sendFlightRigRef = useRef(null);
   const sendCarryCardRef = useRef(null);
   const sendDoveRef = useRef(null);
   const sendSealGlowRef = useRef(null);
   const sendTimelineRef = useRef(null);
+
+  const blessingWordCount = messageInput.match(/\S+/g)?.length ?? 0;
+  const isOverWordLimit = blessingWordCount > BLESSING_WORD_LIMIT;
 
   useEffect(() => {
     blessingsRef.current = blessings;
@@ -126,7 +134,7 @@ export default function BlessingsSection({ isActive }) {
       { threshold: 0.08 },
     );
 
-    observer.observe(section);
+    observer.observe(getInvitationAnchor(section));
     return () => observer.disconnect();
   }, [isActive]);
 
@@ -357,11 +365,16 @@ export default function BlessingsSection({ isActive }) {
     return () => media.revert();
   }, []);
 
+  useLayoutEffect(() => {
+    const reader = readerRef.current;
+    if (reader && !reader.open) reader.showModal();
+  }, [openBlessing]);
+
   useEffect(() => {
-    const shouldPlay = isActive && isInView;
+    const shouldPlay = isActive && isInView && !openBlessing && !keyboardCarrierFocused;
     flightPlayingRef.current = shouldPlay;
     flightTweenRef.current?.paused(!shouldPlay);
-  }, [isActive, isInView]);
+  }, [isActive, isInView, openBlessing, keyboardCarrierFocused]);
 
   function handleCarrierHover(isHovering) {
     flightTweenRef.current?.timeScale(isHovering ? 0.22 : 1);
@@ -383,7 +396,7 @@ export default function BlessingsSection({ isActive }) {
     event.preventDefault();
     const trimmedName = nameInput.trim();
     const trimmedMsg = messageInput.trim();
-    if (!trimmedName || !trimmedMsg) return;
+    if (!trimmedName || !trimmedMsg || isOverWordLimit) return;
 
     const newBlessing = {
       id: `b-user-${Date.now()}`,
@@ -403,7 +416,6 @@ export default function BlessingsSection({ isActive }) {
     <section
       className="blessings-section"
       ref={sectionRef}
-      id="blessings"
       aria-labelledby="blessings-title"
       data-in-view={isActive && isInView}
     >
@@ -442,16 +454,26 @@ export default function BlessingsSection({ isActive }) {
             {FLIGHT_LANES.map((index) => {
               const item = laneMessages[index];
               return (
-                <article
+                <button
                   key={index}
+                  type="button"
                   className={`blessing-carrier blessing-carrier--lane-${index}`}
+                  aria-label={`Read blessing from ${item.author}`}
+                  aria-haspopup="dialog"
                   ref={(el) => {
                     carrierRefs.current[index] = el;
                   }}
                   onMouseEnter={() => handleCarrierHover(true)}
                   onMouseLeave={() => handleCarrierHover(false)}
+                  onFocus={(event) => setKeyboardCarrierFocused(event.currentTarget.matches(':focus-visible'))}
+                  onBlur={() => setKeyboardCarrierFocused(false)}
+                  onClick={(event) => {
+                    event.currentTarget.focus({ preventScroll: true });
+                    handleCarrierHover(false);
+                    setOpenBlessing(item);
+                  }}
                 >
-                  <div className="blessing-plaque-wrap">
+                  <span className="blessing-plaque-wrap" aria-hidden="true">
                     <img
                       className="blessing-plaque-bg"
                       src={plaqueHanging}
@@ -459,21 +481,21 @@ export default function BlessingsSection({ isActive }) {
                       width="307"
                       height="210"
                     />
-                    <div className="blessing-plaque-content">
-                      <p className="blessing-plaque-quote">“{item.message}”</p>
+                    <span className="blessing-plaque-content">
+                      <span className="blessing-plaque-quote">“{item.message}”</span>
                       <span className="blessing-plaque-author">{item.author}</span>
-                    </div>
-                  </div>
+                    </span>
+                  </span>
 
-                  <div className="blessing-dove-wrap" aria-hidden="true">
+                  <span className="blessing-dove-wrap" aria-hidden="true">
                     <picture>
                       {isActive && isInView && (
                         <source media="(prefers-reduced-motion: no-preference)" srcSet={doveMotion} />
                       )}
                       <img className="blessing-dove-img" src={doveStill} alt="" width="480" height="512" />
                     </picture>
-                  </div>
-                </article>
+                  </span>
+                </button>
               );
             })}
           </div>
@@ -593,17 +615,24 @@ export default function BlessingsSection({ isActive }) {
                         </svg>
                       </span>
                       <textarea
-                        rows={3}
+                        rows={5}
                         value={messageInput}
                         onChange={(e) => setMessageInput(e.target.value)}
                         placeholder="Write your blessings here..."
-                        maxLength={140}
+                        aria-describedby={isOverWordLimit ? 'blessings-word-limit-error' : undefined}
+                        aria-invalid={isOverWordLimit}
                         required
                       />
                     </span>
                   </label>
 
-                  <button type="submit" className="blessings-submit-btn">
+                  {isOverWordLimit && (
+                    <p id="blessings-word-limit-error" className="blessings-word-limit-error" role="alert">
+                      Please shorten your blessing to {BLESSING_WORD_LIMIT} words or fewer.
+                    </p>
+                  )}
+
+                  <button type="submit" className="blessings-submit-btn" disabled={isOverWordLimit}>
                     <span className="blessings-submit-label">
                       <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
                         <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z" />
@@ -656,6 +685,36 @@ export default function BlessingsSection({ isActive }) {
             </div>
           )}
         </div>
+      )}
+
+      {openBlessing && (
+        <dialog
+          className="blessings-reader"
+          ref={readerRef}
+          aria-labelledby="blessings-reader-title"
+          onClose={(event) => {
+            if (!event.currentTarget.open) setOpenBlessing(null);
+          }}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) event.currentTarget.close();
+          }}
+        >
+          <div className="blessings-panel blessings-modal-panel blessings-reader-letter">
+            <button
+              type="button"
+              className="blessings-modal-close blessings-modal-close--floating"
+              aria-label="Close blessing"
+              onClick={() => readerRef.current.close()}
+              autoFocus
+            >
+              ✕
+            </button>
+            <img className="blessings-modal-rosette" src={headerRosette} alt="" width="105" height="37" />
+            <h3 id="blessings-reader-title" className="blessings-panel-title">A Blessing from {openBlessing.author}</h3>
+            <img className="blessings-wall-divider" src={dividerDiamond} alt="" width="177" height="20" />
+            <blockquote className="blessings-reader-message" tabIndex={0}>“{openBlessing.message}”</blockquote>
+          </div>
+        </dialog>
       )}
 
       {/* Full Blessings Wall Modal */}

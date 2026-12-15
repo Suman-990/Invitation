@@ -7,3 +7,53 @@
   background: #081015;
   overflow-x: clip;
 }
+
+.invitation-layer {
+  --invitation-overlap: 0px;
+  position: relative;
+}
+
+.invitation-layer-anchor {
+  position: absolute;
+  inset: var(--invitation-overlap) 0 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .invitation-layers {
+    isolation: isolate;
+  }
+
+  .invitation-layer {
+    z-index: var(--invitation-layer-order);
+  }
+
+  .invitation-layer:has(.blessings-modal-backdrop) {
+    z-index: 100;
+  }
+
+  .invitation-layer[data-uncover] {
+    --invitation-overlap: 100dvh;
+    margin-top: calc(-1 * var(--invitation-overlap));
+  }
+
+  /* Extend the sticky range into the previous section without adding scroll distance. */
+  .invitation-layer[data-uncover]::before {
+    content: '';
+    display: block;
+    height: var(--invitation-overlap);
+  }
+
+  .invitation-layer[data-uncover] > .invitation-layer-panel {
+    position: sticky;
+    bottom: 0;
+  }
+
+  .invitation-layer-anchor:is([data-snap='start'], [data-snap='always']) {
+    scroll-snap-align: start;
+  }
+
+  .invitation-layer-anchor[data-snap='always'] {
+    scroll-snap-stop: always;
+  }
+}
