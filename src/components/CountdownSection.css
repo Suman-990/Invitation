@@ -250,57 +250,23 @@
     display: block;
   }
 
-  .wedding-sky-streaks span {
-    position: absolute;
+  .wedding-sky-streaks .shooting-star {
     top: 28%;
     left: 24%;
-    width: clamp(2.25rem, 9vw, 6rem);
-    height: 2px;
-    border-radius: 50%;
-    background: linear-gradient(90deg, transparent, #dcc9a269 60%, #fff7df);
-    opacity: 0;
-    transform-origin: right center;
     animation: wedding-shooting-star 7.5s linear 0.65s infinite;
   }
 
-  .wedding-sky-streaks span::after {
-    position: absolute;
-    top: 50%;
-    right: 0;
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: #fff7df;
-    box-shadow: 0 0 7px 2px #f9d9989c;
-    translate: 0 -50%;
-    content: '';
-  }
-
-  .wedding-sky-streaks span:nth-child(2) {
+  .wedding-sky-streaks .shooting-star:nth-child(2) {
     top: 45%;
     left: 57%;
     width: clamp(1.75rem, 7vw, 4.5rem);
     animation-delay: 3.15s;
   }
 
-  .wedding-sky-streaks span:nth-child(3) {
+  .wedding-sky-streaks .shooting-star:nth-child(3) {
     top: 18%;
     left: 13%;
     animation-delay: 5.65s;
-  }
-}
-
-@keyframes wedding-shooting-star {
-  0% {
-    opacity: 0;
-    transform: rotate(26deg) translateX(0) scaleX(0.3);
-  }
-
-  5% { opacity: 0.95; }
-
-  18%, 100% {
-    opacity: 0;
-    transform: rotate(26deg) translateX(min(26vw, 24svh, 13rem)) scaleX(1);
   }
 }
 

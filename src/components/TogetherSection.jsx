@@ -56,15 +56,6 @@ export default function TogetherSection({ isActive }) {
 
   return (
     <section className="together-section" ref={sectionRef} aria-labelledby="together-title">
-      <div className="together-garland" aria-hidden="true">
-        {[1, 0.76, 0.56, 0.4, 0.3, 0.25, 0.3, 0.4, 0.56, 0.76, 1].map((scale, index) => (
-          <span
-            className="hanging-garland"
-            key={index}
-            style={{ '--garland-scale': scale, '--garland-delay': `${-Math.abs(index - 5) * 0.25}s` }}
-          />
-        ))}
-      </div>
       <h2 id="together-title">Together and Forever</h2>
 
       <div className="together-portrait">

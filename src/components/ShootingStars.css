@@ -1,0 +1,36 @@
+.shooting-star {
+  position: absolute;
+  width: clamp(2.25rem, 9vw, 6rem);
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #dcc9a269 60%, #fff7df);
+  opacity: 0;
+  transform-origin: right center;
+}
+
+.shooting-star::after {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff7df;
+  box-shadow: 0 0 7px 2px #f9d9989c;
+  translate: 0 -50%;
+  content: '';
+}
+
+@keyframes wedding-shooting-star {
+  0% {
+    opacity: 0;
+    transform: rotate(26deg) translateX(0) scaleX(0.3);
+  }
+
+  5% { opacity: 0.95; }
+
+  18%, 100% {
+    opacity: 0;
+    transform: rotate(26deg) translateX(min(26vw, 24svh, 13rem)) scaleX(1);
+  }
+}

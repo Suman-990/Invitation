@@ -6,14 +6,12 @@
 
 .together-section {
   --flower-bed-height: clamp(3rem, 10vw, min(9rem, 18svh));
-  --together-garland-height: min(6svh, 10vw);
   position: relative;
   display: grid;
   justify-items: center;
   align-content: center;
   min-height: 100svh;
   padding: clamp(1.5rem, 5svh, 3.5rem) 1rem calc(var(--flower-bed-height) + 1rem);
-  padding-top: max(5svh, calc(var(--together-garland-height) + 0.5rem));
   text-align: center;
   color: #f5e5c7;
   background:
@@ -21,32 +19,6 @@
       transparent calc(100% - min(18svh, 9rem)), #081015),
     var(--invitation-pattern),
     radial-gradient(ellipse at center, #1b2d35 0%, #111a21 55%, #081015 100%);
-}
-
-.together-garland {
-  position: absolute;
-  inset: 0 0 auto;
-  display: grid;
-  grid-template-columns: repeat(11, minmax(0, 1fr));
-  align-items: start;
-  clip-path: inset(0 0 -1rem);
-  pointer-events: none;
-}
-
-.together-garland .hanging-garland {
-  height: calc(min(23svh, 31vw) * var(--garland-scale));
-  margin-inline: -0.35rem;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .together-garland .hanging-garland {
-    animation: together-garland-sway 3s ease-in-out var(--garland-delay) infinite alternate;
-  }
-}
-
-@keyframes together-garland-sway {
-  from { transform: skewX(-7deg); }
-  to { transform: skewX(7deg); }
 }
 
 .together-section h2 {

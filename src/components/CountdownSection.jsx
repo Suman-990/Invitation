@@ -14,6 +14,7 @@ import butterflyFlourish from '../assets/countdown/garden-butterfly-flourish.web
 import WeddingSwing from './WeddingSwing';
 import CurtainReveal from './CurtainReveal';
 import { getInvitationAnchor } from './InvitationLayer';
+import './ShootingStars.css';
 import './CountdownSection.css';
 
 // The main invitation lists July 24, 2029 at 5 p.m. in Hopland, California.
@@ -66,9 +67,9 @@ export default function CountdownSection({ isActive }) {
       <div className="wedding-garden-accents" aria-hidden="true">
         {curtainsOpen && (
           <div className="wedding-sky-streaks">
-            <span />
-            <span />
-            <span />
+            <span className="shooting-star" />
+            <span className="shooting-star" />
+            <span className="shooting-star" />
           </div>
         )}
         <div className="wedding-garden-lights-bar">

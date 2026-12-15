@@ -22,6 +22,64 @@
   pointer-events: none;
 }
 
+.hero-sky {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 36%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-sky-star {
+  position: absolute;
+  width: 2px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff1d6;
+  box-shadow: 0 0 5px #f9d998b3;
+  opacity: 0.55;
+}
+
+.hero-sky-star:nth-child(4n + 1) {
+  width: 3px;
+}
+
+.hero-sky-star:nth-child(3n) {
+  background: #c6edff;
+  box-shadow: 0 0 4px #a7dbf480;
+}
+
+.hero-shooting-star {
+  top: 34%;
+  left: 26%;
+}
+
+.hero-shooting-star--second {
+  top: 55%;
+  left: 53%;
+  width: clamp(1.75rem, 7vw, 4.5rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-section:not([inert]) .hero-sky-star {
+    animation: hero-star-twinkle 4.8s ease-in-out var(--star-delay) infinite alternate;
+  }
+
+  .hero-section:not([inert]) .hero-shooting-star {
+    animation: wedding-shooting-star 9s linear 1.3s infinite;
+  }
+
+  .hero-section:not([inert]) .hero-shooting-star--second {
+    animation-delay: 5.8s;
+  }
+}
+
+@keyframes hero-star-twinkle {
+  from { opacity: 0.26; }
+  to { opacity: 0.9; }
+}
+
 .hero-art {
   position: absolute;
   inset-inline: 0;
@@ -32,32 +90,6 @@
 
 .hero-canopy {
   top: 0;
-}
-
-.hero-garland {
-  top: 0;
-  inset-inline: 0;
-  margin-inline: auto;
-  width: 52%;
-  height: min(9svh, 11vw);
-  clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%);
-}
-
-.hanging-garland {
-  background: url('../assets/hero/hanging-garland.webp') center top / auto 100% repeat-x;
-  transform-origin: center top;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hanging-garland {
-    animation: hero-garland-sway 6s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes hero-garland-sway {
-  from { transform: skewX(-2deg); }
-  to { transform: skewX(2deg); }
 }
 
 .hero-invitation {
@@ -230,11 +262,6 @@
 }
 
 @media (max-width: 40rem) {
-  .hero-garland {
-    width: 55%;
-    height: min(6svh, 9vw);
-  }
-
   .hero-canopy {
     height: min(68vw, 31svh);
     background: url('../assets/hero/canopy-mobile.webp') center / 100% 100% no-repeat;
