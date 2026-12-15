@@ -1,0 +1,58 @@
+.corner-flower-motifs {
+  --corner-flower-size: clamp(10rem, 35vw, 30rem);
+  --corner-flower-offset-x: -3.5rem;
+  --corner-flower-offset-y: -4rem;
+  --corner-flower-center-x: calc(var(--corner-flower-size) / 2 + var(--corner-flower-offset-x));
+  --corner-flower-center-y: calc(var(--corner-flower-size) / 2 + var(--corner-flower-offset-y));
+  --corner-flower-cutout: calc(var(--corner-flower-size) * 0.515);
+  --corner-flower-fade: calc(var(--corner-flower-size) * 0.62);
+  --corner-flower-pattern-mask:
+    radial-gradient(circle at var(--corner-flower-center-x) calc(100% - var(--corner-flower-center-y)), transparent var(--corner-flower-cutout), #000 var(--corner-flower-fade)),
+    radial-gradient(circle at calc(100% - var(--corner-flower-center-x)) var(--corner-flower-center-y), transparent var(--corner-flower-cutout), #000 var(--corner-flower-fade));
+}
+
+.corner-flower-motifs::before,
+.corner-flower-motifs::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: var(--corner-flower-size);
+  aspect-ratio: 1;
+  background: #000;
+  mask: url('../assets/rsvp/flower-motif.webp') center / contain no-repeat;
+  opacity: var(--corner-flower-opacity, 0.106);
+  pointer-events: none;
+}
+
+.corner-flower-motifs::before {
+  bottom: var(--corner-flower-offset-y);
+  left: var(--corner-flower-offset-x);
+}
+
+.corner-flower-motifs::after {
+  top: var(--corner-flower-offset-y);
+  right: var(--corner-flower-offset-x);
+}
+
+@media (max-width: 40rem) {
+  .corner-flower-motifs {
+    --corner-flower-size: max(11.5rem, 41vw);
+    --corner-flower-offset-x: -2.5rem;
+    --corner-flower-offset-y: -2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .corner-flower-motifs::before,
+  .corner-flower-motifs::after {
+    animation: corner-flower-spin 76s linear infinite;
+  }
+
+  .corner-flower-motifs::after {
+    animation-direction: reverse;
+  }
+}
+
+@keyframes corner-flower-spin {
+  to { transform: rotate(1turn); }
+}

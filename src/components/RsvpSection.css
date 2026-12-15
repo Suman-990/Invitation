@@ -1,10 +1,5 @@
 .rsvp-section {
   --rsvp-env-w: min(92vw, 54svh, 29rem);
-  --rsvp-flower-size: clamp(10rem, 35vw, 30rem);
-  --rsvp-flower-offset-x: -3.5rem;
-  --rsvp-flower-offset-y: -4rem;
-  --rsvp-flower-center-x: calc(var(--rsvp-flower-size) / 2 + var(--rsvp-flower-offset-x));
-  --rsvp-flower-center-y: calc(var(--rsvp-flower-size) / 2 + var(--rsvp-flower-offset-y));
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -24,59 +19,10 @@
   inset: 0;
   pointer-events: none;
   background: var(--invitation-pattern);
-  --rsvp-pattern-cutout: calc(var(--rsvp-flower-size) * 0.515);
-  --rsvp-pattern-fade: calc(var(--rsvp-flower-size) * 0.62);
   mask-image:
-    radial-gradient(circle at var(--rsvp-flower-center-x) calc(100% - var(--rsvp-flower-center-y)), transparent var(--rsvp-pattern-cutout), #000 var(--rsvp-pattern-fade)),
-    radial-gradient(circle at calc(100% - var(--rsvp-flower-center-x)) var(--rsvp-flower-center-y), transparent var(--rsvp-pattern-cutout), #000 var(--rsvp-pattern-fade)),
+    var(--corner-flower-pattern-mask),
     linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
   mask-composite: intersect;
-}
-
-.rsvp-section::before,
-.rsvp-section::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  width: var(--rsvp-flower-size);
-  aspect-ratio: 1;
-  background: #000;
-  mask: url('../assets/rsvp/flower-motif.webp') center / contain no-repeat;
-  opacity: 0.106;
-  pointer-events: none;
-}
-
-.rsvp-section::before {
-  bottom: var(--rsvp-flower-offset-y);
-  left: var(--rsvp-flower-offset-x);
-}
-
-.rsvp-section::after {
-  top: var(--rsvp-flower-offset-y);
-  right: var(--rsvp-flower-offset-x);
-}
-
-@media (max-width: 40rem) {
-  .rsvp-section {
-    --rsvp-flower-size: max(11.5rem, 41vw);
-    --rsvp-flower-offset-x: -2.5rem;
-    --rsvp-flower-offset-y: -2.25rem;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .rsvp-section::before,
-  .rsvp-section::after {
-    animation: rsvp-flower-spin 76s linear infinite;
-  }
-
-  .rsvp-section::after {
-    animation-direction: reverse;
-  }
-}
-
-@keyframes rsvp-flower-spin {
-  to { transform: rotate(1turn); }
 }
 
 .rsvp-corner {

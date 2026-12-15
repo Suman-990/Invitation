@@ -2,6 +2,7 @@ import React, { useId, useLayoutEffect, useRef } from 'react';
 import floralPeacock from '../assets/thankyou/peacock-bottom-left.json';
 import perchedPeacock from '../assets/thankyou/peacock-top-right.json';
 import { getInvitationAnchor } from './InvitationLayer';
+import './CornerFlowerMotifs.css';
 import './ThankYouSection.css';
 
 function PeacockArt({ position, height, paths }) {
@@ -72,6 +73,9 @@ export default function ThankYouSection() {
 
   return (
     <footer className="thankyou-section" ref={sectionRef} aria-label="Thank You and Blessings">
+      <div className="thankyou-corner-flowers corner-flower-motifs" aria-hidden="true">
+        <div className="thankyou-background-pattern" />
+      </div>
       {/* Ambient background glow and stardust */}
       <div className="thankyou-ambient-glow" aria-hidden="true" />
       <div className="thankyou-stardust" aria-hidden="true">

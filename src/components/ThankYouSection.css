@@ -4,7 +4,7 @@
   position: relative;
   width: 100%;
   min-height: 100svh;
-  background: var(--invitation-pattern), radial-gradient(ellipse at 50% 40%, #162f3a 0%, #0d1e26 55%, #081015 90%);
+  background: radial-gradient(ellipse at 50% 40%, #162f3a 0%, #0d1e26 55%, #081015 90%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -24,6 +24,23 @@
   background: linear-gradient(to bottom, #081015 0%, transparent 100%);
   pointer-events: none;
   z-index: 2;
+}
+
+.thankyou-corner-flowers {
+  --corner-flower-opacity: 0.18;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.thankyou-background-pattern {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: var(--invitation-pattern);
+  mask-image: var(--corner-flower-pattern-mask);
+  mask-composite: intersect;
 }
 
 /* Ambient Radial Glow */

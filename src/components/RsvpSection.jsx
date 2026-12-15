@@ -14,6 +14,7 @@ import doveMotion from '../assets/blessings/dove-motion.webp';
 import doveStill from '../assets/blessings/dove-still.webp';
 import RsvpAcceptCelebration from './RsvpAcceptCelebration';
 import { getInvitationAnchor } from './InvitationLayer';
+import './CornerFlowerMotifs.css';
 import './RsvpSection.css';
 
 function GuestsIcon() {
@@ -802,7 +803,7 @@ export default function RsvpSection({ isActive = true }) {
   return (
     <section
       ref={sectionRef}
-      className="rsvp-section"
+      className="rsvp-section corner-flower-motifs"
       aria-labelledby="rsvp-title"
       data-env-phase={envPhase}
       data-view={viewMode}
